@@ -1,24 +1,22 @@
 {
   "page": [
-    "Microsoft Azure E4ads_v5 is a memory-optimized virtual machine instance powered by the AMD EPYC 7763 processor running on the Microsoft Hyper-V hypervisor. The instance features 4 dedicated virtual CPUs derived from 2 physical cores with multithreading enabled, reaching clock speeds up to 3.7 GHz. Cache architecture includes 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of shared L3 cache. Instruction set extensions include AVX, AES, VAES, and SHA-NI, while AVX-512 and AMX extensions are absent.",
-    "Resource allocation is balanced toward high-memory capacity, providing 32.0 GB of RAM, or 8.0 GB per vCPU. The instance is bundled with 161 GB of local SSD temporary storage and supports premium storage attachments. There are no discrete GPUs included, and no complimentary public IPv4 addresses are assigned by default.",
-    "Performance profiles exhibit strong single-core compute results, landing in the top quartile in stress-ng single-core tests and average single-thread decompression and Geekbench scores. However, aggregate multi-core and throughput metrics reflect the low physical core count, placing multi-core stress-ng, Geekbench compilation, ray tracing, and static web serving in the bottom quartile. Memory bandwidth benchmarks measured 37.42 GB/sec for uncached reads and 22.82 GB/sec for writes, both falling into lower percentiles.",
-    "From an efficiency perspective, the high RAM allocation relative to vCPU count makes this profile suitable for memory-sensitive tasks without paying for unnecessary compute capacity. Workloads well aligned with this hardware profile include in-memory caching layers, medium-scale relational databases, enterprise software components, and lightweight backend services requiring a large working set and fast local temporary storage."
+    "Microsoft Azure E4ads_v5 is a memory-optimized virtual machine powered by an AMD EPYC 7763 processor operating at up to 3.7 GHz. Configured with 4 dedicated vCPUs derived from 2 physical cores via multithreading, the instance provides 32.0 GB of memory, resulting in an 8.0 GB per-vCPU density. The virtual machine includes 161 GB of local SSD temporary storage, supports Azure Premium Storage, and operates without discrete GPU hardware.",
+    "Benchmark measurements indicate competitive single-threaded CPU capability coupled with expected multi-core scaling limitations inherent to a 4-vCPU footprint. The system achieves a strong result in stress-ng single-core tests (2700.88) and mid-range performance in Geekbench single-core execution (1493.0). Multi-threaded evaluations, including Geekbench multi-core (3363.0) and PassMark CPU (6153.74), place in lower percentiles. Memory bandwidth registers 37.42 GB/sec for uncached large-block reads and 22.82 GB/sec for writes, alongside standard encryption and compression benchmark scores.",
+    "The 1:8 vCPU-to-memory allocation makes the E4ads_v5 cost-effective for configurations constrained by memory footprints rather than parallel CPU capacity. The integrated 161 GB local SSD provides fast scratch space for transient datasets. The server is well positioned for in-memory caching systems such as Redis, relational databases, lightweight analytics pipelines, and memory-intensive web application tiers."
   ],
-  "description": "Microsoft Azure E4ads_v5 is a memory-optimized virtual machine configured with 4 dedicated vCPUs from 2 physical AMD EPYC 7763 cores operating up to 3.7 GHz on Microsoft Hyper-V. It provides 32.0 GB of system memory, establishing an 8:1 memory-to-vCPU ratio, and includes 161 GB of local SSD storage without bundled GPUs. Benchmark outcomes reveal strong single-thread compute capabilities alongside moderate memory throughput, with multi-core throughput scaling constrained by the two physical core layout. Hardware cryptographic acceleration is present via AES and SHA-NI instruction sets, though AVX-512 extensions are not supported. Given the generous memory allocation per core and fast local scratch disk, the E4ads_v5 is suited for relational database instances, memory-intensive backend services, in-memory caching nodes, and data processing tasks requiring substantial working memory relative to compute needs.",
-  "og_description": "Microsoft Azure E4ads_v5 is a memory-optimized instance featuring 4 dedicated AMD EPYC 7763 vCPUs, 32 GB RAM, and a 161 GB local SSD for memory-centric and database workloads.",
-  "meta_description": "Microsoft Azure E4ads_v5 features 4 dedicated AMD EPYC vCPUs, 32 GB RAM, and 161 GB local SSD storage, optimized for memory-intensive workloads.",
-  "tagline": "Memory-optimized virtual machine delivering 32 GB RAM, AMD EPYC dedicated compute cores, and integrated local SSD storage.",
+  "description": "Microsoft Azure E4ads_v5 is a memory-optimized virtual machine featuring a 4-vCPU, 2-core AMD EPYC 7763 processor running at 3.7 GHz and 32.0 GB of system memory. Configured with an 8.0 GB per-vCPU ratio, the instance integrates 161 GB of local SSD temporary storage without bundled GPU accelerators. Benchmark evaluations show strong single-core compute results alongside moderate multi-threaded capacity consistent with its core count. Large-block memory throughput reaches 37.42 GB/sec for uncached read operations, with standard compression and cryptographic execution speeds. The substantial memory capacity and local SSD make the E4ads_v5 well-suited for memory-demanding applications, including caching tiers, Redis instances, relational databases, and transactional data workloads that require high memory capacity relative to compute footprint.",
+  "og_description": "Microsoft Azure E4ads_v5 is a memory-optimized instance featuring 4 vCPUs on an AMD EPYC 7763 CPU, 32 GB of RAM, and a 161 GB local SSD, intended for memory-heavy workloads and caching services.",
+  "meta_description": "Microsoft Azure E4ads_v5 features 4 vCPUs on an AMD EPYC 7763 processor, 32 GB of RAM, and 161 GB local SSD for memory-centric and database workloads.",
+  "tagline": "Memory-dense AMD EPYC compute with integrated local solid-state storage for memory-bound workloads, caching layers, and medium-scale database systems.",
   "bullet_points": [
-    "4 dedicated vCPUs powered by an AMD EPYC 7763 processor clocked up to 3.7 GHz",
-    "32.0 GB total system memory providing 8.0 GB of RAM per vCPU",
-    "161 GB integrated local SSD storage alongside premium storage capability",
-    "Hardware cryptographic acceleration supporting AES, VAES, and SHA-NI",
-    "Best suited for relational databases, in-memory caching, and memory-heavy application tiers"
+    "AMD EPYC 7763 processor providing 4 dedicated vCPUs at up to 3.7 GHz",
+    "32.0 GB total RAM yielding an 8.0 GB per-vCPU allocation ratio",
+    "161 GB built-in local SSD storage with Premium Storage capability",
+    "Strong single-thread performance paired with moderate multi-core compute throughput",
+    "Suited for caching servers, relational databases, and memory-heavy web applications"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "Storage & Database"
   ]
 }
