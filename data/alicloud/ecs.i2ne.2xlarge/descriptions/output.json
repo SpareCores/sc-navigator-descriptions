@@ -1,23 +1,25 @@
 {
   "page": [
-    "Alibaba Cloud ecs.i2ne.2xlarge is a storage-focused virtual machine instance within the Local SSDs family. It is built on KVM virtualization and driven by an Intel Xeon 8163 processor based on the x86_64 architecture. The configuration supplies 8 dedicated vCPUs spanning 4 physical cores with multithreading enabled at a base clock speed of 2.5 GHz. The CPU features 32 KB L1 data cache, 1.0 MB L2 cache, and 33 MB shared L3 cache, alongside support for AVX and AVX-512 extensions.",
-    "Hardware provisioning combines 64.0 GB of system memory (providing an 8.0 GB per vCPU ratio) with an integrated 1919 GB local SSD. No GPU accelerators are present on this server type. Network capabilities include a baseline throughput of 2 Gbps. The provision of substantial dedicated local NVMe/SSD capacity alongside a high memory footprint sets this instance apart from compute-centric configurations.",
-    "Synthetic benchmarks reflect the capabilities of an older-generation Xeon processor. General CPU execution yields lower-tier results, indicated by a stress-ng single-core score of 1101.68 and Geekbench multi-core score of 3584.0. PassMark overall CPU testing reaches 7005.33, falling within the mid-range bracket. Memory write performance remains balanced at 35.72 GB/sec for large un-cached blocks, and in-memory operations demonstrate stable throughput with 6.02 million Redis SET operations per second.",
-    "Given its combination of generous memory capacity, direct-attached local SSD storage, and modest CPU processing power, ecs.i2ne.2xlarge offers balanced hardware density without premium compute surcharges. It is particularly appropriate for memory-intensive caching layers, intermediate I/O-heavy data staging, NoSQL stores, and distributed database nodes that rely primarily on direct local storage and large memory allocations rather than raw single-threaded compute performance."
+    "Alibaba Cloud ecs.i2ne.2xlarge is an x86_64 storage-oriented virtual machine powered by an Intel Xeon 8163 processor clocked at 2.5 GHz. Allocated on the KVM hypervisor with dedicated CPU resources, it supplies 4 physical cores and 8 vCPUs with hyper-threading enabled. System memory totals 64.0 GB, yielding an 8.0 GB-per-vCPU ratio. The configuration incorporates a dedicated 1919 GB local SSD, baseline network throughput of 2 Gbps, and no bundled GPUs.",
+    "Benchmark measurements place overall compute capability in the lower quadrants. Stress-ng single-core (1101.68) and multi-core (5868.18) results register in the bottom 25%, as do Geekbench single-core (948.0) and multi-core (3584.0) metrics. Compression throughput is limited, with single-threaded gzip logging 19.02 GB/sec. Similarly, large LLM inference on 7B models demonstrates low execution rates (10.0 tokens/sec prompt processing, 5.0 tokens/sec generation). In contrast, PassMark CPU (7005.33), PassMark extended instructions (5849.36), and Clang software compilation (5741.0) achieve middle-tier performance.",
+    "Memory and caching operations show consistent throughput for moderate I/O tasks. Read-only cached memory bandwidth reaches 327.61 GB/sec, while uncached write operations hit 35.72 GB/sec. In-memory data store performance is solid, achieving 6.02 million operations per second on Redis SET tests. Network baseline capacity remains at 2 Gbps, and static web serving delivers 4.54 GB/sec.",
+    "Hardware tradeoffs center on compute density versus storage capacity. While CPU performance trails modern high-frequency alternatives, the pairing of 64.0 GB RAM with a high-capacity 1919 GB local SSD provides a reliable platform for I/O-heavy operations that do not demand extensive computational capacity. The server fits database engines, caching tiers, logging backends, and storage-intensive operational workloads."
   ],
-  "description": "Alibaba Cloud ecs.i2ne.2xlarge is an x86_64 storage-oriented instance from the Local SSDs family, running on KVM. Powered by an Intel Xeon 8163 processor operating at 2.5 GHz, it supplies 8 dedicated vCPUs (4 physical cores) with AVX-512 support. The server includes 64.0 GB of RAM and is bundled with a 1919 GB local SSD storage volume, supported by a 2 Gbps baseline network interface. No hardware GPU acceleration is included. Benchmark measurements reveal modest raw processor throughput, with Geekbench multi-core reaching 3584.0 and stress-ng multi-core scoring 5868.18, alongside stable memory write throughput of 35.72 GB/sec and 6.02 million Redis SET operations per second. This instance is best aligned with local-storage-dependent workloads, distributed databases, key-value stores, and caching engines requiring substantial memory-to-vCPU ratios alongside direct high-capacity local disk access.",
-  "og_description": "Alibaba Cloud ecs.i2ne.2xlarge features 8 dedicated vCPUs on an Intel Xeon 8163 processor, 64 GB RAM, a 1919 GB local SSD, and 2 Gbps networking for data-intensive and database workloads.",
-  "meta_description": "Alibaba Cloud ecs.i2ne.2xlarge provides 8 dedicated vCPUs, 64 GB RAM, and a bundled 1919 GB local SSD, built for caching and database workloads.",
-  "tagline": "Direct local SSD storage paired with generous memory allocation for data-intensive storage engines, caching layers, and intermediate state management.",
+  "description": "Alibaba Cloud ecs.i2ne.2xlarge is a storage-focused x86_64 virtual instance configured with 8 vCPUs (4 physical cores) from an Intel Xeon 8163 processor running at 2.5 GHz. It includes 64.0 GB of RAM, a baseline 2 Gbps network interface, and a dedicated 1919 GB local SSD without GPU hardware. Benchmark results indicate moderate to lower-tier compute and memory scores, with Geekbench multi-core at 3584.0 and stress-ng multi-core at 5868.18. Conversely, transactional memory operations perform stably, recording 6.02 million operations per second in Redis SET evaluations. Clang compilation and PassMark CPU metrics align with mid-range baselines, but tasks requiring heavy decompression or intensive LLM inference show constrained throughput. The system's balanced 8 GB per vCPU and fast bundled local solid-state storage position it effectively for storage-intensive workloads, relational databases, persistent caching clusters, and operational data pipelines.",
+  "og_description": "Alibaba Cloud ecs.i2ne.2xlarge features 8 vCPUs on an Intel Xeon 8163 CPU, 64 GB RAM, and a 1919 GB local SSD, providing high local storage capacity for database and caching workloads.",
+  "meta_description": "Alibaba Cloud ecs.i2ne.2xlarge offers 8 vCPUs, 64 GB RAM, and a 1919 GB local SSD. Built for storage-heavy workloads and localized database deployments.",
+  "tagline": "Local SSD storage paired with dedicated multi-core Intel processing and balanced memory for I/O-intensive workloads.",
   "bullet_points": [
-    "8 dedicated vCPUs powered by an Intel Xeon 8163 processor clocked at 2.5 GHz",
-    "64.0 GB system RAM providing an 8:1 memory-to-vCPU ratio",
-    "Bundled 1919 GB local SSD storage for low-latency disk operations",
-    "2 Gbps baseline network bandwidth without integrated GPUs",
-    "Suited for I/O-intensive NoSQL databases, Redis caches, and data staging pipelines"
+    "8 dedicated vCPUs powered by an Intel Xeon 8163 processor at 2.5 GHz",
+    "64.0 GB system RAM providing 8.0 GB per core",
+    "1919 GB integrated local SSD storage",
+    "2 Gbps baseline network bandwidth",
+    "6.02 million operations per second in Redis SET benchmark testing",
+    "Suited for local database hosting, caching layers, and storage-bound applications"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }
