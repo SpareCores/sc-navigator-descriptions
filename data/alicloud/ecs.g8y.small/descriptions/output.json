@@ -1,22 +1,21 @@
 {
   "page": [
-    "Alibaba Cloud ecs.g8y.small is an entry-level general purpose virtual machine instance running on the KVM hypervisor. The instance is powered by Alibaba's in-house arm64 Yitian YiTian710 processor operating at 2.75 GHz. It is provisioned with 1 dedicated physical core presenting 1 vCPU, 4.0 GB of system memory, and a standard 1:4 vCPU-to-memory ratio. Local disk storage is not included, requiring external block storage for persistent data, and the baseline network bandwidth is rated at 1 Gbps without hardware GPU acceleration.",
-    "Benchmark results demonstrate modest single-threaded throughput balanced by predictable execution from its dedicated CPU core. Single-core evaluations, including stress-ng (1776.78) and Geekbench (1375.0), rank within the average middle tier, alongside acceptable single-threaded data compression scores such as gzip compression at 27.99 GB/sec. However, because the instance features only a single execution thread, aggregate multi-core metrics, memory bandwidth (21.07 GB/sec large read, 8.2 GB/sec write), and total throughput workloads like static web serving (1.72 GB/sec) and Redis SET operations (1.68 million ops/sec) place in the lowest percentiles.",
-    "From a cost-efficiency perspective, the ecs.g8y.small offers an economical entry point into ARM-based cloud environments, delivering dedicated compute performance without hyper-threading contention. Tradeoffs include limited multi-tasking headroom and the complete absence of local storage. The instance is suitable for lightweight background utilities, small microservices, lightweight web staging environments, monitoring agents, and low-traffic container deployments."
+    "Alibaba Cloud ecs.g8y.small is an entry-level general-purpose instance powered by the proprietary Alibaba Yitian 710 processor built on the arm64 architecture. The instance provides 1 dedicated vCPU mapped directly to 1 physical core clocked at 2.75 GHz, accompanied by 4.0 GB of memory. It features 64 KB L1 data cache, 1.0 MB L2 cache, and 64 MB L3 cache, alongside hardware acceleration for AES cryptography. There is no bundled local storage, meaning disk operations require remote block storage, and no GPU hardware is included. Network connectivity offers a baseline bandwidth of 1 Gbps with zero complimentary public IPv4 addresses.",
+    "Benchmark results demonstrate consistent mid-tier single-threaded capability coupled with restrained aggregate throughput due to the single-core constraint. In stress-ng single-core tests, it reaches a score of 1776.78, categorized as average, matching its multi-core result identical to the single-core limit. Similarly, the Geekbench single-core score of 1375.0 places it in the average tier, with solid single-threaded performance in gzip compression (27.99 GB/sec) and bzip3 decompression (11.16 GB/sec). However, multi-core metrics, including PassMark CPU (837.64) and Geekbench multi-core (1374.0), rank in the lower percentiles. Memory throughput hits 21.07 GB/sec for uncached large-block reads and 8.2 GB/sec for writes.",
+    "Given its minimal footprint and balanced 1:4 CPU-to-memory ratio, this instance is cost-efficient for lightweight auxiliary utilities, low-traffic web endpoints, development testing, and small microservices that do not experience heavy multi-threaded demand. It is unsuited for parallel computing, large database indexing, or intensive data processing pipelines."
   ],
-  "description": "Alibaba Cloud ecs.g8y.small is an arm64 general purpose instance built on the custom 2.75 GHz Alibaba Yitian YiTian710 processor. The instance configuration includes 1 dedicated vCPU backed by 1 physical core, 4.0 GB of memory, and a 1 Gbps baseline network link, with no bundled local storage or GPU hardware. In benchmark tests, the instance delivers average single-core compute performance, as shown in Geekbench (1375.0) and stress-ng (1776.78), along with steady single-threaded compression throughput. Because resources are constrained to a single core, multi-threaded throughput and memory bandwidth remain in the lower tiers across comprehensive tests. The ecs.g8y.small represents a cost-efficient architecture for low-concurrency operations, making it suitable for lightweight microservices, monitoring nodes, background automation scripts, and low-traffic web hosting.",
-  "og_description": "Alibaba Cloud ecs.g8y.small is an arm64 general-purpose instance featuring 1 dedicated Yitian YiTian710 core at 2.75 GHz, 4.0 GB RAM, and a 1 Gbps baseline network for entry-level workloads.",
-  "meta_description": "Alibaba Cloud ecs.g8y.small features 1 dedicated arm64 Yitian YiTian710 core, 4.0 GB RAM, and 1 Gbps network bandwidth for lightweight cloud workloads.",
-  "tagline": "An entry-level ARM processor instance with a single dedicated core and balanced memory for lightweight cloud computing services.",
+  "description": "Alibaba Cloud ecs.g8y.small is a general-purpose arm64 server featuring 1 dedicated core of the Alibaba Yitian 710 processor running at 2.75 GHz and 4.0 GB of system memory. Lacking local storage and hardware acceleration via GPUs, it relies on network storage and operates on a baseline network throughput of 1 Gbps. Benchmark outcomes reflect respectable single-threaded performance, with Geekbench single-core scoring 1375.0 and stress-ng reaching 1776.78, though multi-threaded and memory throughput metrics fall into lower percentiles due to the single-vCPU ceiling. With hardware AES support and an efficient 1:4 vCPU-to-RAM balance, ecs.g8y.small delivers qualitative cost efficiency for lightweight workloads, background automation tasks, development environments, and low-concurrency web serving.",
+  "og_description": "Alibaba Cloud ecs.g8y.small is a general-purpose arm64 instance powered by a 2.75 GHz Yitian 710 CPU with 1 vCPU, 4.0 GB RAM, no local storage, and 1 Gbps baseline network bandwidth.",
+  "meta_description": "Alibaba Cloud ecs.g8y.small features 1 dedicated arm64 Yitian 710 vCPU, 4.0 GB RAM, 1 Gbps networking, and no local disk for lightweight workloads.",
+  "tagline": "Single-core ARM-based general purpose instance delivering 4 GB memory for lightweight web serving and utility workloads.",
   "bullet_points": [
-    "Single dedicated ARM64 core based on Alibaba Yitian YiTian710 at 2.75 GHz",
-    "4.0 GB system memory providing a balanced 1:4 compute-to-RAM profile",
-    "Baseline network throughput capacity of 1 Gbps",
-    "Zero bundled local disk storage and zero GPU accelerators",
-    "Best suited for low-concurrency microservices, lightweight web serving, and background agents"
+    "Alibaba Yitian 710 arm64 processor at 2.75 GHz",
+    "1 dedicated vCPU paired with 4.0 GB system RAM",
+    "1 Gbps baseline network bandwidth without local disk",
+    "Hardware AES acceleration with 64 MB L3 cache",
+    "Best suited for low-traffic services, test environments, and light tasks"
   ],
   "categories": [
-    "General Purpose",
-    "Burstable & Budget"
+    "General Purpose"
   ]
 }

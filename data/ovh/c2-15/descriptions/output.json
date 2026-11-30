@@ -1,23 +1,22 @@
 {
   "page": [
-    "OVHcloud c2-15 is a virtual cloud instance built on KVM virtualization within the provider's Compute Optimized category. It features 4 dedicated x86_64 physical cores powered by an Intel Haswell-generation processor running at a base clock speed of 3.0 GHz. The processor does not use hyperthreading, dedicating one thread per core. Memory capacity stands at 15.0 GB of RAM, equating to 3.75 GB per core. Bundled storage includes a 100 GB local SSD, and the instance operates with no hardware GPU accelerators.",
-    "Benchmark measurements position the CPU in the average to lower tiers among cloud processors, reflecting the older Haswell microarchitecture. The single-core Geekbench score reaches 1196.0, and the PassMark CPU score records 6764.0, both settling in the middle 50 percent of tested instances. However, raw compute density under heavy stress tests is modest: stress-ng single-core (872.67) falls in the bottom 10 percent, while multi-core stress-ng (3481.67) and Geekbench multi-core (3698.0) place in the lower quartile. Cryptographic throughput and uncached memory bandwidth, with read speeds of 36.82 GB/sec and write speeds of 23.61 GB/sec, also sit in the bottom 25 percent.",
-    "From a cost-efficiency perspective, the inclusion of dedicated physical cores and local SSD storage makes the instance viable for predictable, low-complexity applications without hyperthreading contention. However, older instruction support is restricted to AVX, FMA, and AES without modern AVX-512 or AMX extensions. Workloads that depend on high vectorized compute or heavy language model processing suffer, as demonstrated by low 7B LLM inference rates.",
-    "The hardware configuration is well matched for software compilation, basic build nodes, internal tooling, and moderate web serving or lightweight database operations. Tasks demanding modern vector extensions, high-throughput memory streams, or large-scale multi-threaded processing should consider newer processor architectures."
+    "OVHcloud c2-15 is an x86_64 compute-oriented virtual server running on the KVM hypervisor. It is configured with 4 dedicated vCPUs mapped to 4 physical cores of an Intel Haswell processor operating at 3.0 GHz, without hyperthreading. The CPU architecture supports standard extensions including AVX, AES-NI, BMI2, and FMA, but lacks modern instruction sets such as AVX-512 and AMX. The instance includes 15.0 GB of memory (3.75 GB per core) and bundles a 100 GB local SSD. It does not include hardware GPU acceleration.",
+    "Benchmark evaluations indicate mixed performance consistent with its legacy Haswell microarchitecture. In raw compute tests, stress-ng shows poor single-core throughput (872.67) and weak multi-core scaling (3481.67), while Geekbench single-core reaches 1196.0 and multi-core reaches 3698.0. Uncached large-block memory bandwidth is weak at 36.82 GB/sec read and 23.61 GB/sec write. However, software compilation via Clang (6193.0) and database operations in PassMark (2629.78) maintain average category ratings, alongside Redis performance reaching 5.89 million SET operations per second.",
+    "The primary tradeoff of the c2-15 is its older instruction set and constrained throughput across intensive mathematical or modern vector-heavy workloads, evidenced by poor 7B LLM inference (5.85 tokens/sec generation) and weak static web serving (4.95 GB/sec). Consequently, this hardware tier delivers cost-effective resource density for modest general workloads, basic CI/CD compile jobs, and caching servers, rather than high-performance floating-point compute or modern AI tasks."
   ],
-  "description": "OVHcloud c2-15 is an x86_64 cloud instance configured with 4 dedicated Intel Haswell cores running at 3.0 GHz with one thread per core, paired with 15.0 GB of system memory and 100 GB of local SSD storage. Designed as a compute-oriented instance without hyperthreading, it delivers steady single-core baseline metrics, achieving a Geekbench single-core score of 1196.0 and an overall PassMark CPU score of 6764.0. However, the older architecture limits uncached memory bandwidth and modern vector capabilities, resulting in lower-quartile multi-core stress-ng and compression results. With bundled local storage and a near 1 to 4 core-to-memory ratio, the instance provides steady execution for continuous integration workers, software build pipelines, lightweight database operations, and general back-office microservices.",
-  "og_description": "OVHcloud c2-15 is an x86_64 cloud server featuring 4 dedicated 3.0 GHz Intel Haswell cores, 15.0 GB of system memory, and a 100 GB local SSD, balanced for compilation, test environments, and web services.",
-  "meta_description": "OVHcloud c2-15 features 4 dedicated Intel Haswell cores at 3.0 GHz, 15 GB RAM, and a 100 GB local SSD for general-purpose workloads and build pipelines.",
-  "tagline": "Dedicated four-core compute configuration with integrated local solid-state storage and balanced memory allocation for steady, predictable processing environments.",
+  "description": "OVHcloud c2-15 is a compute-focused instance powered by 4 dedicated x86_64 Intel Haswell cores running at 3.0 GHz without hyperthreading. Configured with 15.0 GB of system memory and 100 GB of bundled local SSD storage, it operates without discrete GPU accelerators. Benchmarks reflect its legacy microarchitecture, delivering modest performance across raw stress tests alongside average results in clang software compilation and database transactions. Uncached memory throughput and modern vectorized workloads remain limited due to the absence of modern vector instruction sets like AVX-512. The instance provides an economical dedicated-core configuration suitable for routine web application backends, basic CI/CD compilation, and lightweight caching layers.",
+  "og_description": "OVHcloud c2-15 features 4 dedicated Intel Haswell cores at 3.0 GHz, 15.0 GB RAM, and a 100 GB local SSD, providing balanced compute density for routine builds, web servers, and caching workloads.",
+  "meta_description": "OVHcloud c2-15 provides 4 dedicated Intel Haswell cores at 3.0 GHz, 15.0 GB RAM, and 100 GB SSD storage for entry compute and caching workloads.",
+  "tagline": "Dedicated legacy quad-core compute paired with 15 GB RAM and bundled SSD storage for standard application environments.",
   "bullet_points": [
-    "4 dedicated Intel Haswell x86_64 cores operating at 3.0 GHz without hyperthreading",
-    "15.0 GB of system memory providing 3.75 GB per core",
-    "Bundled 100 GB local SSD storage with zero GPU acceleration",
-    "AVX, AES, and FMA instruction set support without AVX-512 extensions",
-    "Suitable for software compilation, CI/CD runners, and mid-tier backend services"
+    "4 dedicated Intel Haswell vCPUs clocked at 3.0 GHz (no hyperthreading)",
+    "15.0 GB of system memory with 100 GB local SSD included",
+    "x86_64 platform with AVX, AES-NI, and FMA instruction support",
+    "Solid software compilation and Redis in-memory throughput",
+    "Suited for routine CI/CD builds, database tasks, and lightweight caching"
   ],
   "categories": [
-    "General Purpose",
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }
