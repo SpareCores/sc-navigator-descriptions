@@ -1,23 +1,21 @@
 {
   "page": [
-    "Amazon Web Services c3.xlarge is a third-generation compute-optimized virtual machine operating on the Xen hypervisor. It is configured with an Intel Xeon E5-2680 v2 processor running at 2.8 GHz on the x86_64 architecture. The server allocates 4 dedicated vCPUs mapped across 2 physical cores, accompanied by 8.0 GB of system memory, yielding a 1:2 vCPU-to-memory ratio. In addition to core compute resources, the instance includes 80 GB of local SSD storage, providing direct-attached disk access without attached GPU hardware.",
-    "Microarchitectural capabilities include hardware virtualization support, AES cryptography acceleration, and AVX vector instructions, while excluding modern instruction extensions such as AVX-512, FMA, or BMI2. The processor features a 25 MB L3 cache, 32 KB L1 data cache, and 256 KB L2 cache per core. Networking performance is established at a 1 Gbps baseline bandwidth.",
-    "In benchmark testing, the server exhibits output reflective of its hardware era. Geekbench scores reach 685 for single-core and 1486 for multi-core processing, placing the instance in the lower percentiles compared to modern instances. Similarly, PassMark CPU testing achieves 3705.66 and stress-ng records 3460.56 multi-core throughput, both landing in the bottom quartile. Redis SET operations reach 1.47 million operations per second, and static web serving delivers 3.73 GB per second.",
-    "Cost efficiency on this hardware profile is limited by older instruction set performance and lower compute density compared to contemporary instances. However, the bundled 80 GB local SSD provides functional utility for tasks requiring local scratch space without external storage attachments. Best-fit deployments include legacy application hosting, basic web servers, non-critical batch jobs, and general functional testing."
+    "Amazon Web Services c3.xlarge is a legacy compute-optimized instance virtualized via the Xen hypervisor. It runs on an Intel Xeon E5-2680 v2 Ivy Bridge processor clocked at 2.8 GHz, delivering 4 vCPUs derived from 2 dedicated physical cores via hyperthreading. The CPU includes 25 MB of shared L3 cache and supports instruction sets such as AVX and AES-NI, but lacks modern extensions like AVX-512 and AMX. The instance is paired with 8.0 GB of system memory, providing a compute-focused 1:2 vCPU-to-RAM ratio of 2.0 GB per vCPU.",
+    "Hardware provisioning includes 80 GB of integrated local SSD storage, offering onboard scratch space without relying solely on remote volumes. Network connectivity provides a baseline throughput of 1 Gbps, and the configuration contains no hardware GPU accelerators. Synthetic benchmarks reflect the older architecture, with single-core and multi-core performance falling into the lower quartile, including a PassMark CPU score of 3705.66 and Geekbench scores of 685 single-core and 1486 multi-core.",
+    "Given its older Ivy Bridge hardware, the c3.xlarge exhibits lower compute efficiency compared to current-generation instances. While the bundled local SSD storage provides immediate scratch disk capabilities, resource-intensive or modern vector-accelerated applications will experience constrained throughput. It functions adequately for legacy application hosting, basic batch automation, non-critical web serving, and development environments that require a balanced 1:2 compute profile with bundled local SSD storage."
   ],
-  "description": "Amazon Web Services c3.xlarge is a legacy compute-optimized virtual server powered by a 2.8 GHz Intel Xeon E5-2680 v2 processor with x86_64 architecture. Running on the Xen hypervisor, the instance provides 4 vCPUs across 2 dedicated physical cores, 8.0 GB of memory, and 80 GB of integrated local SSD storage, without GPU acceleration. Its networking provides a baseline bandwidth of 1 Gbps. CPU instruction sets include AVX and AES-NI, but lack modern extensions such as AVX-512 or FMA. Across benchmark evaluations, including Geekbench and stress-ng, the instance scores within the bottom quartiles, reflecting the older CPU generation. Qualitative resource efficiency is primarily relevant for legacy software maintenance, basic batch processing, small-scale web serving, and development environments that require a 1:2 CPU-to-memory ratio alongside fast local scratch storage.",
-  "og_description": "Amazon Web Services c3.xlarge is a compute-optimized instance featuring 4 vCPUs from an Intel Xeon E5-2680 v2 processor, 8.0 GB RAM, and 80 GB local SSD storage, designed for legacy compute workloads.",
-  "meta_description": "Amazon Web Services c3.xlarge provides 4 vCPUs on an Intel Xeon E5-2680 v2 processor, 8.0 GB of RAM, and 80 GB of local SSD storage for compute workloads.",
-  "tagline": "Legacy compute-focused instance pairing four vCPUs and eight gigabytes of RAM with integrated high-speed local solid-state scratch storage.",
+  "description": "Amazon Web Services c3.xlarge is a compute-optimized instance powered by a 2.8 GHz Intel Xeon E5-2680 v2 processor on the Xen hypervisor. Built on the x86_64 architecture, it delivers 4 vCPUs across 2 dedicated physical cores and 8.0 GB of system memory, yielding a 1:2 vCPU-to-RAM ratio. The server includes 80 GB of local SSD storage and a 1 Gbps baseline network interface, operating without GPU acceleration. Across benchmarks, the legacy Ivy Bridge hardware scores in the lower performance brackets, registering a Geekbench multi-core score of 1486 and a PassMark CPU score of 3705.66. While modern vector extensions like AVX-512 are absent, hardware AES-NI is available. The instance suits legacy workloads, static web serving, build automation, and lightweight data processing requiring dedicated cores and integrated scratch storage.",
+  "og_description": "Amazon Web Services c3.xlarge is a compute-optimized instance providing 4 vCPUs on an Intel Xeon E5-2680 v2 processor, 8.0 GB RAM, 80 GB local SSD storage, and 1 Gbps networking for legacy and batch workloads.",
+  "meta_description": "Amazon Web Services c3.xlarge features 4 vCPUs, 8.0 GB RAM, 80 GB local SSD storage, and an Intel Xeon E5-2680 v2 CPU for compute-focused legacy tasks.",
+  "tagline": "A legacy compute-focused virtual machine offering four dedicated virtual cores, eight gigabytes of memory, and integrated local solid-state storage.",
   "bullet_points": [
-    "Intel Xeon E5-2680 v2 CPU delivering 4 vCPUs across 2 physical cores at 2.8 GHz",
-    "8.0 GB system memory alongside 80 GB integrated local SSD storage",
-    "1 Gbps baseline network throughput operating on Xen hypervisor",
-    "Legacy instruction support with AVX and AES but lacking AVX-512 or FMA",
-    "Targeted for legacy software hosting, basic web serving, and batch tasks"
+    "Intel Xeon E5-2680 v2 processor running at 2.8 GHz with 4 vCPUs (2 physical cores)",
+    "8.0 GB system memory providing a compute-optimized 1:2 vCPU-to-RAM ratio",
+    "80 GB bundled local SSD storage for fast scratch space operations",
+    "1 Gbps baseline network throughput on Xen hypervisor virtualization",
+    "Suited for legacy applications, static web hosting, and lightweight batch processing"
   ],
   "categories": [
-    "Compute Optimized",
-    "Storage & Database"
+    "Compute Optimized"
   ]
 }

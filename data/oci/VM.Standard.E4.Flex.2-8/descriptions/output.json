@@ -1,20 +1,21 @@
 {
   "page": [
-    "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 is a flexible compute instance powered by AMD EPYC 7J13 processors based on the x86_64 architecture. The instance configuration allocates 2 physical cores with 2 threads per core, providing 4 dedicated vCPUs operating at a nominal base frequency of 2.55 GHz. System memory totals 8.0 GB, establishing a 2.0 GB per vCPU ratio (1:2 core-to-memory profile).",
-    "This virtual machine provision includes no integrated local storage and no hardware GPU accelerators, necessitating remote block storage attachments for persistent file systems. Network configuration includes one complimentary public IPv4 address. The dedicated CPU allocation ensures consistent computational performance without neighbor-induced throttling, though the absence of local NVMe storage requires architectural reliance on network-attached storage latency profiles.",
-    "Given its 1:2 vCPU-to-memory ratio, the configuration is cost-efficient for compute-bound operations that do not require extensive memory footprints. Tradeoffs include limited local scratch space and modest aggregate RAM, making this server profile suitable for web servers, API gateways, light continuous integration build workers, and distributed microservices."
+    "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 is a flexible compute instance powered by an AMD EPYC 7J13 processor running at 2.55 GHz on the x86_64 architecture. The instance allocates 4 dedicated vCPUs across 2 physical cores with multithreading enabled (2 threads per core). It is paired with 8.0 GB of system memory, yielding a 1:2 vCPU-to-memory allocation of 2.0 GB per vCPU. The instance does not include bundled local storage and operates with zero hardware GPUs, while providing one complimentary public IPv4 address for network connectivity.",
+    "Benchmark results demonstrate balanced single-threaded execution alongside constrained aggregate parallel throughput. Single-core tests achieve middle-tier performance, evidenced by a Geekbench single-core score of 1527.0, a stress-ng single-core rating of 2666.99, and single-threaded gzip compression at 25.34 GB/sec. In contrast, parallel throughput reflects the two-core physical boundary, with multi-core Geekbench registering 3502.0 and PassMark CPU scoring 6089.27, both placing in the lower quarter of evaluated instances. Memory read throughput reaches 37.35 GB/sec on uncached 256 MB blocks, while multi-threaded bzip3 decompression yields 20.85 GB/sec.",
+    "Because it provides dedicated cores with a 1:2 compute-to-memory ratio, the instance offers cost-efficient baseline performance without incurring the overhead of unused memory capacity or idle accelerator hardware. However, the lack of onboard NVMe storage necessitates external volume attachment for persistent disk operations, and parallel compute-dense workloads face scaling limitations compared to larger core-count shapes.",
+    "This server type is suitable for entry-level computational duties, modest web application serving, light utility tasks, continuous integration workers, and small microservices that benefit from predictable single-thread performance without extensive memory requirements."
   ],
-  "description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 is a compute-focused virtual machine instance built on x86_64 AMD EPYC 7J13 processors running at 2.55 GHz. The instance delivers 4 dedicated vCPUs derived from 2 physical cores with simultaneous multithreading enabled. It includes 8.0 GB of system RAM, maintaining a lean 1:2 vCPU-to-RAM ratio of 2.0 GB per core. The instance features zero local storage, no discrete graphics acceleration, and provisions one complimentary public IPv4 address. The resource profile provides consistent CPU scheduling without noisy-neighbor degradation, representing a cost-efficient option for workloads requiring compute cycles without high memory overhead. Key workload alignments include stateless web services, CI/CD runners, distributed computation tasks, and microservices architectures requiring external persistent storage.",
-  "og_description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 features 4 dedicated vCPUs on AMD EPYC 7J13 processors at 2.55 GHz, 8.0 GB RAM, one public IPv4 address, and no local disk.",
-  "meta_description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 provides 4 dedicated AMD EPYC 7J13 vCPUs, 8.0 GB RAM, and 1 public IPv4 address without local storage.",
-  "tagline": "Dedicated AMD EPYC compute with a lean two-to-one memory footprint, engineered for stateless workloads and microservice application deployments.",
+  "description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 is an x86_64 compute shape featuring an AMD EPYC 7J13 processor clocked at 2.55 GHz. It provides 4 dedicated vCPUs backed by 2 physical cores and 8.0 GB of RAM, maintaining a 1:2 core-to-memory ratio. The configuration excludes local storage and discrete GPUs, relying on remote block storage, and includes a single public IPv4 address. Benchmarks demonstrate solid middle-tier single-threaded compute, reaching a Geekbench single-core score of 1527.0, while multi-core metrics such as the Geekbench multi-core score of 3502.0 and PassMark CPU score of 6089.27 reflect the low core count. The instance delivers cost-effective resource sizing for lightweight web hosting, small background tasks, and basic development pipelines.",
+  "og_description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 provides 4 vCPUs on an AMD EPYC 7J13 processor with 8.0 GB RAM, delivering balanced entry-level compute without bundled local storage.",
+  "meta_description": "Oracle Cloud Infrastructure VM.Standard.E4.Flex.2-8 features 4 vCPUs on AMD EPYC 7J13 hardware with 8.0 GB of RAM for compute-oriented tasks.",
+  "tagline": "Flexible four-vCPU AMD EPYC compute shape configured with eight gigabytes of memory for lightweight workloads.",
   "bullet_points": [
-    "AMD EPYC 7J13 x86_64 processor clocked at 2.55 GHz",
-    "4 dedicated vCPUs spanning 2 physical cores with multithreading",
-    "8.0 GB total system memory (2.0 GB per vCPU)",
-    "No integrated local storage (network-attached storage required)",
-    "Includes 1 complimentary public IPv4 address",
-    "Appropriate for stateless web serving, build automation, and microservices"
+    "AMD EPYC 7J13 processor delivering 4 dedicated vCPUs across 2 physical cores at 2.55 GHz",
+    "8.0 GB system memory (2.0 GB per vCPU) matching compute-optimized ratios",
+    "Zero bundled local disk storage and no GPU hardware accelerators",
+    "Single complimentary public IPv4 address included",
+    "Solid single-core performance alongside core-count-limited parallel throughput",
+    "Well suited for lightweight web serving, build automation, and background workers"
   ],
   "categories": [
     "Compute Optimized",

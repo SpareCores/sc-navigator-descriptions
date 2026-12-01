@@ -1,24 +1,23 @@
 {
   "page": [
-    "The Vultr vc2-8c-32gb belongs to the Cloud Compute family, provisioned with 8 shared vCPUs derived from 4 physical Intel x86_64 cores operating at a base frequency of 2.0 GHz. The processor architecture includes 32 KB of L1 data cache, 4 MB of L2 cache, and 16 MB of shared L3 cache, with hardware support for AVX, AES-NI, and BMI2 execution extensions. The instance allocates 32 GB of RAM, establishing a 1:4 vCPU-to-memory ratio of 4 GB per virtual core. Local storage is directly integrated as a 640 GB NVMe SSD, while networking includes one complimentary public IPv4 address without discrete GPU acceleration.",
-    "Performance benchmarks highlight the constraints of shared, lower-frequency cores alongside competitive multi-threaded capacity. Single-core evaluations place the instance in lower tiers, yielding a Geekbench single-core score of 844.0 and a stress-ng single-core score of 800.09. When scaling execution across all 8 virtual cores, aggregate capacity reaches mid-tier levels, recording a multi-core stress-ng score of 6282.15 and a PassMark CPU score of 7986.55. Memory bandwidth tests reveal cached 16 KB read throughput of 516.53 GB/s, while large uncached 256 MB writes drop to 14.02 GB/s. In-memory operations show robust throughput, with Redis reaching 7.55 million SET operations per second, though web serving throughput is restrained at 5.79 GB/s.",
-    "From an infrastructure cost perspective, the instance provides high nominal resource density by supplying 8 vCPUs, 32 GB of memory, and generous local NVMe capacity on shared hypervisor hardware. The primary tradeoff lies in per-thread latency and shared-CPU variability, which make it unsuited for latency-critical API serving, single-threaded bottlenecks, or heavy matrix workloads lacking AVX-512 support. The vc2-8c-32gb is most effective for multi-threaded background processing, intermediate staging environments, asynchronous task queues, CI/CD compilation, and lightweight database or caching instances benefiting from local SSD storage."
+    "Vultr vc2-8c-32gb belongs to the Cloud Compute family and provides 8 shared vCPUs mapped across 4 physical cores of an Intel x86_64 processor clocked at 2.0 GHz. The instance is configured with 32 GB of system memory, matching a standard 1:4 vCPU-to-RAM ratio of 4.0 GB per virtual core. It includes 640 GB of bundled local NVMe SSD storage and one public IPv4 address, operating without hardware GPU acceleration.",
+    "Performance evaluations reveal a marked contrast between single-threaded and multi-threaded throughput. While single-core tests such as stress-ng (800.09) and Geekbench single-core (844.0) fall into lower percentiles due to the 2.0 GHz base clock, multi-core benchmarks show steady mid-range performance, achieving 6282.15 in stress-ng and 4301.0 in Geekbench. Workloads utilizing parallel threads, such as Clang compilation (7232.0) and Redis SET operations (7.55 million operations per second), maintain consistent average output. In contrast, uncached large-block memory writes (14.02 GB/sec) and database operations reflect hardware bottlenecks during intensive write cycles.",
+    "The server delivers practical resource density by coupling substantial memory and local NVMe capacity with shared CPU resources. This configuration suits scale-out applications, build runners, staging environments, and read-focused caching systems that do not require dedicated core isolation. However, latency-critical databases and heavy single-threaded computational tasks are limited by the shared virtualization model."
   ],
-  "description": "Vultr vc2-8c-32gb is a Cloud Compute server configured with 8 shared vCPUs mapped across 4 physical Intel x86_64 cores operating at 2.0 GHz, supported by 32 GB of system memory and a bundled 640 GB NVMe SSD. Operating with a balanced 1:4 vCPU-to-RAM ratio, the hardware configuration provides 4 GB of memory per core alongside baseline vector instructions including AVX and AES. Benchmark measurements reflect modest single-threaded throughput, with Geekbench single-core at 844.0 and stress-ng single-core at 800.09. However, aggregate processing scales moderately across all cores, achieving a PassMark CPU score of 7986.55 and a stress-ng multi-core result of 6282.15. Uncached memory write bandwidth is limited at 14.02 GB/s, though Redis SET throughput reaches 7.55 million operations per second. Without hardware acceleration, this instance offers cost-efficient capacity for multi-threaded batch tasks, internal tooling, staging environments, and read-oriented distributed services requiring local storage capacity.",
-  "og_description": "Vultr vc2-8c-32gb is a shared-core Cloud Compute instance featuring 8 Intel x86_64 vCPUs, 32 GB RAM, and a bundled 640 GB NVMe SSD, balanced for multi-threaded general workloads.",
-  "meta_description": "The Vultr vc2-8c-32gb is a Cloud Compute instance providing 8 shared Intel vCPUs, 32 GB RAM, and 640 GB NVMe storage for general purpose workloads.",
-  "tagline": "A balanced multi-vCPU compute instance pairing thirty-two gigabytes of memory with generous local NVMe storage for general multi-threaded computing.",
+  "description": "Vultr vc2-8c-32gb is a general-purpose Cloud Compute virtual instance featuring 8 shared vCPUs powered by an Intel x86_64 architecture operating at 2.0 GHz across 4 physical cores. It provides 32 GB of memory, delivering a balanced 1:4 vCPU-to-RAM ratio alongside 640 GB of bundled local NVMe SSD storage and zero GPUs. Benchmark data highlights typical shared-core profiles, where single-threaded execution and uncached memory writes test in lower tiers, while multi-core metrics like Geekbench multi-core (4301.0) and Clang software compilation (7232.0) deliver mid-range output. Redis throughput registers a steady 7.55 million SET operations per second. The server offers practical cost efficiency for balanced resource footprints that need generous local NVMe capacity without requiring sustained single-core clock speeds. It is well matched for continuous integration build servers, multi-threaded staging systems, general web services, and caching layers.",
+  "og_description": "Vultr vc2-8c-32gb is a Cloud Compute instance providing 8 shared Intel vCPUs at 2.0 GHz, 32 GB of RAM, and 640 GB of local NVMe SSD storage, suitable for multi-threaded general utility workloads.",
+  "meta_description": "Vultr vc2-8c-32gb provides 8 shared Intel vCPUs, 32 GB RAM, and 640 GB NVMe storage for balanced general-purpose multi-threaded cloud computing.",
+  "tagline": "Balanced eight-core compute pairing thirty-two gigabytes of memory with generous local NVMe storage for parallel utility workloads.",
   "bullet_points": [
-    "8 shared Intel x86_64 vCPUs running at 2.0 GHz",
-    "32 GB system memory providing a balanced 1:4 vCPU-to-RAM ratio",
-    "Bundled 640 GB NVMe local storage and 1 public IPv4 address",
-    "7.55 million Redis SET operations per second in memory benchmarks",
-    "Average multi-threaded CPU output with PassMark score of 7986.55",
-    "Suitable for CI/CD runners, staging systems, and background workers"
+    "8 shared Intel x86_64 vCPUs (4 physical cores) clocked at 2.0 GHz",
+    "32 GB system memory providing a 1:4 vCPU-to-RAM allocation",
+    "640 GB integrated local NVMe SSD storage without discrete GPUs",
+    "Mid-range multi-core compiling and caching balanced against modest single-core throughput",
+    "Suited for CI/CD build nodes, multi-threaded utility tasks, and caching layers"
   ],
   "categories": [
     "General Purpose",
-    "Burstable & Budget",
-    "Storage & Database"
+    "Storage & Database",
+    "Burstable & Budget"
   ]
 }

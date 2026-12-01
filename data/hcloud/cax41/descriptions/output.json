@@ -1,23 +1,22 @@
 {
   "page": [
-    "Hetzner Cloud cax41 is a cost-optimized, Arm-based instance powered by the Ampere Altra processor family using Neoverse-N1 architecture. It provisioned with 16 shared 64-bit virtual CPUs clocked at 2.0 GHz, alongside 31.0 GB of system memory, yielding approximately 1.95 GB of RAM per vCPU. The instance includes 320 GB of local NVMe SSD storage, with no dedicated hardware GPU acceleration. Hypervisor operations are managed under QEMU.",
-    "Benchmark results demonstrate a clear split between single-threaded efficiency and parallel capacity. While Geekbench single-core performance (1052.0) falls into the weaker quartile and single-threaded bzip3 decompression ranks low at 7.08 GB/sec, multi-core benchmarks show sustained throughput. The stress-ng multi-core score reaches 29117.84, while the Geekbench multi-core score posts 8500.0. Clang software compilation benchmarks reflect solid compilation capability at 15304.0, while static web serving achieves 16.72 GB/sec and Redis SET operations deliver 22.71 million operations per second.",
-    "Because the 16 vCPUs operate on a shared allocation model, the instance prioritizes raw thread concurrency and cost-per-core density over guaranteed, dedicated CPU cycle reservations. Memory throughput remains balanced, delivering 102.2 GB/sec for large-block read operations and 57.91 GB/sec for write operations. However, AI inference tests reflect the limitations of the shared Arm cores lacking specialized matrix extensions, posting lower throughput on token generation.",
-    "The hardware configuration suits scale-out application tiers, multi-threaded CI/CD build environments, web serving, microservices, and general compute workloads where high core counts provide efficiency advantages over x86-based alternatives."
+    "Hetzner Cloud cax41 is an Arm-based cloud virtual machine belonging to the Cost Optimized server family. It is powered by the Ampere Altra processor family based on the Neoverse-N1 microarchitecture running at 2.0 GHz. The instance is configured with 16 shared vCPUs mapped across 16 physical cores with one thread per core, alongside 31.0 GB of system memory, yielding approximately 1.95 GB of RAM per core. Hardware acceleration is absent, with zero GPUs installed, while local persistence is provided by 320 GB of bundled NVMe SSD storage. Public IPv4 connectivity is not included complimentary.",
+    "Benchmark outcomes show distinct characteristics between single-threaded and parallelized tasks. Single-core performance sits in lower percentiles, evidenced by a Geekbench single-core score of 1052.0 and PassMark encryption rating of 2590.29. Similarly, decompression and text processing exhibit weak output, with single-threaded bzip3 decompression achieving 7.08 GB/sec. Conversely, multi-threaded metrics demonstrate solid mid-tier capability, reflected in a Geekbench multi-core score of 8500.0, a stress-ng multi-core CPU mark of 29117.84, and software compilation benchmarks reaching 15304.0 points. Memory subsystem tests yield an uncached read bandwidth of 102.2 GB/sec and uncached write bandwidth of 57.91 GB/sec.",
+    "The 1:2 vCPU-to-memory configuration delivers high core count density within Hetzner Cloud's cost-optimized structure, favoring horizontal throughput over single-thread velocity. The server effectively serves containerized build systems, CI/CD runners, static web serving (measuring 16.72 GB/sec), and in-memory caches such as Redis, which reached 22.71 million operations per second."
   ],
-  "description": "Hetzner Cloud cax41 is an Arm-based cloud instance powered by a 16-core Ampere Altra Neoverse-N1 processor operating at 2.0 GHz on a shared allocation schedule. It includes 31.0 GB of system memory and 320 GB of integrated local NVMe SSD storage, with no GPU hardware present. Across synthetic benchmarks, the server balances modest single-core throughput (Geekbench single-core 1052.0) with consistent multi-core output (Geekbench multi-core 8500.0, stress-ng multi-core 29117.84). The platform achieves 16.72 GB/sec in static web throughput and 22.71 million operations per second in Redis SET operations, while memory bandwidth delivers 102.2 GB/sec for uncached large reads. With an approximately 1:2 memory-to-vCPU ratio and high core density, cax41 serves multi-threaded workloads, containerized web applications, microservices, and continuous integration pipelines prioritizing concurrent compute efficiency.",
-  "og_description": "Hetzner Cloud cax41 is an Arm-based instance powered by 16 shared Ampere Altra Neoverse-N1 cores at 2.0 GHz, 31 GB of RAM, and 320 GB NVMe SSD storage, designed for multi-threaded workloads and cost-effective scaling.",
-  "meta_description": "Hetzner Cloud cax41 is an Arm-based cloud server featuring 16 shared Ampere Altra vCPUs, 31 GB RAM, and 320 GB of local NVMe SSD storage for parallel tasks.",
-  "tagline": "Arm-based virtual server with 16 shared cores, 31 GB memory, and local NVMe storage suited for multi-threaded web services and software compilation.",
+  "description": "Hetzner Cloud cax41 is an Arm-based server from the Cost Optimized tier, powered by an Ampere Altra Neoverse-N1 processor operating at 2.0 GHz. It features 16 shared vCPUs across 16 physical cores, 31.0 GB of system memory (1.95 GB per vCPU), and 320 GB of local NVMe SSD storage without included GPUs or complimentary IPv4 addresses. Benchmark performance reveals modest single-threaded metrics, including a Geekbench single-core score of 1052.0 and lower-tier text processing. However, multi-core throughput is solid, highlighted by a Geekbench multi-core score of 8500.0, a stress-ng multi-core metric of 29117.84, and 22.71 million Redis SET operations per second. With an approximate 1:2 vCPU-to-RAM ratio, the cax41 offers strong compute resource density, making it well-suited for multi-threaded compilation tasks, CI/CD pipelines, containerized microservices, and static web serving.",
+  "og_description": "Hetzner Cloud cax41 features 16 Ampere Altra Arm64 vCPUs, 31.0 GB RAM, and 320 GB NVMe SSD storage. It provides dependable multi-threaded performance for CI/CD builds and web serving.",
+  "meta_description": "Hetzner Cloud cax41 is an Arm64 server with 16 Ampere Altra cores, 31.0 GB RAM, and 320 GB NVMe storage, tailored for multi-threaded cloud workloads.",
+  "tagline": "An Ampere Altra Arm64 server offering 16 shared cores, fast NVMe storage, and high multi-threaded compute density.",
   "bullet_points": [
-    "16 shared Ampere Altra Neoverse-N1 arm64 vCPUs running at 2.0 GHz",
-    "31.0 GB system RAM with 102.2 GB/sec uncached read bandwidth",
-    "320 GB integrated NVMe SSD local storage volume",
-    "Strong multi-threaded efficiency for code compilation and Redis caching",
-    "Tailored for parallel build systems, container nodes, and web serving"
+    "Ampere Altra Neoverse-N1 Arm64 processor with 16 shared vCPUs at 2.0 GHz",
+    "31.0 GB system memory providing approximately 1.95 GB RAM per core",
+    "Bundled 320 GB NVMe SSD local storage volume",
+    "Strong multi-threaded performance for software compilation and Redis caching",
+    "Optimal for CI/CD pipelines, container clusters, and static web traffic"
   ],
   "categories": [
     "Compute Optimized",
-    "Burstable & Budget"
+    "General Purpose"
   ]
 }
