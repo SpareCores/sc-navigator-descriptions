@@ -1,23 +1,24 @@
 {
   "page": [
-    "Microsoft Azure D4plds_v5 is an ARM64-based virtual machine powered by an Ampere ARMv8 Neoverse-N1 processor operating at a fixed 3.0 GHz clock speed. The instance provisions 4 dedicated physical cores without simultaneous multithreading, mapping directly to 4 vCPUs. The hardware includes 64 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of shared L3 cache. Memory capacity is allocated at 8.0 GB, yielding a 1:2 vCPU-to-memory ratio of 2.0 GB per core. The instance includes a bundled 161 GB local SSD storage volume for ephemeral and scratch data, while GPU acceleration is absent.",
-    "Performance benchmarks show moderate execution capabilities across core system operations, with stress-ng single-core (1,822.38) and multi-core (7,232.57) achieving mid-tier category ratings. Large-block memory bandwidth reaches 49.0 GB/sec for uncached reads and 30.16 GB/sec for writes, alongside mid-range throughput in single-threaded gzip compression (24.23 GB/sec) and PassMark database operations (2,832.53). Conversely, compute-intensive tests such as Geekbench single-core (1,112.0) and multi-core (3,670.0), alongside PassMark CPU encryption and overall memory testing, register in the lower performance quartiles.",
-    "From an architectural efficiency standpoint, the dedicated physical cores eliminate hyper-threading resource contention, providing predictable execution for single-threaded processing. However, the reduced memory footprint of 8.0 GB restricts memory-intensive architectures. Additionally, the Ampere ARM architecture lacks AVX, AVX-512, and AMX vector extensions, making it less capable for dense mathematical routines or large machine learning tasks, as reflected in lower LLM prompt processing speeds.",
-    "The Microsoft Azure D4plds_v5 instance is appropriate for scale-out web serving, lightweight microservices, containerized deployment pipelines, and ARM64-native CI/CD build environments that leverage fast local scratch SSD storage without exceeding modest memory limits."
+    "Microsoft Azure D4plds_v5 is an ARM-based virtual machine configured with 4 dedicated vCPUs operating at 3.0 GHz, running on Ampere ARMv8 Neoverse-N1 hardware. Unlike standard balanced instances, the instance provides a low memory-to-core ratio of 2.0 GB per vCPU, totaling 8.0 GB of system RAM. Hardware acceleration is absent with zero GPUs, but the server bundles 161 GB of local SSD temporary storage along with support for Azure Premium Storage.",
+    "Benchmark evaluations position the Ampere Neoverse-N1 cores in the mid-range for raw computational throughput. Synthetic compute tests show average scores in stress-ng multi-core (7232.57) and single-core (1822.38) metrics, alongside standard performance in gzip compression at 24.23 GB/sec and PassMark database operations at 2832.53. However, general-purpose synthetic workloads such as Geekbench 6 single-core (1112.0) and multi-core (3670.0), PassMark CPU score (3209.2), and Redis SET throughput (5.68 million ops/sec) place the instance within lower comparative percentiles, constrained in part by modest memory subsystem scores.",
+    "From an operational cost-efficiency perspective, the D4plds_v5 trades high RAM density for a leaner hardware profile, reducing the overhead per compute core for environments where 2 GB of RAM per vCPU is sufficient. The integration of 161 GB of fast local SSD storage avoids secondary storage costs for scratch disks or swap space, though network-attached storage is necessary for persistent state.",
+    "This instance profile is best suited for compute-focused, memory-lean applications such as containerized microservices, build nodes, CI/CD pipeline workers, batch processing tasks, and static web serving workloads compiled for arm64 architectures."
   ],
-  "description": "Microsoft Azure D4plds_v5 is a general-purpose, compute-lean virtual machine powered by a 4-core Ampere ARMv8 Neoverse-N1 processor running at 3.0 GHz. Built on an arm64 architecture, the instance provides 4 dedicated vCPUs with 1 thread per core, backed by 8.0 GB of memory (2.0 GB per vCPU) and a bundled 161 GB local SSD storage disk. Synthetic benchmarks demonstrate consistent middle-tier performance in stress-ng multi-core testing, large-block uncached memory operations, and PassMark database functions. However, Geekbench metrics and PassMark memory benchmarks fall into lower performance brackets due to modest memory density and lack of advanced vector extensions. The instance trades high memory capacity for dedicated core consistency and cost-effective ARM compute, making it well suited for horizontal web tiers, lightweight containerized services, microservices, and development workloads with modest memory demands.",
-  "og_description": "Microsoft Azure D4plds_v5 is an ARM64 virtual machine featuring 4 dedicated Ampere Neoverse-N1 cores at 3.0 GHz, 8 GB of RAM, and 161 GB of local SSD storage, suited for lightweight compute and web service workloads.",
-  "meta_description": "Microsoft Azure D4plds_v5 features 4 dedicated Ampere Neoverse-N1 ARM64 cores, 8 GB RAM, and a bundled 161 GB local SSD for compute-focused scale-out workloads.",
-  "tagline": "Dedicated ARM64 processing with bundled local SSD storage for efficient, compute-lean cloud workloads and microservices.",
+  "description": "Microsoft Azure D4plds_v5 is a general-purpose, low-memory ARM-based virtual machine powered by a 4-core Ampere ARMv8 Neoverse-N1 processor clocked at 3.0 GHz. Designed with a 1:2 vCPU-to-memory ratio, the instance provides 8.0 GB of RAM alongside 161 GB of fast local SSD storage, with no integrated GPUs. Synthetic benchmarks place its raw compute capacity in the middle tier, evidenced by stress-ng multi-core scores of 7232.57, though Geekbench and memory subsystem evaluations reflect more modest overall throughput. The inclusion of local NVMe-equivalent SSD space benefits temporary caching and scratch operations without external volume fees. The D4plds_v5 is appropriate for cost-sensitive, scale-out workloads compatible with arm64 architectures, such as microservices, continuous integration agents, batch jobs, and lightweight web frontends.",
+  "og_description": "Microsoft Azure D4plds_v5 is an arm64 virtual machine featuring 4 Ampere Neoverse-N1 cores at 3.0 GHz, 8.0 GB of RAM, and 161 GB of local SSD storage suited for lightweight compute tasks.",
+  "meta_description": "Microsoft Azure D4plds_v5 is an arm64 instance featuring 4 Ampere Neoverse-N1 cores at 3.0 GHz, 8.0 GB RAM, and 161 GB local SSD storage for scale-out workloads.",
+  "tagline": "An arm64 compute profile offering 4 dedicated Ampere cores, 8 GB of RAM, and bundled local SSD storage for efficient scale-out workloads.",
   "bullet_points": [
-    "Ampere ARMv8 Neoverse-N1 processor with 4 dedicated physical cores at 3.0 GHz",
-    "8.0 GB system memory providing a 1:2 vCPU-to-RAM ratio",
-    "161 GB bundled local SSD storage for high-speed temporary caching",
-    "Hardware-level AES cryptographic support on an ARM64 architecture",
-    "Balanced performance profile for web microservices and CI/CD pipelines"
+    "4 dedicated Ampere ARMv8 Neoverse-N1 cores clocked at 3.0 GHz",
+    "8.0 GB total system memory (2.0 GB per core ratio)",
+    "Bundled 161 GB local SSD temporary storage volume",
+    "Hardware-level AES cryptographic instruction support",
+    "Suited for arm64 microservices, CI/CD runners, and batch processing"
   ],
   "categories": [
     "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

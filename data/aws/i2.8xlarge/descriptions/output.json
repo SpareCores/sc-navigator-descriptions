@@ -1,23 +1,23 @@
 {
   "page": [
-    "Amazon Web Services i2.8xlarge is a legacy generation, storage-optimized virtual machine provisioned on the Xen hypervisor. It is powered by the Intel Xeon E5-2670 v2 processor operating at 2.5 GHz, providing 32 vCPUs across 16 physical cores with simultaneous multithreading enabled. The instance is configured with 244.0 GB of system memory, averaging 7.62 GB per vCPU, and includes 6,400 GB of directly attached local SSD storage. Network connectivity is rated at a 10 Gbps baseline bandwidth, and no GPU hardware is present.",
-    "Benchmark results demonstrate the architectural characteristics of the underlying Ivy Bridge hardware. Single-core throughput is constrained, reflected by a Geekbench single-core score of 534.0 and single-threaded bzip3 decompression at 7.4 GB/sec, placing in the lower percentiles. In contrast, multi-threaded metrics remain competitive for general data processing, achieving a PassMark CPU score of 29,387.12, multi-core stress-ng at 27,789.21, and Redis SET throughput exceeding 11.15 million operations per second. Memory bandwidth yields 82.93 GB/sec on uncached 256 MB read blocks and 37.47 GB/sec on writes.",
-    "From a cost-efficiency perspective, the resource profile prioritizes dense local solid-state storage and memory capacity over single-thread compute efficiency. The inclusion of 6,400 GB bundled local SSD eliminates external EBS transfer latency and attached volume fees for high-IOPS applications. The trade-off is the older CPU microarchitecture lacking newer vector instruction sets like AVX-512, which diminishes suitability for modern instruction-heavy operations and large language model inference.",
-    "The i2.8xlarge instance fits I/O-intensive workloads requiring large amounts of local scratch space or fast disk access. It is appropriate for relational databases, distributed NoSQL datastores, Redis caching layers, and high-throughput data warehousing tasks."
+    "Amazon Web Services i2.8xlarge is a dedicated second-generation storage-optimized instance virtualized via Xen. It is driven by an Intel Xeon E5-2670 v2 processor operating at 2.5 GHz, delivering 16 physical cores and 32 vCPUs via hyperthreading. Memory capacity is substantial at 244.0 GB of RAM (7.62 GB per vCPU), paired with 6400 GB of attached local SSD storage and a baseline network throughput of 10 Gbps. It contains no GPU hardware acceleration.",
+    "Benchmark data reflects the legacy architecture of the Ivy Bridge-EP CPU. Single-core performance metrics are constrained, with Geekbench single-core scoring in the bottom 10% (534.0) alongside weak single-threaded gzip compression (20.36 GB/sec) and bzip3 decompression (7.4 GB/sec). Modern instruction set extensions like AVX-512 and AMX are absent. However, aggregate multi-core throughput remains steady in the middle tier, evidenced by a Geekbench multi-core score of 5071.0, a PassMark CPU score of 29387.12, and Redis SET throughput reaching 11.15 million operations per second.",
+    "The primary efficiency tradeoff for the i2.8xlarge lies in its dense local SSD capacity combined with large system memory, balanced against older per-core compute performance. It provides high I/O throughput and caching capabilities without requiring modern vector extensions. As a result, it is best suited for storage-heavy databases, NoSQL clusters, transactional engines, and large-scale data caches that depend on local disk capacity and memory rather than intensive single-thread calculation."
   ],
-  "description": "Amazon Web Services i2.8xlarge is a storage-optimized instance operating on the Xen hypervisor, powered by an Intel Xeon E5-2670 v2 processor running at 2.5 GHz. The configuration allocates 32 dedicated vCPUs from 16 physical cores, 244.0 GB of RAM, and 6,400 GB of bundled local SSD storage, backed by a 10 Gbps baseline network interface. The instance shows average multi-core processing with a PassMark CPU score of 29,387.12 and 11.15 million Redis SET operations per second, though single-core metrics like the Geekbench single-core score of 534.0 reflect older CPU silicon. The substantial integrated local SSD capacity provides high throughput for I/O-heavy applications without additional attached storage costs. This configuration is suited for large transactional databases, distributed NoSQL systems, in-memory caches, and batch ETL data processing.",
-  "og_description": "Amazon Web Services i2.8xlarge is a storage-optimized instance featuring 32 vCPUs on Intel Xeon E5-2670 v2 hardware, 244 GB of memory, and 6,400 GB of integrated local SSD storage.",
-  "meta_description": "Amazon Web Services i2.8xlarge provides 32 vCPUs, 244 GB RAM, 6,400 GB local SSD storage, and 10 Gbps network bandwidth for I/O-heavy workloads.",
-  "tagline": "Dense storage-optimized architecture delivering 32 vCPUs, 244 GB RAM, and 6,400 GB of integrated high-speed local solid-state storage.",
+  "description": "Amazon Web Services i2.8xlarge is a Xen-virtualized, storage-optimized instance powered by an Intel Xeon E5-2670 v2 processor at 2.5 GHz, offering 16 physical cores and 32 vCPUs. The hardware configuration features 244.0 GB of memory, 6400 GB of local SSD storage, and a baseline network throughput of 10 Gbps, with zero GPUs. Benchmark evaluation reveals modest single-threaded performance, with Geekbench single-core placing in the bottom 10% and weak single-threaded compression throughput. Conversely, multi-threaded operations, memory bandwidth, and database benchmarks land in the median 50%, generating 11.15 million Redis SET operations per second and a PassMark CPU score of 29387.12. The instance trades modern per-core processing speed for high local storage volume and expansive memory capacity, making it appropriate for I/O-intensive databases, distributed caching, and storage-centric enterprise workloads.",
+  "og_description": "Amazon Web Services i2.8xlarge features 32 vCPUs via Intel Xeon E5-2670 v2, 244 GB RAM, 6400 GB local SSD storage, and 10 Gbps networking, suited for storage-heavy database workloads.",
+  "meta_description": "Amazon Web Services i2.8xlarge offers 32 vCPUs, 244 GB RAM, and 6400 GB local SSD storage on Intel Xeon hardware for storage-intensive workloads.",
+  "tagline": "Storage-focused architecture pairing 32 vCPUs and 244 GB RAM with 6400 GB of local SSD capacity.",
   "bullet_points": [
-    "32 vCPUs and 16 physical cores powered by Intel Xeon E5-2670 v2 at 2.5 GHz",
-    "244.0 GB system RAM with 7.62 GB allocation per vCPU",
-    "6,400 GB bundled local SSD storage for low-latency I/O operations",
-    "10 Gbps baseline network interface throughput without accelerator GPUs",
-    "Tailored for transactional databases, NoSQL stores, and high-throughput caching"
+    "Powered by Intel Xeon E5-2670 v2 with 16 physical cores and 32 vCPUs",
+    "Includes 244.0 GB RAM and 6400 GB of integrated local SSD storage",
+    "Provides 10 Gbps baseline network bandwidth without discrete GPUs",
+    "Delivers balanced multi-core throughput and 11.15M Redis SET operations per second",
+    "Well suited for high-capacity databases, distributed caches, and I/O-heavy workloads"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }

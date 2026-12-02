@@ -1,22 +1,25 @@
 {
   "page": [
-    "Amazon Web Services i3en.6xlarge is a storage-optimized instance running on the AWS Nitro hypervisor. The compute layer is powered by an x86_64 Intel Xeon 8259CL processor clocked at 3.1 GHz, offering 12 physical cores and 24 vCPUs via hyperthreading. Memory capacity sits at 192.0 GB of DDR4 RAM clocked at 3 GHz, giving an 8:1 memory-to-vCPU ratio (8.0 GB per vCPU). The instance does not include a GPU, but comes integrated with 15,000 GB of local NVMe SSD storage and 25 Gbps baseline network bandwidth.",
-    "Benchmark results highlight an architecture oriented toward multi-threaded parallel throughput and large dataset access rather than peak single-core speed. PassMark CPU score (20,289.31) and multi-core stress-ng (20,294.6) both register in the middle 50% percentile, while single-thread stress-ng (1,284.79) and Geekbench single-core (1,041.0) sit in the lower 25%. In-memory execution delivers consistent middle-tier throughput, demonstrated by 19.46 million Redis SET operations per second and 106.0 GB/sec uncached read bandwidth. Instruction set support includes AVX and AVX-512F, with missing extensions such as AVX-512 VNNI limiting heavier machine learning inference tasks, as reflected in lower prompt processing rates on 7B LLM models.",
-    "From an infrastructure efficiency perspective, the i3en.6xlarge offers high value where extreme local storage capacity and memory density are required simultaneously. The tradeoff lies in its moderate per-thread compute performance, making it inefficient for CPU-bound serial execution. It fits distributed databases, NoSQL clusters, search indexing engines, big data analytics, and large distributed file systems needing immediate access to 15 TB of local fast storage."
+    "Amazon Web Services i3en.6xlarge is a storage-optimized instance built on the Nitro hypervisor architecture, engineered primarily for high-capacity local storage and balanced throughput. It features an Intel Xeon 8259CL x86_64 processor clocked at 3.1 GHz, offering 12 physical cores and 24 vCPUs via multithreading. Backing the compute profile is 192.0 GB of DDR4 memory running at 3 GHz (allocating 8.0 GB per vCPU), paired with 35 MB of L3 cache and hardware support for AVX and AVX-512 extensions.",
+    "A key hardware characteristic of the instance is its massive bundled local NVMe SSD storage tier totaling 15,000 GB, accompanied by 25 Gbps of baseline network bandwidth. No hardware accelerators or GPUs are included. Benchmark data reflects average multi-core and overall system throughput, recording a PassMark CPU score of 20,289.31 and Geekbench multi-core score of 8,227.0. Memory throughput reaches 106.0 GB/sec for uncached large-block reads and 47.92 GB/sec for writes.",
+    "Performance tradeoffs are evident in single-threaded compute, where Geekbench single-core (1,041.0) and stress-ng single-core (1,284.79) metrics place in the bottom 25th percentile. Similarly, single-threaded gzip compression and 7B LLM prompt processing exhibit weaker performance. In contrast, multi-threaded operations\u2014such as multi-threaded bzip3 decompression at 66.11 GB/sec and Redis SET operations exceeding 19.46 million operations per second\u2014perform firmly in the mid-range.",
+    "From a cost-efficiency perspective, the platform delivers strong resource density by pairing extensive local NVMe flash storage with substantial RAM on dedicated vCPU allocations. The instance is best suited for I/O-heavy distributed data systems, high-density NoSQL databases, search clusters, data warehousing nodes, and large-scale log analytics where local capacity and network speed take precedence over raw single-core execution speed."
   ],
-  "description": "Amazon Web Services i3en.6xlarge is a storage-optimized virtual machine operating on the AWS Nitro System. Powered by an Intel Xeon 8259CL processor running at 3.1 GHz, it delivers 24 vCPUs across 12 physical cores along with 192.0 GB of DDR4 memory. The instance features 15,000 GB of attached local NVMe SSD storage and 25 Gbps baseline network throughput, with no bundled GPU hardware. In benchmarks, it exhibits moderate multi-core processing with a PassMark score of 20,289.31 and 19.46 million Redis SET operations per second, though single-core metrics fall into lower performance brackets. The hardware balance provides substantial local NVMe capacity and memory density, making it a targeted match for distributed data stores, NoSQL databases, search engines, and data-intensive analytical pipelines requiring low-latency storage access.",
-  "og_description": "Amazon Web Services i3en.6xlarge features 24 vCPUs, 192 GB DDR4 RAM, 15 TB NVMe SSD storage, and 25 Gbps network bandwidth, delivering high-density local capacity for data-intensive workloads.",
-  "meta_description": "Amazon Web Services i3en.6xlarge offers 24 vCPUs, 192 GB RAM, and 15 TB NVMe SSD storage, tailored for distributed data stores and high-density indexing.",
-  "tagline": "Dense 15 TB NVMe storage paired with 192 GB RAM and 24 vCPUs for large-scale distributed databases.",
+  "description": "Amazon Web Services i3en.6xlarge is a storage-optimized virtual machine powered by the Nitro hypervisor and an Intel Xeon 8259CL processor running at 3.1 GHz. Configured with 24 vCPUs across 12 physical cores and 192.0 GB of DDR4 memory, it bundles 15,000 GB of high-speed local NVMe SSD storage and 25 Gbps baseline network bandwidth without discrete GPUs. Benchmark results illustrate average multi-core execution (PassMark score of 20,289.31) alongside average memory bandwidth, achieving 106.0 GB/sec on large read blocks and 19.46 million Redis SET operations per second. However, single-core processing metrics, such as a Geekbench single-core score of 1,041.0, place in the lower quartile. The instance provides strong storage-to-compute density, making it technically well matched for distributed databases, log indexing engines, data warehousing, and I/O-intensive caching workloads.",
+  "og_description": "Amazon Web Services i3en.6xlarge is a storage-optimized server offering 24 vCPUs, 192 GB DDR4 RAM, 15,000 GB of local NVMe SSD storage, and 25 Gbps networking for data-intensive storage workloads.",
+  "meta_description": "Amazon Web Services i3en.6xlarge provides 24 vCPUs, 192 GB RAM, and 15,000 GB local NVMe SSD storage over a 25 Gbps network for high-I/O workloads.",
+  "tagline": "Dense 15 TB local NVMe storage and 192 GB RAM configured for high-throughput, data-intensive distributed database architectures.",
   "bullet_points": [
-    "24 vCPUs (12 physical cores) powered by Intel Xeon 8259CL at 3.1 GHz",
-    "192.0 GB DDR4 memory with 8.0 GB allocation per vCPU",
-    "15,000 GB local NVMe SSD storage integrated directly",
-    "25 Gbps baseline network performance on the AWS Nitro hypervisor",
-    "Tailored for NoSQL engines, distributed databases, and high-capacity indexing"
+    "12 physical cores and 24 vCPUs via Intel Xeon 8259CL at 3.1 GHz",
+    "192.0 GB DDR4 system memory with 8.0 GB per vCPU allocation",
+    "15,000 GB high-capacity local NVMe SSD storage included",
+    "25 Gbps baseline network bandwidth running on AWS Nitro hypervisor",
+    "Average multi-core throughput alongside lower-tier single-threaded compute",
+    "Tailored for distributed NoSQL databases, log search engines, and data lakes"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }

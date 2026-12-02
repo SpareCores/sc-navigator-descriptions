@@ -1,22 +1,21 @@
 {
   "page": [
-    "Microsoft Azure DC2ads_v5 is a general-purpose virtual machine configuration powered by an AMD EPYC 9V74 processor running under Microsoft Hyper-V. The instance provides 2 vCPUs derived from a single physical core with simultaneous multithreading (2 threads per core). It is provisioned with 8.0 GB of RAM, yielding a balanced 1:4 vCPU-to-memory ratio (4.0 GB per vCPU), and features 32 MB of L3 cache alongside an 81 GB local SSD for temporary storage. The instance does not include dedicated GPU acceleration or bundled complimentary public IPv4 addresses.",
-    "Benchmark results reflect the entry-level compute capacity of a single-core, dual-thread hardware allocation. The instance scored 1981.87 in stress-ng single-core tests, placing in the average middle tier, but multi-core throughput registered in the bottom 10% across the fleet. Similarly, Geekbench metrics produced scores of 1154.0 in single-core and 1390.0 in multi-core testing, with PassMark CPU benchmarks rating at 2340.49 and database operations at 710.55. Redis performance reached 1.66 million SET operations per second, constrained by overall CPU thread concurrency.",
-    "From an architectural and cost-efficiency perspective, the DC2ads_v5 offers an entry-tier footprint capable of running standard enterprise utilities without overprovisioning CPU resources. While compute density is naturally limited by the physical single-core allocation, the inclusion of 81 GB of local solid-state storage reduces dependencies on external block volumes for ephemeral files. It represents an efficient baseline for lightweight backend utilities, small development environments, and low-traffic web services where high computational throughput is not required."
+    "Microsoft Azure DC2ads_v5 is a general-purpose virtual machine running on the Hyper-V hypervisor. The hardware profile is powered by an x86_64 AMD EPYC 9V74 processor offering 2 dedicated vCPUs mapped across 1 physical core with 2 threads. Cache hierarchy includes 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache. Memory capacity is configured at 8.0 GB of RAM, maintaining a balanced 1:4 vCPU-to-RAM ratio of 4.0 GB per vCPU. Local temporary storage consists of an 81 GB SSD, and the instance does not feature dedicated GPU acceleration.",
+    "Benchmark outcomes demonstrate entry-level throughput constrained by the single physical core configuration. While stress-ng single-core execution sits in the average band with a score of 1981.87, multi-threaded stress-ng throughput remains at 1981.87 in the bottom 10%. Geekbench testing produces 1154.0 on single-core and 1390.0 on multi-core, with sub-tests such as clang compilation (1572.0) and ray tracing (1768.0) ranking in the lowest decile. Similarly, the PassMark CPU evaluation yielded 2340.49 alongside an encryption score of 1433.83 and a memory score of 1350.39. Redis performance peaked at 1.66 million SET operations per second, reflecting poor overall database throughput (710.55).",
+    "Given the low compute footprint and constrained multi-core capacity, the DC2ads_v5 prioritizes low-density resource utilization. The trade-off is clear: limited parallelism and weak compute scores prevent it from serving high-demand compute or intensive multi-threaded workloads. Instead, this virtual machine suits lightweight tasks, development environments, background job processors, low-traffic web applications, and utility workloads needing moderate memory and local SSD scratch storage without high CPU overhead."
   ],
-  "description": "Microsoft Azure DC2ads_v5 is a general-purpose virtual machine equipped with 2 vCPUs from a single AMD EPYC 9V74 physical core and 8.0 GB of memory, maintaining a 1:4 vCPU-to-RAM ratio. Built on Microsoft Hyper-V, the instance includes an 81 GB local SSD for ephemeral storage without integrated GPU hardware. Across benchmark suites, the server exhibits baseline compute throughput consistent with its 2-thread footprint, posting 1981.87 in stress-ng single-core testing, a Geekbench multi-core score of 1390.0, and 1.66 million Redis SET operations per second. Hardware cryptographic flags including AES, VAES, and SHA-NI are available. Given the compact physical CPU profile paired with modest local storage, the DC2ads_v5 serves as a cost-efficient general-purpose host for lightweight internal tooling, small databases, staging environments, and entry-level web serving.",
-  "og_description": "Microsoft Azure DC2ads_v5 features 2 vCPUs on an AMD EPYC 9V74 processor, 8.0 GB of RAM, and an 81 GB local SSD. It offers an efficient baseline configuration for entry-level workloads.",
-  "meta_description": "Microsoft Azure DC2ads_v5 provides 2 vCPUs via AMD EPYC 9V74, 8 GB RAM, and an 81 GB local SSD for lightweight general-purpose cloud workloads.",
-  "tagline": "Compact dual-thread general-purpose server featuring AMD EPYC architecture with dedicated local SSD storage for lightweight cloud workloads.",
+  "description": "Microsoft Azure DC2ads_v5 is an entry-level general-purpose instance featuring 2 dedicated vCPUs and 8.0 GB of RAM powered by an AMD EPYC 9V74 x86_64 processor across 1 physical core. It includes 32 MB of L3 cache, an 81 GB local SSD, and zero GPUs. Benchmark profiles reflect the constrained core count, showing average single-core stress-ng performance (1981.87) but bottom-decile multi-core figures across Geekbench (1390.0) and PassMark CPU (2340.49). With 4.0 GB of memory per core and an 81 GB local disk, this instance provides a cost-efficient balance for small web servers, test environments, and low-intensity background tasks rather than CPU-bound operations.",
+  "og_description": "Microsoft Azure DC2ads_v5 features 2 dedicated vCPUs on an AMD EPYC 9V74 processor, 8.0 GB of RAM, and an 81 GB local SSD, providing balanced general-purpose capacity for lightweight workloads.",
+  "meta_description": "Microsoft Azure DC2ads_v5 offers 2 dedicated vCPUs via AMD EPYC 9V74, 8.0 GB RAM, and an 81 GB local SSD for lightweight general-purpose workloads.",
+  "tagline": "A dual-vCPU AMD EPYC configuration offering 8 GB memory and local SSD storage for lightweight everyday compute needs.",
   "bullet_points": [
-    "Powered by an AMD EPYC 9V74 processor offering 2 vCPUs across 1 physical core",
-    "8.0 GB memory configuration maintaining a standard 1:4 compute-to-RAM ratio",
-    "Bundled 81 GB local SSD for high-speed temporary storage",
-    "Hardware cryptographic extensions including AES, VAES, and SHA-NI",
-    "Suited for small database engines, staging environments, and low-traffic web applications"
+    "Powered by an AMD EPYC 9V74 processor (2 vCPUs, 1 physical core, 2 threads)",
+    "8.0 GB memory providing a balanced 4.0 GB RAM per vCPU allocation",
+    "Bundles an 81 GB local SSD for fast scratch disk access",
+    "Average single-core capability but limited multi-core processing density",
+    "Best fit for lightweight web serving, testing environments, and low-scale utilities"
   ],
   "categories": [
-    "General Purpose",
-    "Storage & Database"
+    "General Purpose"
   ]
 }

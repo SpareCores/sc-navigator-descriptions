@@ -1,21 +1,22 @@
 {
   "page": [
-    "Microsoft Azure M416s_10_v3 is a memory-optimized virtual machine instance engineered for hyper-scale in-memory computing workloads. Built on Microsoft Hyper-V virtualization and utilizing the x86_64 architecture with Intel processors, the instance delivers 416 dedicated virtual CPUs. System memory totals 9,496 GB, yielding an extensive memory-to-core allocation of approximately 22.83 GB per vCPU. Discrete GPU hardware is omitted from this configuration.",
-    "The instance features no integrated local ephemeral storage, requiring workloads to attach remote storage volumes, with native support for Premium Storage tiers. The absence of local disk drives emphasizes external data tiering, shifting I/O operational dependencies to remote storage infrastructure. Given the scale of 416 dedicated execution threads and nearly 9.5 TB of volatile memory, resource contention is minimized through dedicated CPU core allocation.",
-    "From a cost efficiency perspective, M416s_10_v3 concentrates massive memory capacity and processing scale into a single virtual server. This consolidated architecture provides an alternative to multi-node distributed clusters, eliminating inter-node network synchronization overhead for datasets that fit entirely within volatile memory. The platform is targeted at enterprise deployments, such as large-scale SAP HANA environments, extensive in-memory relational databases, and heavy data analytics pipelines."
+    "Microsoft Azure M416s_10_v3 is a memory-optimized virtual machine from the MSHighMemoryv3 family, hosted on the Hyper-V hypervisor. The instance features an x86_64 Intel processor architecture, delivering 416 dedicated vCPUs paired with 9,496.0 GB of system memory. This configuration establishes a high memory-to-compute ratio of 22.83 GB per core, targeting environments requiring massive physical memory footprints. The server provisions zero GPUs, directing all system power entirely to general-purpose and memory-centric x86_64 execution.",
+    "Storage architecture on this instance relies entirely on remote solutions, as zero local disk storage is included in the base profile. Data persistence requires attaching remote block volumes, utilizing Azure Premium Storage capabilities to meet necessary I/O thresholds. Network configuration does not provide complimentary public IPv4 addresses. Dedicated vCPU allocation ensures dedicated processing threads without CPU overcommit or virtualization noisy-neighbor issues, maintaining consistent core utilization across all 416 virtual threads.",
+    "From an infrastructure investment standpoint, the profile consolidates computational and memory resources at an ultra-dense tier rather than distributing workloads across multiple smaller hosts. The trade-off is the absence of local ephemeral scratch disks and hardware coprocessors, requiring adequate external network storage provisioning. The instance is designed specifically for extremely large in-memory databases, such as SAP HANA deployments, massive in-memory caching systems, large-scale enterprise resource planning backends, and intensive transactional analytics."
   ],
-  "description": "The Microsoft Azure M416s_10_v3 is a dedicated, memory-optimized virtual machine tailored for extreme in-memory enterprise workloads. Powered by Intel x86_64 processors managed under Microsoft Hyper-V, the configuration provides 416 dedicated vCPUs and 9,496 GB of system RAM, yielding a high ratio of approximately 22.83 GB of memory per virtual processor. The instance contains no onboard local storage, depending entirely on external remote storage systems with support for Premium Storage tiers, and contains no hardware GPU accelerators. By aggregating nearly 9.5 TB of memory within a single compute boundary, the instance eliminates the architectural complexity and latency overhead inherent to distributed clustering. These hardware dimensions make the M416s_10_v3 well-suited for mission-critical deployments including ultra-large SAP HANA installations, massive in-memory transactional and analytical databases, and heavy real-time data processing engines requiring vast volatile memory capacity.",
-  "og_description": "Microsoft Azure M416s_10_v3 is a memory-optimized instance featuring 416 dedicated Intel x86_64 vCPUs and 9,496 GB of RAM, designed for large-scale in-memory database and enterprise workloads.",
-  "meta_description": "Microsoft Azure M416s_10_v3 provides 416 dedicated Intel x86_64 vCPUs and 9,496 GB of RAM for large in-memory databases without local storage.",
-  "tagline": "High-density compute instance pairing 416 dedicated processor cores with 9.5 terabytes of system memory for massive in-memory enterprise operations.",
+  "description": "Microsoft Azure M416s_10_v3 is a memory-optimized virtual machine from the MSHighMemoryv3 family, designed for massive enterprise workloads on the Hyper-V hypervisor. Built on an Intel x86_64 processor architecture, the instance provides 416 dedicated vCPUs and 9,496.0 GB of memory, equating to 22.83 GB of RAM per core. The configuration includes no integrated local storage and no GPU accelerators, using Azure Premium Storage for persistent block devices. Dedicated CPU provisioning guarantees consistent multi-threaded throughput across all 416 cores without resource contention. Because the platform contains no local NVMe disks or graphics acceleration, the profile represents a specialized trade-off tuned specifically toward extreme memory capacity and high compute thread density. It is primarily matched to enterprise-grade in-memory database engines like SAP HANA, extensive real-time analytical caches, and large transactional database systems.",
+  "og_description": "Microsoft Azure M416s_10_v3 is a memory-optimized Hyper-V instance offering 416 dedicated Intel x86_64 vCPUs, 9,496 GB RAM, and Premium Storage capability for massive enterprise in-memory database workloads.",
+  "meta_description": "Microsoft Azure M416s_10_v3 delivers 416 dedicated Intel x86_64 vCPUs and 9,496 GB of RAM on Hyper-V for extreme-scale in-memory database workloads.",
+  "tagline": "A high-capacity memory-optimized architecture delivering dedicated compute threads and massive memory allocation for extensive in-memory enterprise databases and analytics.",
   "bullet_points": [
-    "416 dedicated Intel x86_64 vCPUs on Microsoft Hyper-V",
-    "9,496 GB total system memory (~22.83 GB per vCPU)",
-    "Zero onboard local storage, utilizing external Premium Storage",
-    "GPU-free configuration tailored for massive volatile memory capacity",
-    "Engineered for ultra-large SAP HANA and in-memory enterprise databases"
+    "416 dedicated x86_64 Intel vCPUs on Hyper-V",
+    "9,496.0 GB total system memory (22.83 GB per vCPU)",
+    "No integrated local disk, supports Azure Premium Storage",
+    "Accelerator-free deployment with zero provisioned GPUs",
+    "Tailored for SAP HANA and large-scale in-memory databases"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

@@ -1,24 +1,25 @@
 {
   "page": [
-    "Amazon Web Services i7i.xlarge is a storage-optimized virtual instance powered by the AWS Nitro System. It is equipped with an Intel Xeon 8559C processor running at 3.2 GHz across 4 vCPUs and 2 dedicated physical cores on the x86_64 architecture. The underlying CPU incorporates 320 MB of L3 cache alongside support for advanced instruction sets including AVX-512 and Intel AMX. The instance includes 32.0 GB of high-speed DDR5 memory operating at 6 GHz, providing an allocation of 8.0 GB of RAM per physical core.",
-    "Storage configuration features a bundled 937 GB local NVMe SSD, avoiding external network storage latency for persistent and scratch operations. Complementing this local storage setup is a baseline network bandwidth of 2 Gbps. Graphical acceleration is absent, with zero GPUs allocated to this instance profile.",
-    "Benchmark results highlight strong single-core compute performance, evidenced by a top-tier Geekbench single-core score of 2299.0 and top-quartile rates in single-threaded gzip compression and bzip3 decompression. Conversely, multi-threaded throughput exhibits limitations due to the low total core count, reflecting lower ratings in multi-core stress testing and software compilation benchmarks. Uncached memory read bandwidth also sits in the lower quartile, though local small-block cached throughput and Redis key-value workloads maintain consistent mid-tier metrics.",
-    "Qualitatively, the hardware composition delivers a balanced cost-efficiency profile for I/O-intensive workloads needing moderate compute density and high-speed local disk capacity. The primary tradeoff lies in the low core ceiling and modest baseline network bandwidth, which restricts high-throughput distributed tasks. The configuration is primarily fit for transactional databases, in-memory caching systems with local persistence, log processing, and low-concurrency data services."
+    "Amazon Web Services i7i.xlarge is a storage-optimized instance built on the AWS Nitro System and powered by the x86_64 Intel Xeon 8559C processor clocked at 3.2 GHz. The hardware configuration includes 4 vCPUs across 2 physical cores with multithreading enabled, supported by 320 MB of L3 cache. It incorporates 32.0 GB of high-speed DDR5 memory operating at 6 GHz, offering 8.0 GB per core. For I/O-intensive workloads, it bundles 937 GB of integrated local NVMe SSD storage alongside a baseline network throughput of 2 Gbps. No hardware accelerators or GPUs are included.",
+    "Benchmark results demonstrate strong single-core compute performance, highlighted by a top-tier Geekbench single-core score of 2299.0, single-threaded gzip compression at 34.34 GB/sec, and single-threaded bzip3 decompression at 14.1 GB/sec. The instance also delivers strong text processing throughput. However, overall multi-core scalability is limited due to the 4-vCPU ceiling, as reflected in lower rankings for multi-core stress-ng tests, multi-threaded bzip3 decompression, and Clang software compilation. Uncached large-block read memory bandwidth also trails broader category averages.",
+    "The presence of 937 GB of dedicated local NVMe SSD storage paired with a high memory-to-vCPU ratio yields solid resource density for data processing without incurring remote storage overhead. The configuration delivers 6.18 million Redis SET operations per second and steady database transaction throughput, making it particularly cost-efficient for low-latency operational workloads that do not require heavy parallel CPU execution.",
+    "Given its combination of high per-core execution speed, fast DDR5 capacity, and fast local NVMe storage, the i7i.xlarge is well tailored for standalone relational and NoSQL databases, in-memory caching tiers, log ingestion pipelines, and local data ETL tasks."
   ],
-  "description": "Amazon Web Services i7i.xlarge is a storage-optimized cloud instance engineered for I/O-intensive and low-latency database workloads. It operates on an Intel Xeon 8559C processor at 3.2 GHz, delivering 4 vCPUs across 2 physical cores on the x86_64 architecture with 320 MB of L3 cache and AMX support. System memory includes 32.0 GB of DDR5 RAM operating at 6 GHz, establishing an 8:1 memory-to-vCPU ratio. Storage is bundled with a dedicated 937 GB local NVMe SSD, paired with a baseline network bandwidth of 2 Gbps and no integrated GPUs. Benchmark evaluations demonstrate exceptional single-thread performance, ranking in the top decile for Geekbench single-core, alongside strong single-threaded compression throughput. However, its modest core count limits multi-threaded compiling and heavy parallel processing. The server offers cost-efficient local high-speed storage density for standalone relational databases, Redis caching layers, and search index nodes.",
-  "og_description": "Amazon Web Services i7i.xlarge is a storage-optimized instance offering 4 vCPUs on an Intel Xeon 8559C processor, 32 GB DDR5 RAM, and a bundled 937 GB NVMe SSD for fast local I/O.",
-  "meta_description": "Amazon Web Services i7i.xlarge is a storage-optimized instance with 4 vCPUs, 32 GB DDR5 memory, and a 937 GB local NVMe SSD on the AWS Nitro hypervisor.",
-  "tagline": "A storage-optimized instance featuring 4 dedicated vCPUs, 32 GB DDR5 memory, and an integrated local NVMe SSD for low-latency operational workloads.",
+  "description": "Amazon Web Services i7i.xlarge is a storage-optimized Nitro instance powered by a 3.2 GHz Intel Xeon 8559C processor with 4 vCPUs, 2 physical cores, and a 320 MB L3 cache. It features 32.0 GB of DDR5 memory at 6 GHz, 937 GB of local NVMe SSD storage, and a baseline network throughput of 2 Gbps. The instance delivers top-tier single-threaded compute, scoring 2299.0 in Geekbench single-core, alongside fast single-thread gzip compression and bzip3 decompression. Total multi-core throughput remains modest due to the 4-vCPU limit, showing lower comparative performance in multi-threaded compile and stress tests. Supported by low-latency local storage and an 8:1 memory-to-vCPU ratio, the i7i.xlarge provides balanced resource density for local databases, caching systems such as Redis, and sequential data processing tasks.",
+  "og_description": "Amazon Web Services i7i.xlarge is a storage-optimized instance featuring 4 vCPUs, 32 GB DDR5 RAM, and 937 GB of local NVMe SSD storage, delivering strong single-core performance for caching and database workloads.",
+  "meta_description": "Amazon Web Services i7i.xlarge offers 4 vCPUs on an Intel Xeon 8559C processor, 32 GB DDR5 memory, and 937 GB local NVMe SSD storage for low-latency workloads.",
+  "tagline": "Storage-optimized architecture combining fast local NVMe SSD storage, DDR5 memory, and strong single-core compute for data-intensive processing.",
   "bullet_points": [
-    "4 vCPUs (2 physical cores) powered by Intel Xeon 8559C at 3.2 GHz",
-    "32.0 GB of DDR5 system memory operating at 6 GHz",
-    "Integrated 937 GB local NVMe solid-state drive",
-    "Top-tier single-core compute and data decompression throughput",
-    "2 Gbps baseline network bandwidth running on AWS Nitro System",
-    "Suited for transactional databases, in-memory caches, and logging pipelines"
+    "Intel Xeon 8559C processor with 4 vCPUs and 2 physical cores at 3.2 GHz",
+    "32.0 GB of high-speed 6 GHz DDR5 system memory",
+    "937 GB of bundled local NVMe SSD storage",
+    "Top-tier Geekbench single-core score of 2299.0",
+    "Baseline 2 Gbps network throughput managed by the AWS Nitro System",
+    "Targeted for transactional databases, Redis caching, and data processing"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }

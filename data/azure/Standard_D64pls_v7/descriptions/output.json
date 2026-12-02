@@ -1,20 +1,19 @@
 {
   "page": [
-    "Microsoft Azure D64pls_v7 is an ARM-based compute instance built on the 64-bit ARM architecture (arm64) and virtualized via Microsoft Hyper-V. The virtual machine delivers 64 dedicated vCPUs alongside 128.0 GB of system memory, establishing a 1:2 vCPU-to-memory ratio (2.0 GB per core). The instance includes no bundled local disks, relying instead on network-attached Premium Storage capabilities for persistent root and data volumes.",
-    "The 2.0 GB per vCPU allocation reflects a compute-oriented resource profile tailored for execution-heavy processing rather than in-memory storage. By pairing high dedicated core counts with a lower memory footprint on energy-efficient ARM silicon, the hardware profile minimizes the resource cost overhead often associated with larger memory footprints in traditional 1:4 general-purpose instances.",
-    "System architects must account for specific architectural constraints. Because the instance contains zero local ephemeral storage, all persistent disk input/output depends entirely on network storage performance. Workloads must also be compatible with or compiled for the arm64 instruction set. Workloads demanding extensive in-memory caching or high memory-per-thread ratios will encounter memory bottlenecks before core saturation.",
-    "The D64pls_v7 is suited for multi-threaded, parallel processing tasks that scale horizontally across high CPU counts with moderate memory needs. Representative workloads include software build farms, CI/CD pipeline agents, microservice container hosting, video transcoding, and compute-heavy web application tiers."
+    "Microsoft Azure D64pls_v7 belongs to the Dplsv7 virtual machine series, built on 64-bit ARM architecture (arm64) running under the Hyper-V hypervisor. The instance is configured with 64 dedicated vCPUs and 128.0 GB of system memory, resulting in an allocation of 2.0 GB of RAM per vCPU. It contains no onboard GPUs and includes no local ephemeral storage.",
+    "Storage operations rely on remote disk volumes, with the instance supporting Premium Storage integrations. The 1:2 core-to-memory ratio represents a lean memory configuration compared to standard general-purpose profiles. Offering 64 dedicated ARM cores enables dense parallel task execution without multi-tenant vCPU contention, though application stacks must maintain compatibility with the arm64 instruction set. Complimentary public IPv4 addresses are not included.",
+    "From a cost-efficiency perspective, the D64pls_v7 offers compute-heavy resource density for workloads that do not require expansive memory allocations. Because no local disks are bundled, persistence requires attached storage planning. Suitable operational use cases include scale-out web serving, containerized microservices, continuous integration and build pipelines, and batch computing tasks built for ARM."
   ],
-  "description": "Microsoft Azure D64pls_v7 is an ARM-powered virtual machine built on 64 dedicated arm64 vCPUs and 128.0 GB of system memory under Microsoft Hyper-V. Featuring a 1:2 vCPU-to-memory ratio of 2.0 GB per core, this configuration targets compute-focused workloads that do not require expansive memory footprints. The instance does not include local disk storage, instead utilizing remote Premium Storage for data persistence, and operates without discrete hardware acceleration. The ARM architecture combined with a streamlined memory allocation provides a cost-efficient hardware profile for parallel compute execution, avoiding the resource overhead of standard 1:4 memory configurations. Tradeoffs include arm64 instruction set requirements and complete reliance on remote storage IOPS. The D64pls_v7 is well suited for CPU-intensive web serving, continuous integration and build pipelines, batch processing, and containerized microservices.",
-  "og_description": "Microsoft Azure D64pls_v7 provides 64 dedicated arm64 vCPUs and 128 GB RAM on Hyper-V. With a 1:2 memory ratio and support for Premium Storage, it delivers dense compute capacity for parallel workloads.",
-  "meta_description": "Microsoft Azure D64pls_v7 features 64 dedicated arm64 vCPUs and 128 GB RAM. A compute-dense instance with no local disk, built for scale-out workloads.",
-  "tagline": "Dedicated 64-core ARM architecture paired with a streamlined 2 GB per core profile for scalable, compute-centric workloads.",
+  "description": "Microsoft Azure D64pls_v7 is an ARM-based virtual machine within the Dplsv7 series, operating on the Hyper-V hypervisor. It is configured with 64 dedicated arm64 vCPUs and 128.0 GB of memory, yielding a 1:2 core-to-memory ratio of 2.0 GB per vCPU. The server has no integrated GPU and provides no bundled local storage, requiring network-attached Premium Storage for persistent file systems. It also includes no complimentary public IPv4 addresses. The reduced memory-per-core ratio delivers cost-efficient core density for parallel applications with moderate memory footprints. This configuration is aligned with scale-out web architectures, microservices, continuous integration workers, and batch processing jobs compiled for 64-bit ARM execution.",
+  "og_description": "Microsoft Azure D64pls_v7 is an ARM-based VM offering 64 dedicated vCPUs, 128.0 GB of RAM, and Premium Storage capability without local disks, suited for compute-focused scale-out workloads.",
+  "meta_description": "Microsoft Azure D64pls_v7 features 64 dedicated arm64 vCPUs, 128.0 GB RAM, and Premium Storage support for compute-centric, scale-out workloads.",
+  "tagline": "High-density 64-core ARM virtual machine pairing dedicated compute with a lean two-gigabyte per core memory footprint for scalable parallel workloads.",
   "bullet_points": [
-    "64 dedicated vCPUs based on 64-bit ARM architecture (arm64)",
-    "128.0 GB system RAM providing a focused 2.0 GB per vCPU ratio",
-    "Stateless hardware configuration with zero bundled local storage",
-    "Capable of connecting to remote Premium Storage volumes",
-    "Optimized for CI/CD builds, container clusters, and multi-threaded batch compute"
+    "64 dedicated arm64 virtual processor cores on Hyper-V",
+    "128.0 GB system memory with 2.0 GB allocation per core",
+    "Zero local ephemeral disk with support for Premium Storage",
+    "No integrated GPUs or complimentary public IPv4 addresses",
+    "Suitable for scale-out web fleets, build pipelines, and ARM-native batch jobs"
   ],
   "categories": [
     "Compute Optimized",

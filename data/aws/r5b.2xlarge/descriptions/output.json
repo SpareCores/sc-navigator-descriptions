@@ -1,22 +1,23 @@
 {
   "page": [
-    "Amazon Web Services r5b.2xlarge is an x86_64 memory-optimized instance powered by the AWS Nitro hypervisor. Compute resources are driven by an Intel Xeon 8259CL processor running at 3.1 GHz, featuring 4 physical cores and 8 vCPUs via hyperthreading. The hardware includes 32 KB of L1 data cache, 1.0 MB of L2 cache, and 35 MB of shared L3 cache, with hardware instructions including AVX-512 VNNI, AES, and BMI2. It is configured with 64.0 GB of 3 GHz DDR4 system memory, achieving an 8.0 GB per vCPU allocation. Local disk storage is not bundled, requiring external network-attached volumes, and baseline network throughput is rated at 2 Gbps without dedicated GPUs.",
-    "Benchmark results demonstrate balanced mid-tier compute and memory performance alongside constrained single-thread execution. The instance recorded an average PassMark CPU score of 7,687.13 and a multi-core stress-ng rating of 6,756.76. Uncached memory read bandwidth reached 44.25 GB/sec, while cached reads achieved 376.63 GB/sec, enabling Redis SET operations of 6.89 million ops/sec. Conversely, single-thread throughput is lower compared to compute-centric architectures, reflected in a Geekbench single-core score of 1,116.0 and weak single-threaded gzip compression performance of 21.69 GB/sec.",
-    "The absence of local NVMe storage and dedicated accelerators means that I/O-intensive workloads rely on external storage performance. However, the high memory-to-vCPU ratio offers favorable resource density for memory-bound applications without paying for excess compute cores. Amazon Web Services r5b.2xlarge is architecturally well suited for in-memory databases, Redis caches, mid-tier relational database hosting, batch ETL processing, and memory-heavy web backend deployments."
+    "Amazon Web Services r5b.2xlarge is a memory-optimized virtual machine instance based on the AWS Nitro System. It is powered by a dedicated 3.1 GHz Intel Xeon 8259CL processor featuring the x86_64 architecture with 4 physical cores and 8 vCPUs via multithreading. Memory allocation is sized at 64.0 GB of DDR4 RAM running at 3 GHz, delivering an 8:1 memory-to-vCPU ratio suited for workloads requiring substantial RAM footprints. The hardware incorporates 35 MB of L3 cache alongside instruction set extensions including AVX-512, AES, and FMA.",
+    "Hardware resource limits include a baseline network bandwidth of 2 Gbps and no local storage volumes, requiring external persistent network storage such as Amazon Elastic Block Store. The configuration does not include discrete GPU accelerators or complimentary public IPv4 addresses.",
+    "Benchmark evaluation reveals moderate multi-core throughput and memory performance alongside constrained single-core compute. In CPU stress testing, the instance scores an average 6756.76 in multi-core stress-ng tests and 7687.13 on the PassMark CPU suite, while single-core execution on Geekbench (1116.0) and stress-ng (1282.19) places in the lower percentile. Uncached large-block memory read bandwidth reaches 44.25 GB/sec with write speeds of 32.96 GB/sec. Application testing displays average throughput across Redis operations at 6.89 million SET operations per second and static web serving throughput at 7.1 GB/sec.",
+    "The r5b.2xlarge offers a balanced resource investment for memory-bound applications where CPU clock rate is not the primary bottleneck. The instance fits in-memory caching layers such as Redis, relational database nodes, data processing pipelines, and general enterprise memory-heavy services."
   ],
-  "description": "Amazon Web Services r5b.2xlarge is a memory-optimized cloud server built on the AWS Nitro hypervisor and powered by an Intel Xeon 8259CL processor clocked at 3.1 GHz. The configuration allocates 8 dedicated vCPUs across 4 physical cores, accompanied by 64.0 GB of DDR4 system memory at a high 8.0 GB per vCPU ratio. Network bandwidth operates at a 2 Gbps baseline, and the instance includes neither integrated local storage nor hardware acceleration. Benchmark evaluation reveals solid mid-tier multi-threaded performance and memory throughput, supporting 6.89 million Redis SET operations per second and 44.25 GB/sec uncached memory read bandwidth, offset by lower single-core Geekbench metrics. With its dense RAM profile and dedicated vCPUs, r5b.2xlarge is engineered primarily for in-memory databases, key-value stores, relational database management systems, and memory-intensive enterprise data workflows.",
-  "og_description": "Amazon Web Services r5b.2xlarge provides 8 dedicated vCPUs with an Intel Xeon 8259CL processor, 64 GB DDR4 memory, and 2 Gbps baseline networking for memory-centric databases and caching.",
-  "meta_description": "Amazon Web Services r5b.2xlarge features 8 vCPUs on an Intel Xeon 8259CL processor, 64 GB DDR4 RAM, and 2 Gbps network baseline for memory-intensive workloads.",
-  "tagline": "A memory-optimized virtual machine delivering high RAM density, dedicated Intel Xeon cores, and solid memory throughput for enterprise database and caching workloads.",
+  "description": "Amazon Web Services r5b.2xlarge is a memory-optimized instance operating on the AWS Nitro hypervisor. The configuration provides 8 dedicated vCPUs derived from a 4-core Intel Xeon 8259CL x86_64 processor clocked at 3.1 GHz, paired with 64.0 GB of DDR4 memory. It contains no onboard local storage, relying on external block storage, and operates with a 2 Gbps baseline network bandwidth. Compute testing displays modest single-core execution alongside typical mid-tier multi-threaded results, evidenced by a multi-core stress-ng score of 6756.76 and PassMark score of 7687.13. Memory benchmarks demonstrate 44.25 GB/sec uncached read bandwidth, sustaining 6.89 million Redis SET operations per second. Lacking hardware accelerators, the system is tuned for memory density over raw compute speed, fitting in-memory caches, database workloads, and data pipelines.",
+  "og_description": "Amazon Web Services r5b.2xlarge is a memory-optimized Nitro instance featuring 8 vCPUs on an Intel Xeon 8259CL processor, 64 GB DDR4 RAM, and 2 Gbps baseline network bandwidth.",
+  "meta_description": "Amazon Web Services r5b.2xlarge features 8 vCPUs, 64 GB DDR4 RAM, an Intel Xeon 8259CL CPU, and 2 Gbps network bandwidth on the Nitro hypervisor.",
+  "tagline": "Memory-dense computing configuration featuring an eight-to-one memory-to-vCPU ratio for memory-intensive enterprise tasks and in-memory caching.",
   "bullet_points": [
-    "Intel Xeon 8259CL processor with 8 vCPUs and 4 physical cores at 3.1 GHz",
-    "64.0 GB DDR4 memory providing an 8.0 GB per vCPU capacity ratio",
-    "EBS-only storage design with no bundled local disk drive",
-    "2 Gbps baseline network bandwidth without GPU accelerators",
-    "Suited for in-memory caches, relational database systems, and ETL pipelines"
+    "8 vCPUs and 4 physical cores on an Intel Xeon 8259CL CPU at 3.1 GHz",
+    "64.0 GB DDR4 memory with 8.0 GB RAM per vCPU allocation",
+    "No integrated local storage; external volume attachments required",
+    "2 Gbps baseline network transfer rate on AWS Nitro hypervisor",
+    "Measures 6.89 million Redis SET operations per second in testing",
+    "Fitted for in-memory caching, relational databases, and data processing"
   ],
   "categories": [
-    "Memory Optimized",
-    "Storage & Database"
+    "Memory Optimized"
   ]
 }

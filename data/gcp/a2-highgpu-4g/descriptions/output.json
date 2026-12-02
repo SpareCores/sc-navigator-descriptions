@@ -1,25 +1,23 @@
 {
   "page": [
-    "Google Cloud Platform a2-highgpu-4g is an accelerator-optimized virtual machine tailored for demanding parallel compute workloads. It is equipped with four NVIDIA Ampere A100 GPUs providing a combined total of 160 GB of VRAM. The host system is powered by an x86_64 Intel Xeon processor clocked at 2.2 GHz, supplying 48 dedicated vCPUs across 24 physical cores with multithreading enabled. System memory totals 340 GB of RAM, offering roughly 7.08 GB of memory per vCPU. The CPU features 38 MB of L3 cache along with instruction set support for AVX, AVX-512F, AVX-512 VNNI, and cryptographic AES extensions. Local instance storage is not included, requiring external persistent disks or network-attached volumes for data persistence.",
-    "Benchmark results demonstrate top-tier execution in machine learning and tensor operations driven by the quad-A100 GPU array. In large language model inference, the instance achieves top 10% performance across prompt processing and generation phases, processing 2725.85 tokens per second on medium 7B models and sustaining 449.76 tokens per second during prompt ingestion for large 70B parameter models. Text generation throughput remains robust at 108.33 tokens per second on 7B models and 19.59 tokens per second on 70B models.",
-    "By contrast, general-purpose CPU metrics demonstrate moderate to low performance characteristics. Single-core tests reflect lower relative speed, evidenced by bottom-quartile ratings in Geekbench single-core (1062.0), single-core stress-ng (1201.28), and single-threaded gzip compression (20.47 GB/sec). However, multi-core benchmarks scale to mid-tier performance, with a PassMark CPU score of 31203.01 and a multi-core Geekbench score of 10469.0. Memory bandwidth remains balanced for a large host, measuring 109.83 GB/sec on large uncached read operations.",
-    "Given its specialized accelerator density, the a2-highgpu-4g offers high resource efficiency for workloads that can fully exploit its GPU memory and multi-device parallelism. It is an effective platform for distributed deep learning training, large language model deployment, high-performance computing, and parallel data science pipelines, whereas standard web serving or CPU-bound single-thread tasks are economically mismatched."
+    "Google Cloud Platform a2-highgpu-4g is an accelerator-optimized virtual machine within the GPU Machines family, engineered primarily for distributed deep learning and large-scale parallel compute workloads. The hardware profile includes four NVIDIA Ampere A100 GPUs delivering a combined 160 GB of VRAM. It is driven by an Intel Xeon x86_64 processor clocked at 2.2 GHz, configured with 24 physical cores, 48 vCPUs with hyper-threading enabled, and 340 GB of system memory, providing approximately 7.08 GB of RAM per vCPU.",
+    "Benchmark results demonstrate strong acceleration characteristics, particularly in machine learning execution. LLM inference metrics rank in the top 10 percent across prompt processing and token generation across small, medium, and large model architectures, achieving up to 6368.9 tokens per second for prompt processing on a 135M model and sustained throughput on a 70B parameter model. In contrast, the host Intel Xeon CPU yields weak single-core performance across Geekbench and stress-ng tests, though multi-core capabilities remain within the middle 50 percent bracket across generic compute, ray tracing, and compilation benchmarks.",
+    "The instance does not include bundled local storage, requiring attached persistent disks or network block storage for operating system and dataset access. From an infrastructure cost-efficiency perspective, the high density of four enterprise-grade A100 GPUs and 340 GB of RAM makes it structurally unsuited for general-purpose CPU tasks or low-utilization scenarios. It is specifically targeted at high-throughput AI model training, multi-GPU LLM inference, molecular modeling, and heavy computer vision workloads that fully saturate the aggregated GPU memory bandwidth."
   ],
-  "description": "Google Cloud Platform a2-highgpu-4g is an accelerator-optimized instance configured with four NVIDIA Ampere A100 GPUs delivering 160 GB of total VRAM. The host platform features 48 dedicated Intel Xeon vCPUs running at 2.2 GHz across 24 physical cores, paired with 340 GB of RAM and 38 MB of L3 cache. Local storage is not provided, requiring network-attached storage solutions. Benchmark measurements highlight top-tier performance for deep learning and LLM inference, reaching 2725.85 tokens per second for prompt processing on 7B models and sustained generation on 70B models. While single-thread CPU benchmarks fall into the lower quartile, multi-threaded metrics and memory throughput remain consistently in the middle tier. This instance is best matched with distributed deep learning training, LLM serving, and high-performance computing workloads.",
-  "og_description": "Google Cloud Platform a2-highgpu-4g features 4 NVIDIA A100 GPUs with 160 GB VRAM, 48 Intel Xeon vCPUs, and 340 GB RAM, delivering top-tier performance for distributed AI training and LLM inference.",
-  "meta_description": "Google Cloud Platform a2-highgpu-4g provides 4 NVIDIA A100 GPUs (160 GB VRAM), 48 Intel Xeon vCPUs, and 340 GB RAM for intensive deep learning workloads.",
-  "tagline": "Quad NVIDIA A100 GPUs with 160 GB VRAM and 48 vCPUs optimized for demanding deep learning and inference workloads.",
+  "description": "Google Cloud Platform a2-highgpu-4g is an accelerator-optimized instance powered by four NVIDIA Ampere A100 GPUs providing an aggregate 160 GB of VRAM. Built on the x86_64 architecture, the host system features an Intel Xeon processor running at 2.2 GHz with 24 physical cores, 48 vCPUs, and 340 GB of system RAM. Benchmark results show top-tier throughput in large language model inference tasks, including prompt processing and token generation across models ranging from 135M to 70B parameters, offset by weaker single-core CPU benchmark execution. The instance includes no bundled local storage, requiring remote storage provisioning. Given its dedicated acceleration resources, the a2-highgpu-4g is intended for machine learning training, large model inference, data science workflows, and complex numerical simulations.",
+  "og_description": "Google Cloud Platform a2-highgpu-4g features 4 NVIDIA A100 GPUs with 160 GB VRAM, 48 Intel Xeon vCPUs, and 340 GB of RAM, engineered for machine learning and LLM inference tasks.",
+  "meta_description": "Google Cloud Platform a2-highgpu-4g offers 4 NVIDIA A100 GPUs, 48 Intel Xeon vCPUs, and 340 GB RAM for intensive machine learning and distributed computing.",
+  "tagline": "Quad-GPU accelerator platform equipped with four NVIDIA A100 GPUs and 340 GB RAM for intensive deep learning workloads.",
   "bullet_points": [
-    "Four NVIDIA Ampere A100 GPUs providing 160 GB total VRAM",
-    "48 dedicated Intel Xeon vCPUs (24 physical cores) at 2.2 GHz",
-    "340 GB system memory (7.08 GB RAM per vCPU)",
-    "Top-tier performance in multi-model LLM prompt processing and text generation",
-    "No integrated local storage; requires persistent network storage",
-    "Ideal for deep learning model training, AI inference, and scientific computing"
+    "Four NVIDIA Ampere A100 GPUs with 160 GB aggregate VRAM",
+    "48 Intel Xeon vCPUs (24 physical cores) at 2.2 GHz",
+    "340 GB host memory providing 7.08 GB per vCPU",
+    "No bundled local storage; requires network disk provisioning",
+    "Top-tier benchmark performance in LLM prompt processing and token generation",
+    "Targeted for multi-GPU training, large model inference, and scientific computing"
   ],
   "categories": [
     "GPU Accelerated",
-    "Compute Optimized",
-    "General Purpose"
+    "Memory Optimized"
   ]
 }

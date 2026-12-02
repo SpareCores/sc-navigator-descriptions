@@ -1,19 +1,20 @@
 {
   "page": [
-    "Google Cloud Platform n4d-highcpu-4 is an x86_64 compute-oriented virtual machine provisioned with 4 dedicated vCPUs and 8.0 GB of system memory. Operating at a ratio of 2.0 GB of RAM per dedicated vCPU, this configuration emphasizes CPU density over expansive memory capacity. The instance includes no onboard local storage and requires remote network storage for operational filesystems. It operates without dedicated hardware accelerators or GPUs.",
-    "Because memory is capped at 8.0 GB, memory footprint management is a critical factor when designing workloads for this machine type. System architects should anticipate remote disk latency and bandwidth constraints since all persistence relies on external storage volumes. The 1:2 core-to-memory ratio provides a resource-dense setup that minimizes unutilized memory overhead for compute-focused tasks.",
-    "This instance profile fits workloads that require dedicated processing capacity without excessive memory demand. Common target use cases include CI/CD build agents, batch computation, web serving tiers, and containerized microservices where execution tasks remain strictly bounded within 8.0 GB of memory."
+    "Google Cloud Platform n4d-highcpu-4 is an x86_64 virtual machine instance powered by the KVM hypervisor. It is configured with 4 dedicated vCPUs and 8.0 GB of system memory, providing a 1:2 vCPU-to-RAM ratio of 2.0 GB per core. The instance is positioned for compute-oriented tasks, allocating dedicated processor threads without CPU oversubscription.",
+    "Hardware resources do not include local storage, requiring workloads to attach remote block storage volumes for persistent data and operating system installations. The instance also features zero GPUs and includes no complimentary public IPv4 addresses, necessitating external networking configurations or cloud NAT for public internet reachability.",
+    "From a resource allocation standpoint, the 1:2 compute-to-memory configuration delivers high processing density without paying for unused memory headroom. This profile provides qualitative cost efficiency for compute-heavy applications where memory consumption remains modest. The absence of integrated disks and GPUs prevents extraneous resource overhead. Appropriate workloads include batch processing, continuous integration, compilation tasks, lightweight web servers, and distributed compute worker nodes."
   ],
-  "description": "Google Cloud Platform n4d-highcpu-4 is a compute-centric virtual machine built on the x86_64 architecture. It provides 4 dedicated vCPUs paired with 8.0 GB of system memory, establishing a 1:2 CPU-to-memory ratio with 2.0 GB of RAM per vCPU. The instance does not include integrated local disk storage, necessitating persistent network-attached block volumes for system operation, and contains zero GPUs. Without integrated storage or accelerator hardware, the machine profile prioritizes efficient execution of CPU-bound processes without excess memory allocation overhead. This profile aligns directly with workloads such as build pipelines, lightweight web application hosting, distributed batch processing, and stateless microservices.",
-  "og_description": "Google Cloud Platform n4d-highcpu-4 features 4 dedicated x86_64 vCPUs and 8.0 GB of RAM. Designed without local storage or GPUs, it provides a 1:2 core-to-memory ratio for compute tasks.",
-  "meta_description": "Google Cloud Platform n4d-highcpu-4 provides 4 dedicated x86_64 vCPUs and 8.0 GB RAM without local storage or GPUs for compute tasks.",
-  "tagline": "Dedicated four-core compute profile with an efficient two-to-one core-to-memory ratio designed for focused processing and lightweight application services.",
+  "description": "Google Cloud Platform n4d-highcpu-4 is an x86_64 compute-oriented virtual machine instance built on the KVM hypervisor. The instance features 4 dedicated vCPUs paired with 8.0 GB of memory, yielding a ratio of 2.0 GB of RAM per vCPU. It does not include integrated local storage, meaning operations depend on external network-attached volumes for data retention and root filesystems. Additionally, the instance provides no integrated GPUs and zero complimentary public IPv4 addresses. By prioritizing dedicated processing cores over extensive memory capacity, this configuration maintains operational efficiency for tasks that do not need large memory tables. The hardware configuration makes this server suitable for batch computing, software compilation, automated build pipelines, API routing, and worker nodes in horizontally scaled distributed environments.",
+  "og_description": "Google Cloud Platform n4d-highcpu-4 is an x86_64 virtual machine featuring 4 dedicated vCPUs, 8 GB of RAM, KVM hypervisor architecture, zero bundled GPUs, and reliance on remote network-attached storage.",
+  "meta_description": "Google Cloud Platform n4d-highcpu-4 is an x86_64 instance featuring 4 dedicated vCPUs, 8 GB RAM, and KVM virtualization for compute-focused workloads.",
+  "tagline": "A dedicated four-vCPU x86_64 cloud instance with two gigabytes of RAM per core designed for compute-leaning workloads.",
   "bullet_points": [
-    "4 dedicated x86_64 virtual CPU cores",
-    "8.0 GB system RAM (2.0 GB per vCPU ratio)",
-    "No local storage included; requires network storage",
-    "Zero hardware accelerators or GPUs attached",
-    "Appropriate for CI/CD builds, batch computing, and web services"
+    "4 dedicated x86_64 vCPUs running on KVM virtualization",
+    "8.0 GB system memory providing 2.0 GB per vCPU allocation",
+    "No integrated local storage, relying on network block storage",
+    "No bundled GPUs or hardware accelerators",
+    "Zero complimentary public IPv4 addresses assigned",
+    "Suitable for build systems, batch processing, and compute workers"
   ],
   "categories": [
     "Compute Optimized",

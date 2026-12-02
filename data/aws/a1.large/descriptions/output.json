@@ -1,23 +1,23 @@
 {
   "page": [
-    "Amazon Web Services a1.large is a first-generation Arm-based virtual instance powered by the AWS Nitro System and AWS Graviton processors. It features 2 dedicated physical cores running on 64-bit ARMv8 Cortex-A72 microarchitecture clocked at 2.3 GHz with 1 thread per core. The instance provides 4.0 GB of system memory (2.0 GB per vCPU), a 1 Gbps baseline network bandwidth, and does not include bundled local storage or hardware accelerators.",
-    "Benchmark results reflect the limitations of early Arm cloud silicon. The Cortex-A72 cores produce a moderate stress-ng single-core score of 1489.88, but overall multi-threaded and compute-intensive output ranks in lower percentiles, evidenced by a Geekbench multi-core score of 700.0 and a PassMark CPU score of 785.09. Memory throughput is constrained, registering 11.18 GB/sec for large block read operations and 6.69 GB/sec for write operations. Cryptographic throughput benefits from dedicated hardware AES support, though absence of vector extensions limits floating-point and matrix computations.",
-    "Without local storage, the instance relies entirely on network-attached storage volumes for operational disk I/O. The 1:2 vCPU-to-memory allocation makes the instance structurally suitable for lightweight container deployment, basic web servers, and staging environments targeting Arm architecture rather than high-performance computation or memory-bound database engines."
+    "Amazon Web Services a1.large is a general-purpose, first-generation Arm-based virtual machine powered by the Nitro hypervisor. The instance features an AWS Graviton processor built on the 64-bit ARMv8 Cortex-A72 microarchitecture, providing 2 dedicated physical cores running at a fixed clock speed of 2.3 GHz with 1 thread per core. Memory capacity is allocated at 4.0 GB of RAM, yielding 2.0 GB per vCPU. The instance does not include bundled local instance storage, requiring remote Elastic Block Store volumes for persistent data, and features a baseline network throughput of 1 Gbps.",
+    "Benchmark measurements reflect the constraints of early-generation 64-bit Arm server silicon. In CPU compute benchmarks, the server registers a single-core stress-ng score of 1,489.88 (average tier) and a multi-core score of 2,934.26. Extended tests show limited throughput, with Geekbench single-core and multi-core results scoring 406.0 and 700.0, respectively, alongside a PassMark CPU score of 785.09. Memory bandwidth tests yield 11.18 GB/s on uncached read operations and 6.69 GB/s on write operations, ranking in the lower performance brackets. Application-layer benchmarks reflect similar ceilings, handling 0.91 million Redis SET operations per second and 0.61 GB/s in static web serving.",
+    "Without integrated GPU acceleration or high-speed local NVMe tiers, the a1.large configuration trades raw compute performance for architectural energy efficiency and low resource overhead. It serves primarily as a target for Arm64 application development, multi-platform continuous integration builds, microservices, and lightweight web serving where strict instruction set architecture compatibility is required without necessitating top-tier computational density."
   ],
-  "description": "Amazon Web Services a1.large is an entry-tier, Arm-based instance powered by the first-generation AWS Graviton processor on the Nitro hypervisor. Configured with 2 dedicated 64-bit Cortex-A72 cores at 2.3 GHz, 4.0 GB of system RAM, and 1 Gbps baseline network capacity, it operates without local storage or GPU hardware. Benchmark evaluations show entry-level execution across CPU, memory bandwidth, and database operations, reflecting the early Cortex-A72 architecture. The instance offers a cost-effective, dedicated-core hardware profile tailored for low-intensity Arm64 workloads, lightweight containerized microservices, build environments, and basic static web hosting.",
-  "og_description": "Amazon Web Services a1.large provides 2 dedicated Arm64 Cortex-A72 cores, 4.0 GB RAM, and 1 Gbps network bandwidth on the AWS Nitro hypervisor, built for lightweight Arm applications.",
-  "meta_description": "Amazon Web Services a1.large features 2 dedicated Arm Cortex-A72 cores, 4.0 GB RAM, and 1 Gbps networking for lightweight Arm64 software workloads.",
-  "tagline": "Dedicated dual-core Arm64 compute instance designed for lightweight services, low-overhead containerized applications, and architecture validation environments.",
+  "description": "Amazon Web Services a1.large is a first-generation Arm64 virtual machine designed around the AWS Graviton processor and managed via the AWS Nitro System. Configured with 2 dedicated physical cores on the ARMv8 Cortex-A72 architecture clocked at 2.3 GHz, the system includes 4.0 GB of memory (2.0 GB per core) and baseline networking of 1 Gbps, with no local instance storage. Benchmark evaluations highlight modest execution capacity, producing 1,489.88 on single-core stress-ng tests, a Geekbench multi-core score of 700.0, and 0.91 million Redis SET operations per second. Memory throughput remains constrained at 11.18 GB/s for uncached reads. As an entry-tier 64-bit Arm instance, the a1.large provides cost-effective dedicated hardware allocation tailored for multi-architecture CI/CD pipelines, containerized staging environments, lightweight web servers, and testing Arm-native Linux software stacks.",
+  "og_description": "Amazon Web Services a1.large is a first-generation Arm-based instance powered by 2 dedicated AWS Graviton Cortex-A72 cores at 2.3 GHz, 4.0 GB memory, 1 Gbps baseline bandwidth, and no local NVMe storage.",
+  "meta_description": "Amazon Web Services a1.large is an Arm-based Nitro virtual machine featuring 2 dedicated Graviton Cortex-A72 cores at 2.3 GHz, 4 GB RAM, and 1 Gbps networking.",
+  "tagline": "An entry-level Arm64 virtual machine offering dedicated physical cores and modest memory density for basic containerized microservices and lightweight developer environments.",
   "bullet_points": [
-    "AWS Graviton processor with 2 dedicated ARMv8 Cortex-A72 cores at 2.3 GHz",
-    "4.0 GB total system memory providing 2.0 GB per vCPU",
-    "AWS Nitro hypervisor architecture with 1 Gbps baseline network bandwidth",
-    "Hardware AES acceleration without AVX or AMX instruction extensions",
-    "No integrated local storage, requiring network-attached storage volumes",
-    "Optimized for lightweight Arm64 test beds, web servers, and microservices"
+    "AWS Graviton Gen1 CPU with 2 dedicated ARMv8 Cortex-A72 cores at 2.3 GHz",
+    "4.0 GB system memory providing a 1:2 vCPU-to-RAM ratio",
+    "Hardware-isolated execution powered by the AWS Nitro hypervisor",
+    "No integrated local SSD storage; relies on network-attached EBS volumes",
+    "1 Gbps baseline network bandwidth allocation",
+    "Well-suited for Arm64 testing, multi-arch CI/CD builds, and basic web services"
   ],
   "categories": [
-    "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

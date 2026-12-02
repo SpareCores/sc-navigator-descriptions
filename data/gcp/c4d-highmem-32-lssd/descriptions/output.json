@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform c4d-highmem-32-lssd is an enterprise compute instance designed for memory-intensive workloads that require rapid local disk performance. The server is powered by a 64-bit x86 architecture and features 32 dedicated vCPUs alongside 252 GB of system RAM, yielding a high memory allocation of approximately 7.88 GB per vCPU. This elevated memory density positions the instance to support applications that handle substantial in-memory state without experiencing memory exhaustion or excessive swap activity.",
-    "Storage capability is provided via 805 GB of integrated local NVMe solid-state storage spread across two physical drives. This local disk configuration delivers high IOPS and low I/O latency compared to remote network block storage, making it effective for scratch spaces, local indexing, or transactional databases requiring minimal disk access overhead. The instance operates without discrete GPU hardware accelerators and does not include complimentary public IPv4 addresses, directing its operational profile strictly toward CPU processing, memory utilization, and local disk throughput.",
-    "From an architectural tradeoff perspective, the fixed 805 GB local NVMe storage requires external replication or snapshot strategies for durable storage needs, as local SSDs are ephemeral across machine stop operations. The density of dedicated cores paired with 252 GB of RAM provides cost-efficient operational consolidation for services that would otherwise require multiple smaller instances. Primary workload fits include high-throughput relational and NoSQL databases, in-memory caching platforms, real-time analytics engines, and data transformation pipelines."
+    "Google Cloud Platform c4d-highmem-32-lssd is an x86_64 compute instance designed for memory-intensive enterprise workloads that require fast local disk caching. The server provision provides 32 dedicated vCPUs alongside 252.0 GB of system memory, yielding approximately 7.88 GB of RAM per vCPU. Hardware virtualization is delivered via KVM, and the instance operates without hardware graphics accelerators.",
+    "Integrated directly into the instance configuration is 805 GB of local NVMe SSD storage distributed across two drives. This provides high-throughput, low-latency disk access directly on the host rather than relying solely on network-attached storage. The hardware profile does not include complimentary public IPv4 addresses, requiring standard cloud networking constructs for external connectivity.",
+    "The dense RAM configuration paired with direct-attached NVMe storage makes the instance suited for operational databases, in-memory caching layers such as Redis, large-scale ETL pipelines, and data analytics tasks requiring fast intermediate scratch disk space. While local storage data is ephemeral across instance teardowns, the bundled NVMe array avoids external network disk bottlenecks."
   ],
-  "description": "Google Cloud Platform c4d-highmem-32-lssd is a memory-oriented compute instance configured with 32 dedicated x86_64 vCPUs and 252 GB of system memory, delivering roughly 7.88 GB of RAM per core. The instance includes 805 GB of integrated local NVMe SSD storage across two drives, ensuring low-latency data access directly on the host. Lacking discrete GPUs, the configuration is tailored specifically for CPU-bound, memory-dense workloads that benefit from fast local storage. This profile provides an efficient balance for memory-heavy services by combining substantial memory capacity with direct-attached NVMe storage, eliminating external network storage bottlenecks for high-throughput processing. Optimal deployments include in-memory databases, distributed caching nodes, transactional database management systems, and intensive ETL pipelines that require large active memory footprints and rapid temporary storage.",
-  "og_description": "Google Cloud Platform c4d-highmem-32-lssd delivers 32 dedicated x86_64 vCPUs, 252 GB of system memory, and 805 GB of high-speed local NVMe SSD storage for memory-intensive enterprise and database applications.",
-  "meta_description": "Google Cloud Platform c4d-highmem-32-lssd is an x86_64 instance offering 32 dedicated vCPUs, 252 GB of RAM, and 805 GB of local NVMe SSD storage.",
-  "tagline": "High-memory compute instance combining thirty-two dedicated cores, substantial memory capacity, and integrated NVMe solid-state storage for data-intensive processing.",
+  "description": "Google Cloud Platform c4d-highmem-32-lssd is an x86_64 virtual instance configured with 32 dedicated vCPUs and 252.0 GB of system memory, providing roughly 7.88 GB of RAM per core. Built on the KVM hypervisor without discrete GPU acceleration, the machine features 805 GB of fast local NVMe SSD storage across two physical drives. This architecture delivers high memory density alongside high-speed local disk throughput, making it suitable for memory-heavy transactional databases, in-memory caches, distributed analytics nodes, and temporary data-processing scratch spaces.",
+  "og_description": "Google Cloud Platform c4d-highmem-32-lssd provides 32 dedicated vCPUs, 252 GB RAM, and 805 GB of local NVMe SSD storage, providing high-density memory and fast disk throughput for memory-bound workloads.",
+  "meta_description": "Google Cloud Platform c4d-highmem-32-lssd features 32 dedicated vCPUs, 252 GB RAM, and 805 GB local NVMe SSD storage for memory-intensive workloads.",
+  "tagline": "Dedicated 32 vCPU instance featuring 252 GB of RAM and 805 GB of integrated local NVMe SSD storage for memory-intensive processing.",
   "bullet_points": [
-    "32 dedicated x86_64 vCPUs",
-    "252 GB system memory offering 7.88 GB per core",
-    "805 GB integrated local NVMe SSD storage across two disks",
-    "Zero GPU accelerators for dedicated CPU and memory execution",
-    "Tailored for in-memory databases, distributed caching, and transactional workloads"
+    "32 dedicated x86_64 vCPUs on KVM hypervisor",
+    "252.0 GB system memory (7.88 GB per vCPU allocation)",
+    "805 GB integrated local NVMe SSD storage across 2 drives",
+    "Zero discrete GPUs for purely CPU and memory-focused computation",
+    "Suitable for in-memory databases, caching tiers, and memory-bound analytics"
   ],
   "categories": [
     "Memory Optimized",

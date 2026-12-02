@@ -1,20 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform n4a-standard-4 is a general-purpose virtual machine built on 64-bit ARM architecture. The instance provisions 4 dedicated vCPUs alongside 16.0 GB of main memory, yielding a 4.0 GB per core balance aligned with traditional standard enterprise profiles. It contains no dedicated GPU hardware and comes without local NVMe or solid-state storage volumes, requiring external persistent network storage for filesystem hosting and runtime state persistence.",
-    "The dedicated vCPU allocation provides consistent execution capabilities without reliance on thread sharing or CPU credit throttling models. Using modern ARM compute infrastructure delivers high hardware resource density and low power overhead, translating into cost-effective execution for continuous operational workloads. Memory capacity is evenly scaled to prevent bottlenecks across concurrent tasks that require steady memory throughput.",
-    "Operational tradeoffs revolve around architecture and storage topology. Because software must execute on the arm64 instruction set, binaries and runtime dependencies must target ARM architectures natively. Additionally, the complete absence of local disk drives necessitates network-attached storage, meaning sustained input and output performance is dictated by network disk provisioning rather than fast local bus transfers.",
-    "The server configuration is targeted at balanced cloud tasks that do not require specialized hardware accelerators. Typical implementations include containerized microservices, mid-tier web application servers, continuous integration build nodes, background asynchronous workers, and moderate database deployments."
+    "Google Cloud Platform n4a-standard-4 is a general-purpose virtual machine configuration built on the arm64 processor architecture. It provides 4 dedicated vCPUs alongside 16.0 GB of system memory, matching a standard 1:4 compute-to-memory ratio with exactly 4.0 GB of memory per core. Virtualization is handled via KVM, providing dedicated compute resource allocation without CPU credit or burst models.",
+    "The instance does not include integrated local storage, requiring network-attached persistent disks for storage needs. It also lacks bundled GPUs and includes zero complimentary public IPv4 addresses. Networking and persistent volume throughput depend on external cloud service bindings.",
+    "Hardware resource balance makes the n4a-standard-4 suitable for multi-threaded services, containerized backends, and cloud-native application stacks built for 64-bit ARM environments. Representative workloads include web serving, API endpoints, microservices, development environments, and intermediate database tiers."
   ],
-  "description": "Google Cloud Platform n4a-standard-4 is a general-purpose virtual instance configured with 4 dedicated vCPUs based on the 64-bit ARM architecture and 16.0 GB of system memory, providing a standard 1:4 CPU-to-memory allocation of 4.0 GB per core. The instance includes no integrated local storage, requiring network-attached persistent disks for operating system images and runtime data persistence, and operates without GPU hardware acceleration. The ARM-based design provides power-efficient compute capacity and strong resource density, offering predictable execution through dedicated CPU assignments rather than burstable or shared thread allocation. Due to the reliance on network storage and the absence of specialized x86 instruction sets or hardware accelerators, configurations must account for ARM application compatibility and external storage throughput limits. The n4a-standard-4 is suited for mid-sized general-purpose computing tasks, including containerized microservices, web application hosting, build systems, background task processing, and light database workloads.",
-  "og_description": "Google Cloud Platform n4a-standard-4 is a general-purpose cloud instance equipped with 4 dedicated arm64 vCPUs, 16 GB of RAM, and zero local disk, suited for containerized applications and web services.",
-  "meta_description": "Google Cloud Platform n4a-standard-4 is a general-purpose virtual machine offering 4 dedicated arm64 vCPUs, 16 GB of memory, and remote block storage support.",
-  "tagline": "A balanced four-core ARM-based virtual machine offering dedicated compute resources and sixteen gigabytes of memory for scalable cloud workloads.",
+  "description": "Google Cloud Platform n4a-standard-4 is an arm64 general-purpose virtual instance equipped with 4 dedicated vCPUs and 16.0 GB of RAM. Operating on a KVM hypervisor, it features a 1:4 vCPU-to-memory allocation resulting in 4.0 GB per vCPU. The server lacks bundled local disk storage and GPU hardware, requiring external cloud persistent storage for file systems and data volumes. It also includes zero complimentary public IPv4 addresses, necessitating configured network gateways or allocated elastic IPs. The arm64 CPU profile provides resource density for workloads compiled for 64-bit ARM architectures. Given its balanced resource ratios and dedicated compute baseline, the instance fits general computing tasks, containerized microservices, build nodes, and intermediate web application hosting.",
+  "og_description": "Google Cloud Platform n4a-standard-4 is a general purpose instance featuring 4 dedicated arm64 vCPUs and 16 GB of RAM. It provides a balanced 1:4 compute-to-memory ratio without bundled local storage or GPUs.",
+  "meta_description": "Google Cloud Platform n4a-standard-4 offers 4 dedicated arm64 vCPUs and 16 GB RAM for balanced general-purpose workloads without local storage.",
+  "tagline": "Balanced four-core ARM-based compute instance with sixteen gigabytes of memory tailored for general containerized workloads and cloud-native application deployments.",
   "bullet_points": [
-    "Dedicated 4-core 64-bit ARM processor allocation",
-    "16.0 GB total RAM maintaining a balanced 1:4 vCPU-to-memory ratio",
-    "External block storage architecture with zero local NVMe or SSD disks",
-    "Unaccelerated compute environment without integrated GPU hardware",
-    "Suited for containerized applications, microservices, and general-purpose web services"
+    "4 dedicated arm64 vCPUs",
+    "16.0 GB system memory (4.0 GB per core)",
+    "KVM hypervisor architecture",
+    "No bundled local storage or GPU accelerators",
+    "Designed for containerized applications, microservices, and general compute"
   ],
   "categories": [
     "General Purpose"

@@ -1,22 +1,23 @@
 {
   "page": [
-    "Amazon Web Services g6.2xlarge is an accelerated computing instance built on the AWS Nitro System, designed for machine learning inference and graphics-intensive tasks. The system is powered by an AMD EPYC 7R13 processor clocked at 3.4 GHz, supplying 8 dedicated vCPUs across 4 physical cores with multithreading enabled. The CPU cache architecture provides 32 KB of L1 data cache, 0.5 MB of L2 cache, and 16 MB of L3 cache, backed by 32 GB of DDR4 system memory running at 3 GHz, maintaining a balanced 1:4 vCPU-to-memory ratio.",
-    "Hardware acceleration is delivered by a single NVIDIA L4 GPU featuring 22 GB of video memory based on the Ada Lovelace architecture. In benchmark evaluations, this configuration demonstrates top-tier throughput in prompt processing and text generation for small (135M) and medium (7B) large language model workloads. Local ephemeral storage includes a bundled 450 GB NVMe solid-state drive, accompanied by a 5 Gbps baseline network bandwidth profile.",
-    "Benchmark testing indicates strong single-core CPU execution alongside average multi-core and general computational performance across Geekbench and PassMark suites. Large-block uncached system memory bandwidth is a notable architectural constraint, measuring in the lower performance tier. However, the consolidation of dedicated GPU acceleration, balanced CPU resources, and onboard NVMe storage provides a cost-efficient hardware profile for deploying real-time AI inference services, video processing, and graphics virtualization workloads without provisioning standalone high-tier training clusters."
+    "Amazon Web Services g6.2xlarge is an accelerated computing instance hosted on the Nitro hypervisor. The hardware profile is driven by an AMD EPYC 7R13 x86_64 processor clocked at 3.4 GHz, supplying 4 physical cores and 8 vCPUs with hyperthreading. It is equipped with 32.0 GB of DDR4 system memory running at 3 GHz, providing 4.0 GB per vCPU. Hardware acceleration is provided by a bundled NVIDIA L4 GPU with 22 GB of VRAM based on the Ada Lovelace architecture. Dedicated local storage includes a 450 GB NVMe SSD, complemented by a 5 Gbps baseline network bandwidth.",
+    "Benchmark results highlight strong GPU execution alongside moderate host CPU throughput. In LLM inference tests, the NVIDIA L4 GPU achieves top-tier results in the top 10 percent, reaching 11,942.64 tokens per second for prompt processing on a 135M model and 2,311.65 tokens per second on a 7B model. Single-core stress-ng performance places in the top 25 percent at 2,993.2 points, while multi-core stress-ng (11,969.03), Geekbench multi-core (6,700.0), and PassMark CPU scores (13,090.07) settle in the middle 50 percent. Memory benchmarks show average cached throughput but weak uncached large-block bandwidth, registering 38.84 GB/sec read and 23.28 GB/sec write.",
+    "The qualitative cost profile favors workloads that directly utilize the single NVIDIA L4 GPU rather than general CPU tasks. Because costs account for dedicated accelerator hardware and local NVMe storage, deploying this instance solely for CPU computation is inefficient. Workloads requiring memory-heavy host pipelines may experience bottlenecks due to DDR4 bus limitations, but GPU-centric applications gain significant density.",
+    "Amazon Web Services g6.2xlarge is suitable for small- to medium-scale AI and ML inference pipelines, graphics virtualization, real-time video processing, and GPU-accelerated application serving requiring fast local NVMe caching."
   ],
-  "description": "Amazon Web Services g6.2xlarge is an accelerated computing instance tailored for machine learning inference and graphics processing. Powered by the Nitro hypervisor, it features an AMD EPYC 7R13 processor providing 8 dedicated vCPUs, 32 GB of DDR4 system memory, and a 5 Gbps baseline network capacity. Hardware acceleration is supplied by an onboard NVIDIA L4 GPU with 22 GB of VRAM, complemented by a bundled 450 GB local NVMe SSD. In benchmark evaluations, the instance records top-tier throughput in small and medium parameter language model inference, backed by strong single-core CPU results. While uncached large-block host memory bandwidth reflects a relative bottleneck, the instance maintains balanced host memory allocation and low-latency local storage. This profile delivers high resource efficiency for deployment scenarios such as real-time LLM inference, video encoding, computer vision pipelines, and interactive graphics rendering.",
-  "og_description": "Amazon Web Services g6.2xlarge delivers accelerated computing with 8 AMD EPYC vCPUs, 32 GB RAM, 450 GB NVMe storage, and an NVIDIA L4 GPU with 22 GB VRAM for AI inference and graphics workloads.",
-  "meta_description": "Amazon Web Services g6.2xlarge is an accelerated computing instance featuring 8 AMD EPYC vCPUs, 32 GB DDR4 RAM, a 22 GB NVIDIA L4 GPU, and 450 GB local NVMe SSD storage.",
-  "tagline": "An accelerated computing platform pairing an NVIDIA L4 GPU with dedicated AMD EPYC cores and NVMe storage for efficient machine learning inference.",
+  "description": "Amazon Web Services g6.2xlarge is an accelerated computing instance featuring an AMD EPYC 7R13 processor with 8 vCPUs (4 physical cores) clocked at 3.4 GHz, 32.0 GB of DDR4 memory, and a dedicated 450 GB NVMe SSD. It integrates an NVIDIA L4 GPU with 22 GB of VRAM based on the Ada Lovelace architecture and offers 5 Gbps baseline networking on the Nitro hypervisor. Benchmark evaluations show top-tier LLM inference speeds, achieving 2,311.65 tokens per second on 7B prompt processing, while general CPU and memory benchmarks sit mostly within average percentiles alongside weaker uncached memory bandwidth. The instance is qualitatively cost-effective for GPU-bound processing rather than pure CPU tasks, making it well matched for AI inference, graphics-intensive workloads, video transcoding, and GPU-driven web serving.",
+  "og_description": "Amazon Web Services g6.2xlarge features 8 vCPUs on an AMD EPYC 7R13 processor, 32 GB DDR4 RAM, a 450 GB NVMe SSD, and an NVIDIA L4 GPU with 22 GB VRAM for efficient AI inference workloads.",
+  "meta_description": "Amazon Web Services g6.2xlarge offers 8 vCPUs, 32 GB RAM, a 450 GB NVMe SSD, and an NVIDIA L4 GPU with 22 GB VRAM for accelerated AI inference workloads.",
+  "tagline": "NVIDIA L4 GPU acceleration paired with eight AMD EPYC vCPUs and local NVMe storage for efficient AI inference workloads.",
   "bullet_points": [
-    "Single NVIDIA L4 GPU with 22 GB VRAM based on Ada Lovelace architecture",
-    "8 vCPUs (4 physical cores) from a 3.4 GHz AMD EPYC 7R13 processor",
-    "32 GB DDR4 system memory with a balanced 1:4 vCPU-to-RAM ratio",
-    "Bundled 450 GB local NVMe SSD storage and 5 Gbps baseline networking",
-    "Top-tier performance in small and medium parameter LLM inference workloads"
+    "Single NVIDIA L4 GPU with 22 GB VRAM on Ada Lovelace architecture",
+    "8 vCPUs and 4 physical cores via AMD EPYC 7R13 processor at 3.4 GHz",
+    "32.0 GB DDR4 system memory with 450 GB local NVMe SSD storage",
+    "Top-tier performance in small and medium LLM inference benchmarks",
+    "Suited for machine learning inference, graphics workloads, and video processing"
   ],
   "categories": [
     "GPU Accelerated",
-    "General Purpose"
+    "Storage & Database"
   ]
 }

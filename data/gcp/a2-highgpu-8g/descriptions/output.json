@@ -1,25 +1,24 @@
 {
   "page": [
-    "Google Cloud Platform a2-highgpu-8g is an accelerator-optimized virtual machine engineered for large-scale parallel computing and machine learning tasks. The configuration features 8 NVIDIA A100 GPUs based on the Ampere architecture, delivering a combined total of 320 GB of GPU memory. The host system is powered by an x86_64 Intel Xeon processor running at 2.2 GHz, providing 96 dedicated vCPUs across 48 physical cores with 2 threads per core, supported by 38 MB of L3 cache, AVX-512 extensions, and 680.0 GB of system memory.",
-    "Benchmark results demonstrate significant compute capacity across parallelized and accelerator workloads. The system achieves top-tier results in large language model inference across 7B and 70B parameter models for both prompt processing and token generation. Multi-core performance metrics are robust, reflected in high stress-ng multi-core and PassMark CPU scores, alongside memory read bandwidth reaching 219.95 GB/sec on large blocks and 64.13 million operations per second on Redis SET tests. Conversely, single-threaded execution is relatively modest, as shown by lower Geekbench single-core and single-threaded compression scores.",
-    "Because the instance includes no local storage, storage operations rely entirely on attached network volumes. Resource allocation favors multi-threaded parallel throughput and GPU execution over single-core speed. From an infrastructure cost perspective, this configuration aggregates immense accelerator and memory density into a single host, maximizing hardware utilization for workloads that can saturate eight GPUs simultaneously.",
-    "The a2-highgpu-8g instance is suited for deep learning training, distributed LLM inference, molecular modeling, high-performance computing simulations, and high-throughput data processing pipelines requiring high GPU and host memory density."
+    "Google Cloud Platform a2-highgpu-8g is an accelerator-optimized instance configured with 8 NVIDIA Ampere A100 GPUs delivering a total of 320 GB of GPU VRAM (40 GB per GPU). The host environment features 96 vCPUs derived from 48 dedicated physical cores of an Intel Xeon processor running at 2.2 GHz on the x86_64 architecture, managed via KVM virtualization. System memory comprises 680.0 GB of RAM, equating to 7.08 GB per vCPU. The instance comes with no bundled local storage, requiring network-attached persistent disks, and includes zero complimentary public IPv4 addresses.",
+    "Hardware benchmark testing indicates significant divergence between multi-threaded accelerator workloads and single-threaded execution. Across large language model inference benchmarks, the instance demonstrates top-tier (top 10%) performance, delivering 2,660.81 prompt tokens per second and 105.94 generation tokens per second on 7B models, as well as 392.79 prompt tokens per second and 19.54 generation tokens per second on 70B models. System memory throughput is strong, reaching 219.95 GB/sec uncached read bandwidth and 4,215.1 GB/sec cached read bandwidth, which aids the high Redis throughput of 64.13 million operations per second. Multi-core compute performance is also robust, with a stress-ng multi-core score of 75,800.23 and a PassMark CPU score of 49,728.45.",
+    "The primary performance tradeoff stems from single-core processing capabilities. With a base clock speed of 2.2 GHz, single-core benchmarks place in the bottom 25%, shown by a Geekbench single-core score of 1,063.0, a single-core stress-ng rating of 1,201.28, and lower throughput in single-threaded compression tests like gzip and bzip3. Qualitative cost efficiency is highest when workloads fully saturate the eight A100 accelerators and massive memory bus. For CPU-bound or single-threaded workflows, the high overall hardware footprint presents low economic efficiency. The instance is designed for distributed deep learning training, massive LLM inference across large models, high-performance computing, and parallel scientific simulations."
   ],
-  "description": "Google Cloud Platform a2-highgpu-8g is an accelerator-optimized instance designed for intensive distributed computing and deep learning workloads. The system integrates 8 NVIDIA Ampere A100 GPUs with 320 GB of collective VRAM alongside an Intel Xeon x86_64 processor delivering 96 dedicated vCPUs across 48 physical cores at 2.2 GHz. System memory totals 680.0 GB, providing 7.08 GB per vCPU core. Benchmark evaluations show top-tier execution in LLM prompt processing and text generation across small, medium, and 70B parameter models, accompanied by high multi-core throughput and strong large-block memory read bandwidth. Single-core compute and compression metrics demonstrate lower relative performance, reflecting its parallel optimization. The instance includes no local ephemeral storage, requiring attached network disks. This hardware profile is suited for large-scale AI model training, parallel inference pipelines, and compute-heavy scientific simulation workloads.",
-  "og_description": "Google Cloud Platform a2-highgpu-8g provides 8 NVIDIA A100 GPUs with 320 GB VRAM, 96 Intel Xeon vCPUs, and 680 GB of RAM, engineered for large-scale AI model training and HPC workloads.",
-  "meta_description": "Google Cloud Platform a2-highgpu-8g features 8 NVIDIA A100 GPUs, 96 vCPUs, and 680 GB RAM, optimized for high-throughput AI training and parallel inference.",
-  "tagline": "Eight NVIDIA A100 GPUs paired with 96 vCPUs and dense memory for high-throughput deep learning and parallel computing.",
+  "description": "Google Cloud Platform a2-highgpu-8g is an accelerator-optimized instance built with 8 NVIDIA Ampere A100 GPUs providing 320 GB of combined VRAM. It pairs GPU acceleration with 96 vCPUs across 48 physical Intel Xeon cores at 2.2 GHz and 680.0 GB of system memory, operating on the x86_64 architecture via KVM. The instance does not include bundled local storage or complimentary public IPv4 addresses. Benchmark results show top-tier LLM inference performance across 7B and 70B parameter models, high memory read bandwidth reaching 219.95 GB/sec uncached, and strong multi-core processing power. However, single-core performance scores remain in the lower quartile due to the 2.2 GHz clock rate. Cost efficiency is maximized when running distributed machine learning models that leverage the full 8-GPU array and large host memory footprint. The server is suited for distributed deep learning training, LLM serving, and accelerated scientific computing.",
+  "og_description": "Google Cloud Platform a2-highgpu-8g offers 8 NVIDIA A100 GPUs, 320 GB VRAM, 96 vCPUs, and 680 GB RAM. Optimized for large-scale LLM inference and distributed deep learning workloads.",
+  "meta_description": "Google Cloud Platform a2-highgpu-8g features 8 NVIDIA A100 GPUs, 96 vCPUs, and 680 GB RAM, built for distributed deep learning and large-scale LLM inference.",
+  "tagline": "Eight NVIDIA A100 GPUs paired with 96 vCPUs and 680 GB RAM for demanding distributed machine learning workloads.",
   "bullet_points": [
-    "8 NVIDIA Ampere A100 GPUs providing 320 GB total VRAM",
-    "96 dedicated vCPUs across 48 physical Intel Xeon cores at 2.2 GHz",
-    "680 GB system memory with 219.95 GB/sec uncached read bandwidth",
-    "Top-tier LLM inference throughput across 7B and 70B model architectures",
-    "Requires attached network storage as no local disks are provided",
-    "Suited for distributed deep learning, large-scale inference, and HPC"
+    "Eight NVIDIA Ampere A100 GPUs with 320 GB total VRAM",
+    "96 Intel Xeon vCPUs (48 physical cores) at 2.2 GHz",
+    "680.0 GB system RAM with over 219 GB/sec uncached read bandwidth",
+    "Top-tier LLM inference throughput across 7B and 70B parameter models",
+    "No bundled local storage or complimentary public IPv4 addresses",
+    "Best fit for distributed deep learning training, AI inference, and HPC"
   ],
   "categories": [
     "GPU Accelerated",
-    "Compute Optimized",
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

@@ -1,23 +1,21 @@
 {
   "page": [
-    "Google Cloud Platform c4d-standard-192 is a high-capacity instance in the general-purpose family, built on the x86_64 architecture. The machine delivers 192 dedicated virtual CPUs and 744.0 GB of system memory, maintaining a balanced ratio of approximately 3.88 GB of RAM per vCPU. This configuration provides uniform compute and memory scaling at significant single-instance density without hardware accelerators.",
-    "Hardware capabilities do not include local disk storage or discrete GPUs, requiring persistent block storage to be provisioned over the network for data persistence. Dedicated vCPU allocation ensures steady execution without CPU throttling or thread contention. The instance does not include complimentary public IPv4 addresses, aligning with enterprise deployments that utilize virtual private clouds and network gateways.",
-    "Consolidating 192 vCPUs onto a single node reduces inter-node networking overhead for highly distributed applications, yielding efficient utilization of large compute footprints. A key architectural tradeoff is reliance on remote persistent storage, which shifts I/O performance dependencies onto network-attached storage tiers rather than direct-attached local solid-state drives.",
-    "The c4d-standard-192 is suited for multi-threaded and high-concurrency enterprise workloads. Primary deployment targets include container orchestrators, massive CI/CD compilation clusters, batch extract-transform-load jobs, backend web serving tiers, and distributed data processing frameworks."
+    "Google Cloud Platform c4d-standard-192 is a general-purpose virtual instance based on the x86_64 CPU architecture. Hosted on the KVM hypervisor, this machine type provides 192 dedicated vCPUs coupled with 744.0 GB of system memory, yielding a ratio of approximately 3.88 GB per core. This balanced resource allocation adheres to standard cloud ratios designed for concurrent compute tasks that require proportional volatile memory capacity without tilting entirely toward memory-centric or pure compute footprints.",
+    "Hardware configurations for the c4d-standard-192 include no integrated GPUs and zero local ephemeral storage. Consequently, deployments require network-attached storage solutions for all persistence requirements, operating system filesystems, and operational log volumes. Network-based storage integration introduces architectural dependency on persistent disk bandwidth and network interconnects, representing an explicit operational consideration when architecting high-throughput data access pipelines.",
+    "Cost efficiency for this instance class stems from consolidating horizontally scaled tasks into a single high-density node. By centralizing operations across 192 dedicated virtual cores, organizations reduce hypervisor and operational management overhead compared to managing clusters of smaller nodes. Workloads best aligned with the c4d-standard-192 configuration include enterprise-grade web serving layers, parallel continuous integration builds, extract-transform-load (ETL) routines, and distributed computational jobs that execute entirely in-memory across high core counts."
   ],
-  "description": "Google Cloud Platform c4d-standard-192 is a high-density general-purpose virtual machine built on the x86_64 architecture. Featuring 192 dedicated vCPUs and 744.0 GB of system memory, the instance delivers a balanced ratio of 3.88 GB per virtual core. The platform contains no integrated local storage or graphics processing units, relying entirely on network-attached block storage for persistent storage operations. By consolidating extensive compute and memory resources onto a single machine, it eliminates the inter-node latency typical of distributed cluster environments. The dedicated core model guarantees stable multi-threaded execution for large processing volumes. This hardware footprint is suited for resource-demanding workloads such as enterprise backend services, large-scale batch processing, continuous integration pipelines, and memory-balanced enterprise application tiers.",
-  "og_description": "Google Cloud Platform c4d-standard-192 is a general-purpose virtual machine offering 192 dedicated x86_64 vCPUs, 744 GB of memory, and no local storage or GPUs for large-scale enterprise workloads.",
-  "meta_description": "Google Cloud Platform c4d-standard-192 offers 192 dedicated x86_64 vCPUs and 744 GB of RAM, configured for high-concurrency enterprise workloads.",
-  "tagline": "High-density general purpose compute providing 192 dedicated x86_64 vCPUs paired with 744 GB of memory for demanding enterprise applications.",
+  "description": "Google Cloud Platform c4d-standard-192 is an x86_64 general-purpose instance deployed on the KVM hypervisor. It is provisioned with 192 dedicated vCPUs and 744.0 GB of RAM, sustaining a balanced allocation of roughly 3.88 GB of memory per core. The server does not contain integrated hardware accelerators, featuring zero GPUs, and includes no local disk storage, necessitating network-attached storage for operating system drives and workload data persistence. By aggregating a high volume of dedicated compute cores and corresponding memory within a single node, the instance offers consolidation efficiency for resource-heavy services. The configuration is primarily targeted at enterprise web serving fleets, parallelized continuous integration and deployment pipelines, batch data processing, distributed ETL tasks, and multi-threaded analytical applications that scale efficiently across high processor counts without requiring dedicated local disk arrays.",
+  "og_description": "Google Cloud Platform c4d-standard-192 is a general-purpose x86_64 server featuring 192 dedicated vCPUs, 744.0 GB RAM, and zero local storage, designed for large-scale enterprise workloads and data processing.",
+  "meta_description": "Google Cloud Platform c4d-standard-192 is a general-purpose x86_64 instance featuring 192 dedicated vCPUs and 744.0 GB of memory on the KVM hypervisor.",
+  "tagline": "A high-density general-purpose cloud instance delivering 192 dedicated x86_64 cores and 744 GB of memory for scalable enterprise application workloads.",
   "bullet_points": [
-    "192 dedicated x86_64 virtual CPU cores",
-    "744.0 GB total system memory (3.88 GB per vCPU)",
-    "No bundled local storage or integrated GPUs",
-    "Balanced resource configuration for large-scale thread concurrency",
-    "Designed for container clusters, CI/CD pipelines, and enterprise backend processing"
+    "192 dedicated x86_64 virtual CPU cores on KVM hypervisor",
+    "744.0 GB total system memory (~3.88 GB per virtual core)",
+    "Zero integrated GPUs and no local ephemeral storage provisioned",
+    "Requires network-attached persistent storage for all filesystem data",
+    "Suitable for enterprise web services, batch processing, and CI/CD pipelines"
   ],
   "categories": [
-    "General Purpose",
-    "Compute Optimized"
+    "General Purpose"
   ]
 }

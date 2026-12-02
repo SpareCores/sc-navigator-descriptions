@@ -1,23 +1,25 @@
 {
   "page": [
-    "Microsoft Azure E16ads_v6 is a memory-optimized virtual machine running on the Microsoft Hyper-V hypervisor. It is powered by an AMD EPYC 9V74 x86_64 processor clocked at 3.7 GHz, delivering 16 vCPUs across 8 physical cores with 2 threads per core. The hardware environment includes 128.0 GB of system memory, maintaining an 8.0 GB per vCPU ratio, alongside a dedicated 944 GB local NVMe SSD. It features no GPUs and provides zero complimentary public IPv4 addresses. Supported CPU instruction sets include AVX-512 extensions (avx512f, avx512_vnni, avx512_bf16) as well as hardware cryptographic accelerations such as AES, VAES, and SHA-NI.",
-    "Benchmark results demonstrate strong single-core compute performance, highlighted by top 25% ratings in both stress-ng single-core (3080.08) and Geekbench single-core (1970.0), alongside strong text processing execution. In contrast, multi-core throughput and overall PassMark metrics position the instance squarely in the middle 50% band, with a multi-core Geekbench score of 11455.0 and a PassMark CPU score of 26254.61. Memory subsystem tests show solid cached bandwidth (1216.46 GB/sec for small blocks), but uncached read bandwidth drops to 37.92 GB/sec, placing it in the bottom 25%. LLM inference results show strong text generation for smaller 135M models, but degrade significantly down to poor performance on 70B parameter models.",
-    "Given its high memory-to-core allocation and fast local NVMe temporary storage, the E16ads_v6 offers strong resource density for caching platforms, in-memory processing, and relational databases. Tradeoffs center on uncached memory throughput limits and moderate multi-core scaling, making it best matched for relational databases, Redis caching layers, medium-scale data analytics, and general memory-bound enterprise services rather than massive distributed parallel compute."
+    "Microsoft Azure E16ads_v6 is a memory-optimized virtual machine powered by the x86_64 AMD EPYC 9V74 processor running up to 3.7 GHz. The instance configuration allocates 16 dedicated vCPUs mapped across 8 physical cores with 2 threads per core, supported by 32 KB L1 data cache, 1 MB L2 cache, and 32 MB L3 cache. It incorporates 128.0 GB of system memory, maintaining an 8.0 GB per vCPU ratio, and includes 944 GB of direct-attached local NVMe SSD storage. Hardware acceleration via discrete GPUs is absent, and complimentary public IPv4 addresses are not included.",
+    "Benchmark testing demonstrates strong single-threaded CPU characteristics, logging a stress-ng single-core score of 3080.08 and a Geekbench single-core score of 1970.0, both within the top 25% percentile. Multi-threaded evaluations show balanced mid-tier throughput, with Geekbench multi-core reaching 11455.0 and stress-ng multi-core recording 24643.48. Vector processing instruction support covers AVX, AVX-512F, AVX-512 VNNI, and AVX-512 BF16. In memory-specific tests, the instance records 1216.46 GB/sec on cached 16 KB read blocks, though uncached large-block 256 MB reads settle lower at 37.92 GB/sec.",
+    "The inclusion of 944 GB fast local NVMe storage alongside a high 8:1 RAM-to-vCPU allocation creates an efficient operational footprint for transient, high-IOPS, or in-memory workloads. Redis operations register 22.31 million SET ops per second, and text processing operations exhibit top-tier throughput. However, large model processing exhibits architectural constraints without GPU accelerators, as seen in large 70B parameter LLM prompt processing dropping to 4.46 tokens per second.",
+    "The server is technically aligned with mid-scale relational and NoSQL databases, in-memory caching systems, data aggregation, static web serving infrastructure, and general enterprise memory-heavy services requiring fast scratch disk access."
   ],
-  "description": "Microsoft Azure E16ads_v6 is a memory-optimized instance featuring 16 vCPUs and 8 physical cores powered by an AMD EPYC 9V74 processor at 3.7 GHz. The system provides 128.0 GB of memory (8.0 GB per vCPU) paired with 944 GB of fast local NVMe SSD storage, operating without a discrete GPU. In benchmark assessments, it displays strong single-threaded execution, ranking in the top tier for Geekbench and stress-ng single-core tests, while delivering balanced middle-tier outcomes across multi-core CPU, compression, and general PassMark evaluations. However, uncached read memory bandwidth remains comparatively constrained. The combination of dedicated compute allocations, high memory capacity, and integrated NVMe storage makes the E16ads_v6 well suited for memory-intensive workloads including in-memory data caching with Redis, enterprise database backends, and memory-heavy ETL processing.",
-  "og_description": "Microsoft Azure E16ads_v6 is a memory-optimized server with 16 vCPUs from an AMD EPYC 9V74 processor, 128 GB of RAM, and a bundled 944 GB NVMe SSD for memory-intensive enterprise tasks.",
-  "meta_description": "Microsoft Azure E16ads_v6 is an AMD EPYC-based memory-optimized instance with 16 vCPUs, 128 GB RAM, and a 944 GB local NVMe SSD.",
-  "tagline": "High-density memory-optimized cloud server with 16 AMD EPYC vCPUs and 944 GB local NVMe storage for memory-bound workloads.",
+  "description": "Microsoft Azure E16ads_v6 is a memory-optimized instance featuring 16 dedicated vCPUs derived from 8 physical cores on an AMD EPYC 9V74 processor operating up to 3.7 GHz. Equipped with 128.0 GB of memory (8.0 GB per core) and bundled with a local 944 GB NVMe SSD, it provides high-throughput storage and significant RAM headroom without discrete GPU acceleration. Benchmark profiles indicate strong single-core compute performance, reaching 1970.0 in Geekbench and 3080.08 in stress-ng, alongside sustained multi-core and memory subsystem metrics. Instruction set extensions include AVX-512 variants (F, VNNI, BF16) and hardware-level cryptography acceleration. Delivering 22.31 million Redis SET operations per second and steady decompression rates, this server is suitable for in-memory caches, relational and transactional database management, data mining, and high-concurrency web services.",
+  "og_description": "Microsoft Azure E16ads_v6 is a memory-optimized virtual machine featuring 16 vCPUs on an AMD EPYC 9V74 processor, 128 GB RAM, and a 944 GB local NVMe SSD for data-intensive workloads.",
+  "meta_description": "Microsoft Azure E16ads_v6 provides 16 vCPUs on AMD EPYC 9V74, 128 GB RAM, and 944 GB NVMe local SSD for memory-intensive enterprise workloads.",
+  "tagline": "Memory-dense AMD EPYC compute configuration featuring high-capacity system memory paired with dedicated high-speed local NVMe solid-state storage.",
   "bullet_points": [
-    "AMD EPYC 9V74 processor with 16 vCPUs and 8 physical cores running at 3.7 GHz",
-    "128.0 GB memory providing an 8.0 GB per-vCPU ratio",
-    "Integrated 944 GB local NVMe SSD storage",
-    "Hardware support for AVX-512 extensions and SHA-NI cryptography",
-    "Strong single-core CPU execution across standard compute benchmarks",
-    "Best suited for in-memory databases, Redis caching, and memory-heavy analytics"
+    "AMD EPYC 9V74 processor with 16 dedicated vCPUs across 8 physical cores at 3.7 GHz",
+    "128.0 GB system memory providing an 8.0 GB per vCPU memory-optimized density",
+    "Bundled 944 GB direct-attached NVMe SSD for fast local read-write caching",
+    "Hardware support for AVX-512 vector extensions, VNNI, and BF16 instructions",
+    "High single-thread benchmark output suitable for low-latency operational workloads",
+    "Engineered for in-memory caches, relational databases, and enterprise data processing"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "General Purpose"
   ]
 }

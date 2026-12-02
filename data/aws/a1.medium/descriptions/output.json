@@ -1,22 +1,22 @@
 {
   "page": [
-    "Amazon Web Services a1.medium is an entry-tier instance powered by first-generation AWS Graviton processors, utilizing the 64-bit ARMv8 Cortex-A72 microarchitecture. The instance runs on the AWS Nitro hypervisor and provides one dedicated physical core and one virtual CPU running at 2.3 GHz, supported by 32 KB of L1 data cache and 2 MB of L2 cache. Memory capacity is fixed at 2.0 GB of RAM, or 2.0 GB per vCPU. The instance does not include integrated local storage or hardware GPUs, necessitating remote elastic block storage for system and application disks.",
-    "Benchmark results demonstrate the functional boundaries of this first-generation architecture. While stress-ng single-core processing achieved a mid-tier score of 1449.88, broader synthetic metrics place the a1.medium in the bottom decile across evaluated cloud servers. Geekbench multi-core recorded 384.0, PassMark CPU reached 381.78, and PassMark memory registered 652.11. Large-block memory bandwidth benchmarks peaked at 10.43 GB/sec for uncached reads and 5.95 GB/sec for writes. Application-level metrics reflect these throughput constraints, yielding 0.48 GB/sec in static web serving and 0.47 million operations per second for Redis SET commands.",
-    "The primary operational tradeoff of the a1.medium lies in its balance of dedicated resources versus modern execution speed. Because it utilizes a fully dedicated physical core rather than a burstable or shared thread, execution predictability remains stable. However, low raw compute performance, absence of attached local NVMe, and baseline network limits constrain its scope. It serves as a cost-efficient hardware profile strictly for arm64 application development, cross-architecture build verification, continuous integration runners, lightweight background workers, and low-traffic web serving."
+    "Amazon Web Services a1.medium is an entry-level compute instance powered by the first-generation AWS Graviton processor. Based on the 64-bit ARMv8 architecture and utilizing Cortex-A72 cores, it is managed via the AWS Nitro System hypervisor. The instance provides 1 dedicated physical core and 1 vCPU operating at 2.3 GHz, coupled with 32 KB of L1 data cache and 2 MB of L2 cache without L3 cache. It includes 2.0 GB of system memory, zero bundled local storage, and no GPU hardware accelerators.",
+    "Benchmark evaluations place the a1.medium primarily within the lower performance percentiles across synthetic and application-level tests. It achieved a Geekbench single-core score of 386.0 and a multi-core score of 384.0, while PassMark reported an overall CPU score of 381.78 and a memory score of 652.11. Although stress-ng single-core performance registered in the middle 50% at 1449.88, its multi-core rating ranks in the bottom 10% due to single-threaded limits. Memory bandwidth benchmarks yielded 10.43 GB/sec read and 5.95 GB/sec write for large 256 MB blocks, reflecting the limits of its early ARM memory controller architecture.",
+    "Given its minimal 1:2 vCPU-to-memory ratio, low baseline network throughput, and absence of local instance storage, the a1.medium is engineered as a budget-oriented profile for basic ARM software qualification. Tradeoffs include low single-thread throughput, absence of x86 vector instructions (such as AVX), and limited headroom for parallel tasks. It is best suited for lightweight web serving, development environments, small microservices, and testing arm64 application compatibility."
   ],
-  "description": "Amazon Web Services a1.medium is an entry-level cloud server built on the first-generation AWS Graviton architecture with an ARMv8 Cortex-A72 processor. Operating on the AWS Nitro system, it features one dedicated physical core and single vCPU clocked at 2.3 GHz alongside 2.0 GB of system memory. The server provisions no bundled local storage and contains zero GPUs, relying on networked block volumes. Benchmark testing positions the instance in the lower tier for compute and memory throughput, producing a Geekbench multi-core result of 384.0 and uncached memory read bandwidth of 10.43 GB/sec. Static web throughput measures 0.48 GB/sec with Redis SET throughput at 0.47 million operations per second. With predictable dedicated execution but modest compute capacity, the a1.medium is best utilized for lightweight ARM64 development, CI/CD testing pipelines, small background tasks, and low-concurrency web hosting.",
-  "og_description": "Amazon Web Services a1.medium features 1 dedicated ARMv8 Graviton core at 2.3 GHz and 2.0 GB RAM. Built on the Nitro hypervisor without bundled storage, it supports entry-level ARM development.",
-  "meta_description": "Amazon Web Services a1.medium offers 1 dedicated 2.3 GHz ARMv8 Graviton core and 2.0 GB RAM for lightweight ARM workloads and staging tasks.",
-  "tagline": "Single dedicated ARMv8 core paired with two gigabytes of memory for entry-level container workloads, testing, and continuous integration environments.",
+  "description": "Amazon Web Services a1.medium is a low-footprint instance utilizing the first-generation AWS Graviton ARMv8 Cortex-A72 processor, managed by the Nitro hypervisor. It offers 1 dedicated vCPU operating at 2.3 GHz and 2.0 GB of memory, without local storage or GPU acceleration. Across benchmarks, the instance yields lower-tier results, generating a Geekbench single-core score of 386.0, a PassMark CPU score of 381.78, and memory write bandwidth of 5.95 GB/sec. Although its single-core stress-ng result of 1449.88 lands in the middle tier, overall performance is bounded by single-core concurrency and lack of x86-specific instruction sets. Providing an economical hardware profile for basic compute operations, the a1.medium is appropriate for lightweight web serving, dev-test environments, and arm64 binary validation.",
+  "og_description": "Amazon Web Services a1.medium features 1 dedicated 2.3 GHz AWS Graviton ARMv8 core, 2.0 GB RAM, and Nitro virtualization, tailored for budget-oriented arm64 development and light workloads.",
+  "meta_description": "Amazon Web Services a1.medium offers 1 Graviton ARMv8 vCPU at 2.3 GHz, 2.0 GB memory, and Nitro virtualization for lightweight arm64 testing and basic workloads.",
+  "tagline": "Single-core ARM-based compute instance with two gigabytes of memory for lightweight applications and software architecture testing.",
   "bullet_points": [
-    "AWS Graviton Gen1 Cortex-A72 ARMv8 processor at 2.3 GHz",
-    "1 dedicated physical core and 1 vCPU with 2.0 GB system RAM",
-    "Powered by AWS Nitro hypervisor with no bundled local storage",
-    "Predictable dedicated execution without CPU credit throttling",
-    "Optimized for ARM64 continuous integration, staging, and lightweight services"
+    "AWS Graviton Gen1 64-bit ARMv8 Cortex-A72 processor running at 2.3 GHz",
+    "1 dedicated vCPU and single-thread physical execution core",
+    "2.0 GB system memory allocation with 2 MB L2 cache",
+    "No bundled local storage and zero GPU hardware",
+    "Tailored for lightweight web serving, microservices, and arm64 workload validation"
   ],
   "categories": [
-    "Compute Optimized",
-    "General Purpose"
+    "Burstable & Budget",
+    "Compute Optimized"
   ]
 }

@@ -1,19 +1,20 @@
 {
   "page": [
-    "Microsoft Azure HB176-24rs_v4 is a memory-dense high-performance computing instance within the HBv4 series. Powered by an x86_64 processor architecture running under the Microsoft Hyper-V hypervisor, the instance provides 24 dedicated virtual central processing units paired with 768 GB of system memory. This configuration yields a high memory-to-core ratio of 32 GB per core. Accelerator hardware is absent, with zero GPUs provisioned on this configuration.",
-    "Storage infrastructure on the instance comprises 4355 GB of local NVMe solid-state storage alongside support for Premium Storage tiers. The instance profile incorporates Remote Direct Memory Access capabilities, facilitating low-latency inter-node communication across clustered environments. No complimentary public IPv4 addresses are assigned directly to the instance, requiring standard platform routing configurations for external ingress.",
-    "The large memory footprint relative to the dedicated core allocation creates distinct resource density tradeoffs. Workloads with memory capacity demands or extensive memory caching requirements benefit from the 768 GB pool without needing to provision unnecessary compute cores. The substantial local NVMe SSD volume supports heavy scratch file generation and rapid input/output throughput. Suitable workloads include in-memory databases, electronic design automation, computational fluid dynamics, large-scale ETL pipelines, and specialized technical computing applications requiring extensive working memory."
+    "Microsoft Azure HB176-24rs_v4 is a high-performance computing virtual machine powered by an x86_64 Intel processor under the Hyper-V hypervisor. The instance features 24 dedicated vCPUs alongside 768.0 GB of system memory, establishing a generous allocation of 32.0 GB of RAM per core. The instance configuration operates without discrete GPU accelerators.",
+    "For local temporary data and scratch space, the instance provides 4355 GB of integrated NVMe SSD storage. It is also compatible with Azure Premium Storage and supports RDMA network capabilities for low-latency interconnectivity. The configuration does not bundle complimentary public IPv4 addresses, which requires routing through private networks or explicit IP provisioning.",
+    "The disproportionate memory density relative to the vCPU count makes this server cost-efficient for technical applications bounded by memory footprint and bandwidth rather than raw core parallelization. The trade-off is a constrained core count relative to the broader HBv4 family envelope, prioritizing per-core resource allocation over aggregate core throughput. The hardware configuration fits memory-intensive high-performance computing simulations, in-memory caching, large databases, and complex ETL data pipelines."
   ],
-  "description": "Microsoft Azure HB176-24rs_v4 is a high-performance computing server instance featuring 24 dedicated x86_64 vCPUs and 768 GB of system memory, providing an extensive 32 GB of RAM per core allocation. Designed under the Microsoft Hyper-V hypervisor, the virtual machine integrates 4355 GB of local NVMe SSD storage and includes native RDMA capability along with Premium Storage support. The platform contains no hardware accelerators or GPUs, and zero complimentary public IPv4 addresses are provisioned. With a high ratio of system memory to active compute cores, this configuration trades off parallel core density in favor of memory capacity and fast localized storage. The hardware profile suits high-demand technical computing workloads, in-memory databases, large-scale data transformation workflows, and EDA simulations that require immense temporary storage alongside substantial memory capacity.",
-  "og_description": "Microsoft Azure HB176-24rs_v4 is an HPC instance offering 24 dedicated x86_64 vCPUs, 768 GB of system memory, 4355 GB of local NVMe SSD storage, and RDMA networking capabilities for technical computing.",
-  "meta_description": "Microsoft Azure HB176-24rs_v4 features 24 dedicated vCPUs, 768 GB of RAM, and 4355 GB NVMe SSD local storage with RDMA support for memory-dense HPC workloads.",
-  "tagline": "High-memory computing configuration pairing twenty-four dedicated cores with massive RAM density, fast local NVMe storage, and low-latency RDMA clustering capability.",
+  "description": "Microsoft Azure HB176-24rs_v4 is a specialized high-performance computing instance powered by an x86_64 Intel processor on the Hyper-V hypervisor. The hardware profile provides 24 dedicated vCPUs coupled with 768.0 GB of memory, delivering a dense 32.0 GB of RAM per core. It is configured with 4355 GB of local NVMe SSD storage and supports both RDMA networking and Premium Storage, while omitting discrete GPUs and complimentary public IPv4 addresses. Because the instance dedicates significant memory and storage to a moderate core count, it provides high resource availability per execution thread. This architectural profile is appropriate for memory-bound simulation tasks, extensive in-memory analytics, database backends, and data science workloads requiring large scratch disks and extensive per-core memory headroom.",
+  "og_description": "Microsoft Azure HB176-24rs_v4 is an HPC instance offering 24 dedicated x86_64 vCPUs, 768 GB RAM, 4355 GB NVMe storage, and RDMA networking, built for memory-heavy simulation and database tasks.",
+  "meta_description": "Microsoft Azure HB176-24rs_v4 features 24 dedicated vCPUs, 768 GB RAM, 4355 GB NVMe SSD storage, and RDMA capabilities for memory-intensive HPC workloads.",
+  "tagline": "High-memory computing platform featuring dedicated cores, fast local NVMe storage, and RDMA capability for data-intensive and memory-bound technical workloads.",
   "bullet_points": [
-    "24 dedicated x86_64 processor cores under Microsoft Hyper-V",
-    "768 GB total system memory providing 32 GB per core",
-    "4355 GB local NVMe SSD storage with Premium Storage support",
-    "Integrated Remote Direct Memory Access networking capabilities",
-    "Suited for in-memory databases, EDA tooling, and memory-bound HPC tasks"
+    "24 dedicated x86_64 vCPUs running on Hyper-V",
+    "768.0 GB system memory providing 32.0 GB per core",
+    "4355 GB integrated NVMe SSD local storage",
+    "RDMA and Premium Storage capable architecture",
+    "Zero discrete GPUs and zero complimentary public IPv4 addresses",
+    "Tailored for in-memory databases, large-scale ETL, and memory-bound HPC"
   ],
   "categories": [
     "Memory Optimized",

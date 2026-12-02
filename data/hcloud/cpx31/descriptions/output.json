@@ -1,24 +1,22 @@
 {
   "page": [
-    "Hetzner Cloud cpx31 is a virtual compute instance provisioned on AMD EPYC x86_64 processors via the QEMU hypervisor. The virtual machine provides 4 shared vCPUs running at a base clock speed of 2.0 GHz, backed by 4 physical cores with 1 thread per core. Memory capacity is configured at 8.0 GB of RAM, establishing a 1:2 vCPU-to-memory ratio (1.95 GB per core). For persistent local storage, the instance includes 160 GB of NVMe SSD capacity. It features no dedicated GPU hardware and does not include a complimentary public IPv4 address.",
-    "Benchmark evaluation reveals robust single-threaded compute output alongside moderate multi-threaded and memory-bound throughput. In stress-ng testing, single-core CPU performance ranks in the top 25% (2681.88), while multi-core execution falls into the middle 50% tier (10668.13). Geekbench results reflect balanced mid-tier compute capabilities across single-core (1463.0), multi-core (4741.0), software compilation (5726.0), and ray tracing (6004.0) tasks. Uncached memory read bandwidth reaches 60.53 GB/sec and write bandwidth measures 41.8 GB/sec, though broad memory benchmarks like the PassMark memory score (1280.84) place in the bottom 25%.",
-    "Because the 4 vCPUs operate on a shared allocation model, the cpx31 offers a cost-efficient profile for CPU-intensive utility tasks that do not require dedicated core isolation. However, workloads requiring continuous, high-throughput memory or network serving face bottlenecks: static web serving throughput (4.47 GB/sec) and Redis SET execution (5.25 million operations/sec) remain in the bottom quartile. Small language model (135M) prompt processing operates at an average 548.53 tokens/sec, but larger 7B model prompt processing drops to 16.12 tokens/sec.",
-    "Given its compute-heavy resource ratio and bundled 160 GB NVMe storage, the cpx31 is well suited for code compilation, CI/CD runners, batch data transformation, and lightweight microservices. Conversely, large in-memory databases, continuous static web serving at scale, and high-parameter LLM inference should consider dedicated-core or memory-optimized alternatives."
+    "Hetzner Cloud cpx31 is a virtual server instance powered by KVM virtualization on AMD EPYC x86_64 processors. It provides 4 shared vCPUs running at a base clock of 2.0 GHz, backed by 16 MB of L3 cache, 0.5 MB L2 cache, and 32 KB L1 data cache per core. The instance includes 8.0 GB of system memory, yielding an allocation of approximately 1.95 GB per vCPU, and is provisioned with 160 GB of local NVMe SSD storage without integrated GPU hardware or complimentary public IPv4 addresses.",
+    "Benchmark results demonstrate strong single-core compute performance in stress-ng tests (2681.88, placing in the top 25%), while multi-core compute metrics across stress-ng (10668.13) and Geekbench (4741.0 multi-core, 1463.0 single-core) sit comfortably in the middle tier. Software compilation via Clang scored 5726.0, alongside steady scores in ray tracing (6004.0) and image processing (4345.0). However, the PassMark memory benchmark (1280.84), multi-threaded bzip3 decompression (26.07 GB/sec), Redis SET throughput (5.25 million operations/sec), and static web serving throughput (4.47 GB/sec) placed in the lower 25%. LLM inference with a 7B parameter model yielded 16.12 tokens/sec in prompt processing and 9.66 tokens/sec during text generation.",
+    "With a 1:2 memory-to-vCPU ratio and shared CPU allocation, the cpx31 offers a compute-slanted resource distribution suited for lightweight compilation, batch processing, background workers, and CI/CD pipelines. Workloads requiring sustained high memory bandwidth, dense in-memory caching, or dedicated non-shared CPU cores may experience bottlenecks due to the shared core model and average memory throughput."
   ],
-  "description": "Hetzner Cloud cpx31 is a compute-focused virtual server equipped with 4 shared AMD EPYC x86_64 vCPUs running at 2.0 GHz, 8.0 GB of system memory, and 160 GB of local NVMe SSD storage. Operating under a 1:2 vCPU-to-RAM ratio without GPU acceleration, the instance delivers solid single-core compute performance, placing in the top 25% on stress-ng single-threaded benchmarks. Multi-core performance across Geekbench and compilation tests occupies the middle 50% band. However, memory benchmarks and throughput-sensitive workloads such as Redis operations and static web delivery measure in the lower 25% tier. Due to its shared CPU architecture and local NVMe storage, cpx31 provides strong compute density for CI/CD test runners, compilation jobs, and general development tasks.",
-  "og_description": "Hetzner Cloud cpx31 features 4 shared AMD EPYC vCPUs, 8 GB RAM, and 160 GB NVMe SSD storage. It delivers strong single-core performance suited for compilation and CI/CD pipelines.",
-  "meta_description": "Hetzner Cloud cpx31 offers 4 shared AMD EPYC vCPUs, 8 GB RAM, and 160 GB NVMe SSD storage, optimized for compute-heavy tasks and build workloads.",
-  "tagline": "Cost-efficient shared AMD EPYC compute instance offering four cores, bundled NVMe storage, and strong single-thread performance.",
+  "description": "Hetzner Cloud cpx31 is a KVM-based virtual server configured with 4 shared AMD EPYC x86_64 vCPUs clocked at 2.0 GHz, 8.0 GB of RAM, and 160 GB of local NVMe SSD storage. It features a 1:2 RAM-to-CPU ratio and does not include GPU acceleration. In benchmark evaluations, cpx31 exhibits upper-quartile single-core performance in stress-ng workloads and mid-tier multi-core compute capability across PassMark and Geekbench test suites, including software compilation and image processing. Its memory subsystem and multi-threaded decompression throughput register in lower percentiles, as do in-memory key-value operations and static web serving bandwidth. The server provides a compact, compute-weighted footprint suitable for continuous integration runners, lightweight compilation jobs, general application staging, and distributed worker services that do not require dedicated core isolation.",
+  "og_description": "Hetzner Cloud cpx31 features 4 shared AMD EPYC vCPUs, 8.0 GB RAM, and 160 GB local NVMe storage, delivering strong single-core CPU execution for build tasks, workers, and development workloads.",
+  "meta_description": "Hetzner Cloud cpx31 offers 4 shared AMD EPYC vCPUs, 8.0 GB RAM, and 160 GB NVMe storage, suited for CI/CD runners and general compute tasks.",
+  "tagline": "A four-core shared AMD EPYC virtual instance with fast NVMe storage and balanced compute capacity for utility workloads.",
   "bullet_points": [
-    "4 shared AMD EPYC x86_64 vCPUs clocked at 2.0 GHz",
-    "8.0 GB system RAM with 160 GB high-speed local NVMe SSD",
-    "Top 25% single-core CPU throughput on stress-ng benchmarks",
-    "Shared core architecture without GPU hardware or complimentary IPv4",
-    "Suited for CI/CD test runners, software compilation, and light batch tasks"
+    "4 shared AMD EPYC x86_64 vCPUs operating at 2.0 GHz with 16 MB L3 cache",
+    "8.0 GB system memory (1.95 GB per core) in a 1:2 compute-weighted profile",
+    "160 GB bundled high-speed local NVMe SSD storage",
+    "Strong single-core compute performance in stress-ng evaluations",
+    "Suited for CI/CD runners, build tasks, background workers, and staging environments"
   ],
   "categories": [
     "Compute Optimized",
-    "Burstable & Budget",
-    "General Purpose"
+    "Burstable & Budget"
   ]
 }

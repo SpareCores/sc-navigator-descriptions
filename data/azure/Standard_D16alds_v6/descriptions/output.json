@@ -1,25 +1,25 @@
 {
   "page": [
-    "Microsoft Azure D16alds_v6 is a low-memory variant of the general-purpose Daldv6 family, powered by AMD EPYC 9V74 processors. It provides 16 vCPUs across 8 dedicated physical cores with multithreading enabled, clocked at 3.7 GHz. The system includes 32.0 GB of RAM, yielding a 1:2 memory-to-vCPU ratio of 2.0 GB per core. For high-speed temporary storage, it bundles 944 GB of local NVMe SSD capacity. The processor architecture is x86_64 and features instruction set extensions including AVX-512 (with VNNI and BF16 support), AES, VAES, and SHA-NI.",
-    "Benchmark evaluations reveal strong single-thread execution, driven by high clock speeds and modern Zen core architecture. In synthetic tests, stress-ng single-core performance and Geekbench single-core scores rank in the top 25 percentile, accompanied by strong results in Geekbench text processing and small-model LLM text generation. Multi-threaded performance across stress-ng, Geekbench, and PassMark tests falls within the middle 50 percentile. Uncached large-block read memory bandwidth measures lower at 36.92 GB/sec, placing in the bottom 25 percentile, while cached memory access registers 1216.65 GB/sec.",
-    "The 1:2 memory ratio presents an intentional tradeoff, catering to compute-heavy tasks that do not demand substantial memory capacity per thread. The integrated 944 GB local NVMe disk provides direct low-latency I/O for temporary staging, caching, or swap space, avoiding reliance on network-attached storage for ephemeral data. Consequently, resource density is skewed toward CPU cycles rather than large in-memory working sets.",
-    "The D16alds_v6 fits workloads requiring strong per-core CPU capability alongside modest memory footprints. Key applications include continuous integration build agents, code compilation, web application servers, containerized microservices, batch processing, and caching layers with local disk dependencies."
+    "Microsoft Azure D16alds_v6 is a virtual machine instance belonging to the general purpose Daldv6 series, configured with a lower memory-to-vCPU allocation. Driven by an AMD EPYC 9V74 processor operating at 3.7 GHz on the x86_64 architecture, the system provides 16 dedicated vCPUs mapped across 8 physical cores with simultaneous multithreading enabled. The memory footprint totals 32.0 GB, yielding 2.0 GB per vCPU. Hardware features include an L3 cache of 32 MB and support for advanced instruction sets including AVX-512, AVX-512 VNNI, AVX-512 BF16, and SHA-NI.",
+    "Integrated local storage is provided via a 944 GB NVMe SSD, delivering high-speed scratch space directly attached to the host. The instance operates without discrete GPU accelerators. In synthetic benchmarking, the single-core CPU performance places in the upper 25 percent across both stress-ng and Geekbench evaluations, registering a Geekbench single-core score of 2100.0. Multi-core compute performance remains balanced within the median tier, showing a Geekbench multi-core score of 12444.0 and a multi-threaded bzip3 decompression rate of 104.57 GB/sec.",
+    "Memory subsystem testing reveals average write throughput of 27.93 GB/sec on large 256 MB blocks, although uncached large-block read bandwidth settles in the lower quartile at 36.92 GB/sec. The instance delivers steady networking and service throughput, reaching 20.9 GB/sec in static web serving tests and handling 22.06 million operations per second during Redis SET benchmarks. Small 135M parameter LLM text generation is robust at 301.45 tokens per second.",
+    "Due to the 1:2 memory-to-vCPU ratio and high single-thread clock speed, the D16alds_v6 delivers a compute-skewed resource profile relative to its resource footprint. The bundled fast NVMe storage reduces external disk latency for transactional disk-bound operations. The instance is suited for batch processing, web serving, software compilation, CI/CD pipelines, and local database workloads that do not demand extensive RAM capacity."
   ],
-  "description": "Microsoft Azure D16alds_v6 is a compute-focused instance from the general-purpose Daldv6 series. It features 16 vCPUs across 8 dedicated physical cores powered by an AMD EPYC 9V74 processor running at 3.7 GHz. Accompanied by 32.0 GB of RAM, the instance maintains a reduced 2.0 GB per core ratio while offering 944 GB of integrated local NVMe SSD storage. The x86_64 architecture incorporates advanced vector instructions including AVX-512 VNNI and BF16. Benchmarks highlight strong single-core CPU throughput, reaching top-tier ratings in stress-ng and Geekbench tests, alongside average multi-core and database performance. Large-block uncached memory read bandwidth is comparatively constrained. Balancing solid single-thread performance with local NVMe caching, the D16alds_v6 is suited for CI/CD compilation pipelines, web serving, microservices, and compute-heavy batch processing jobs that do not demand extensive RAM.",
-  "og_description": "Microsoft Azure D16alds_v6 features 16 vCPUs on an AMD EPYC 9V74 CPU, 32 GB RAM, and a 944 GB NVMe SSD. It delivers top-tier single-core performance for compute-centric workloads.",
-  "meta_description": "Microsoft Azure D16alds_v6 features 16 vCPUs on an AMD EPYC 9V74 CPU, 32 GB RAM, and a bundled 944 GB NVMe SSD, balanced for compute-driven cloud workloads.",
-  "tagline": "Cost-efficient compute instance providing 16 AMD EPYC vCPUs, bundled local NVMe storage, and strong single-core performance.",
+  "description": "Microsoft Azure D16alds_v6 is a 16-vCPU virtual machine from the Daldv6 series powered by an AMD EPYC 9V74 processor running at 3.7 GHz. Configured on the x86_64 architecture with 8 physical cores and 2 threads per core, it offers 32.0 GB of memory and includes a 944 GB NVMe SSD local drive. The instance lacks discrete GPUs and features a 1:2 vCPU-to-memory ratio. Benchmarks indicate upper-quartile single-core performance, while multi-core compute, encryption, and static web serving throughput sit within the median performance bracket. Although uncached large-block read memory bandwidth falls into the lower quartile, cached bandwidth and instruction throughput remain strong. With bundled local high-speed storage and dedicated compute capacity, this server provides balanced resource efficiency for software build pipelines, web applications, batch processing, and caching tiers.",
+  "og_description": "Microsoft Azure D16alds_v6 features 16 vCPUs on an AMD EPYC 9V74 CPU, 32 GB RAM, and a bundled 944 GB NVMe SSD, delivering top-quartile single-core performance for compute workloads.",
+  "meta_description": "Microsoft Azure D16alds_v6 provides 16 vCPUs, 32 GB RAM, and a 944 GB NVMe SSD powered by an AMD EPYC 9V74 CPU for compute-focused workloads.",
+  "tagline": "Sixteen high-frequency AMD EPYC cores coupled with fast local NVMe storage for compute-dense and I/O-intensive workloads.",
   "bullet_points": [
-    "16 vCPUs powered by an AMD EPYC 9V74 processor at 3.7 GHz",
-    "32.0 GB system memory (2.0 GB per vCPU compute ratio)",
-    "Bundled 944 GB local NVMe SSD for fast temporary storage",
-    "Strong single-core CPU execution across Geekbench and stress-ng tests",
-    "Instruction set support for AVX-512, VNNI, BF16, and hardware cryptography",
-    "Tailored for CI/CD build nodes, microservices, and compute-focused batch processing"
+    "16 dedicated vCPUs powered by an AMD EPYC 9V74 processor clocked at 3.7 GHz",
+    "32.0 GB system memory providing a compute-focused 1:2 vCPU-to-RAM ratio",
+    "Directly attached 944 GB NVMe SSD for fast local ephemeral storage",
+    "Top 25% single-core compute performance across standard benchmarks",
+    "Hardware support for AVX-512 vector and cryptographic instruction sets",
+    "Optimal for software compilation, web serving, CI/CD pipelines, and batch jobs"
   ],
   "categories": [
     "Compute Optimized",
-    "General Purpose",
-    "Storage & Database"
+    "Storage & Database",
+    "General Purpose"
   ]
 }

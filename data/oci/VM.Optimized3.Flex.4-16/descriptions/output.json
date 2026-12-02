@@ -1,24 +1,23 @@
 {
   "page": [
-    "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 is a compute-focused virtual machine instance built on the x86_64 architecture. It provides 4 dedicated physical processor cores running on the Intel Xeon 6354 platform at a base frequency of 3.0 GHz. Utilizing symmetric multiprocessing with two hardware threads per core, the configuration exposes 8 virtual central processing units alongside 16.0 GB of system memory, establishing a tight 1:2 ratio of 2.0 GB per virtual processor.",
-    "Hardware accelerators are absent in this shape, with zero physical GPUs provisioned. Local storage is also designated as none, requiring external block storage volumes for system and runtime persistence. Networking includes a single complimentary public IPv4 address for ingress and egress routing. Because all compute units are dedicated rather than shared or burstable, compute execution avoids multi-tenant resource contention.",
-    "The 1:2 memory-to-vCPU ratio prioritizes core density over capacity, aligning resource costs directly with processing-bound operations. This layout reduces memory overhead expenses for computational tasks that do not consume large in-memory caches. Tradeoffs include reliance on networked storage protocols for all I/O transactions and operational limits for memory-intensive data structures.",
-    "The VM.Optimized3.Flex.4-16 profile fits compute-centric workloads including continuous integration pipelines, batch job execution, microservice computation, and application server hosting requiring consistent per-core clock frequencies."
+    "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 is a compute-focused virtual machine instance built on the KVM hypervisor. The instance is powered by an x86_64 Intel Xeon 6354 processor operating at a base frequency of 3.0 GHz. It allocates 4 dedicated physical cores supporting simultaneous multithreading, providing 8 virtual central processing units (vCPUs) and 16.0 GB of system memory.",
+    "With a ratio of 2.0 GB of memory per vCPU, the hardware profile leans toward compute density rather than memory-heavy capacity. The instance includes 1 complimentary public IPv4 address and features zero local storage, requiring network-attached block volumes for operating systems and persistent data. Additionally, it lacks integrated GPU acceleration.",
+    "The dedicated core allocation ensures consistent compute availability without contention from shared physical threads. Cost efficiency is characterized by dense vCPU capacity relative to memory footprint, preventing overhead from unutilized RAM in compute-heavy processes. Tradeoffs include reliance on network latency for storage operations and a constrained memory ceiling relative to thread count.",
+    "This server instance is suitable for compute-bound batch jobs, continuous integration and build nodes, media transcoding, scientific modeling, and distributed microservices that operate primarily within compute registers and moderate working sets."
   ],
-  "description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 is an x86_64 virtual instance configured for compute-oriented application workloads. Powered by an Intel Xeon 6354 processor operating at 3.0 GHz, the instance delivers 4 dedicated physical cores supporting 8 vCPUs via two execution threads per core. System allocation includes 16.0 GB of RAM, maintaining a lean 1:2 memory-to-vCPU ratio of 2.0 GB per virtual core. The platform integrates zero graphics processing units and excludes local storage disks, relying on remote network volumes for disk access, accompanied by one complimentary public IPv4 address. With fully dedicated processor allocation, CPU execution avoids noisy-neighbor throttling typical of burstable instances. This technical architecture suits CPU-focused batch processing, web serving layers, continuous integration workers, and lightweight computational services.",
-  "og_description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 offers 8 dedicated vCPUs from an Intel Xeon 6354 processor at 3.0 GHz, 16.0 GB RAM, and network storage support for compute-focused services.",
-  "meta_description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 features 8 dedicated Intel Xeon 6354 vCPUs at 3.0 GHz and 16.0 GB of RAM for compute-oriented workloads.",
-  "tagline": "Dedicated Intel Xeon compute instance delivering eight execution threads and sixteen gigabytes of memory for processing-intensive application tiers.",
+  "description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 is a compute-oriented virtual server running on the KVM hypervisor. It is configured with an x86_64 Intel Xeon 6354 processor operating at 3.0 GHz, featuring 4 dedicated physical cores and 8 vCPUs alongside 16.0 GB of RAM. This provides a 1:2 vCPU-to-memory ratio designed for compute-bound execution. The instance includes 1 complimentary public IPv4 address, contains no onboard local storage, and provides no GPU hardware. By dedicating physical execution threads, it offers predictable CPU cycles without multi-tenant thread contention. Its resource allocation profile is cost-effective for applications requiring significant processing power without oversized memory allocations. Suitable workloads include build automation, code compilation, video encoding pipelines, and compute-focused microservices.",
+  "og_description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 provides 8 vCPUs on an Intel Xeon 6354 3.0 GHz processor, 16 GB RAM, and dedicated physical cores for compute-focused applications.",
+  "meta_description": "Oracle Cloud Infrastructure VM.Optimized3.Flex.4-16 offers 8 vCPUs on a 3.0 GHz Intel Xeon 6354 CPU, 16 GB RAM, and dedicated core compute performance.",
+  "tagline": "Dedicated compute execution with an Intel Xeon processor and a 1:2 compute-to-memory architecture for compute-bound tasks.",
   "bullet_points": [
-    "Intel Xeon 6354 processor running at 3.0 GHz clock speed",
-    "4 dedicated physical cores with 8 total hardware threads",
-    "16.0 GB memory allocation providing 2.0 GB per vCPU",
-    "No integrated local storage or hardware accelerators",
-    "Includes one complimentary public IPv4 address",
-    "Designed for compute-bound batch jobs and web applications"
+    "Intel Xeon 6354 processor running at 3.0 GHz",
+    "8 vCPUs backed by 4 dedicated physical cores with multithreading",
+    "16.0 GB total system memory (2.0 GB per vCPU ratio)",
+    "No bundled local storage, requiring network block storage",
+    "Single complimentary public IPv4 address included",
+    "Well suited for compilation, batch compute, and encoding pipelines"
   ],
   "categories": [
-    "Compute Optimized",
-    "General Purpose"
+    "Compute Optimized"
   ]
 }

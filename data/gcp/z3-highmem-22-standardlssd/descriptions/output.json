@@ -1,22 +1,25 @@
 {
   "page": [
-    "Google Cloud Platform z3-highmem-22-standardlssd is a storage-optimized virtual machine instance configured with 22 dedicated vCPUs across 11 physical cores on an Intel Xeon 8481C processor clocked at 2.7 GHz. The x86_64 CPU features 105 MB of L3 cache alongside hardware support for Advanced Matrix Extensions (AMX) and AVX-512 instruction sets. System memory totals 176 GB of RAM, establishing an 8 GB per vCPU ratio suitable for memory-intensive enterprise tasks without dedicated GPU hardware accelerators.",
-    "Local persistent I/O is backed by 6442 GB of NVMe SSD storage distributed over two local drives. Memory bandwidth testing demonstrates cached read throughput of 1495.22 GB/sec and uncached read throughput of 99.03 GB/sec, combined with write speeds of 42.11 GB/sec. Across compute and application benchmarks, the instance delivers balanced multi-core execution, registering a multi-threaded bzip3 decompression rate of 119.03 GB/sec and 23.89 million Redis SET operations per second.",
-    "Hardware tradeoffs focus on high disk density and memory allocations over maximum single-thread compute velocities. CPU PassMark scores of 27968.71 and Geekbench multi-core ratings of 11688 place it within median performance distributions. The configuration offers strong resource density for disk-bound caching clusters, relational database management systems, real-time analytics engines, and transactional datastores requiring low-latency NVMe scratch space."
+    "Google Cloud Platform z3-highmem-22-standardlssd is an x86_64 storage-optimized virtual machine executed on KVM hypervisor architecture. Compute resources are driven by an Intel Xeon 8481C processor clocked at 2.7 GHz, delivering 22 dedicated vCPUs mapped across 11 physical cores with 2 threads per core. The hardware architecture incorporates a 105 MB L3 cache, 2 MB L2 cache, and advanced instruction sets including AVX-512, AMX (Tile and INT8), and cryptographic primitives like VAES and AES. Memory allocation is configured with 176.0 GB of RAM, establishing an 8:1 memory-to-vCPU ratio. Attached storage comprises 6442 GB of integrated local NVMe SSD capacity spread across 2 drives, while accelerated GPU hardware is entirely omitted.",
+    "Benchmark evaluations reveal steady mid-tier compute capabilities alongside competent instruction set handling. General single-core and multi-core throughput scores from stress-ng (1622.68 and 18278.91) and Geekbench (1658.0 single-core and 11688.0 multi-core) reside consistently in the middle 50% category. In contrast, text generation on smaller machine learning architectures yields strong outcomes, evidenced by 321.65 tokens per second on a 135M parameter model (top 25%), assisted by Intel AMX vector instructions. Memory throughput remains balanced, producing 99.03 GB/sec uncached read bandwidth and 42.11 GB/sec uncached write bandwidth.",
+    "Cost efficiency is dictated by the high-density allocation of fast local NVMe storage combined with a substantial 176 GB RAM footprint. This design avoids external network storage overheads for high-throughput read/write operations. However, workloads requiring high per-core single-threaded compute or GPU acceleration will face efficiency tradeoffs due to the balanced, average CPU profile and lack of dedicated coprocessors.",
+    "Given the high memory ratio and 6.4 TB of bundled local NVMe storage, this server configuration targets data-intensive systems. It is technically appropriate for distributed databases, caching clusters such as Redis, large-scale ETL pipelines, and indexing services where fast disk I/O and large working sets are critical."
   ],
-  "description": "Google Cloud Platform z3-highmem-22-standardlssd is a storage-optimized instance powered by an Intel Xeon 8481C processor operating at 2.7 GHz with 22 dedicated vCPUs and 176 GB of RAM. Designed for heavy data pipelines, it includes 6442 GB of local NVMe SSD storage across two drives, while omitting dedicated GPUs. The system balances 8 GB of memory per core with high-capacity local disk bandwidth, supporting sustained memory read operations up to 99.03 GB/sec and cached reads reaching 1495.22 GB/sec. Synthetic and application benchmarks show steady median results across computational tests alongside 23.89 million Redis SET operations per second and 119.03 GB/sec multi-threaded bzip3 decompression. The resource combination presents cost-effective utility for workloads dominated by active working sets and rapid local storage access, making it appropriate for distributed database nodes, in-memory caching platforms, and operational data stores requiring low-latency scratch drives.",
-  "og_description": "Google Cloud Platform z3-highmem-22-standardlssd features 22 vCPUs on Intel Xeon 8481C silicon, 176 GB RAM, and 6442 GB of local NVMe SSD storage, optimized for large working sets and high-throughput database workloads.",
-  "meta_description": "Google Cloud Platform z3-highmem-22-standardlssd provides 22 vCPUs, 176 GB RAM, and 6442 GB NVMe SSD local storage for demanding database and cache workloads.",
-  "tagline": "High-memory compute paired with high-capacity local NVMe storage designed for intensive database operations and low-latency cache management.",
+  "description": "Google Cloud Platform z3-highmem-22-standardlssd is a storage-optimized instance running on the KVM hypervisor. Powered by an Intel Xeon 8481C processor at 2.7 GHz, it features 22 dedicated vCPUs across 11 physical cores, 176.0 GB of memory, and 6442 GB of bundled local NVMe SSD storage across 2 drives. The CPU architecture supports AMX and AVX-512 extensions. Synthetic benchmarks place overall compute in the middle tier, including a Geekbench multi-core score of 11688.0, while small-model LLM text generation shows strong performance at 321.65 tokens per second. The instance achieves 99.03 GB/sec uncached large-block memory read bandwidth and 23.89 million Redis SET operations per second. Lacking a GPU, it is suited for local IOPS-intensive workloads, memory-heavy distributed databases, in-memory caching tiers, and localized ETL pipelines.",
+  "og_description": "Google Cloud Platform z3-highmem-22-standardlssd features 22 vCPUs, 176 GB RAM, and 6442 GB local NVMe SSD storage powered by an Intel Xeon 8481C processor for data-intensive workloads.",
+  "meta_description": "Google Cloud Platform z3-highmem-22-standardlssd features 22 vCPUs, 176 GB RAM, and 6442 GB of local NVMe SSD for storage and database workloads.",
+  "tagline": "Storage-focused architecture pairing 22 vCPUs and 176 GB RAM with 6.4 TB of high-speed local NVMe SSD arrays.",
   "bullet_points": [
-    "22 dedicated vCPUs (11 physical cores) powered by an Intel Xeon 8481C processor at 2.7 GHz",
-    "176 GB system memory delivering an 8:1 memory-to-vCPU allocation ratio",
-    "6442 GB of high-speed local NVMe SSD storage bundled via two drives",
-    "Hardware support for Intel AMX, AVX-512, and advanced vector instructions",
-    "Well-suited for relational databases, Redis caching layers, and high-IOPS transactional systems"
+    "Intel Xeon 8481C processor with 22 dedicated vCPUs and 11 physical cores",
+    "176.0 GB system memory providing an 8:1 RAM-to-vCPU ratio",
+    "6442 GB bundled local NVMe SSD storage across 2 drives",
+    "Hardware support for Intel AMX and AVX-512 instruction sets",
+    "High throughput for small LLM text generation and Redis caching",
+    "Optimized for high-IOPS databases, analytics, and ETL workloads"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

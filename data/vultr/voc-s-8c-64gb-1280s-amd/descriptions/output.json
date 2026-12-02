@@ -1,22 +1,25 @@
 {
   "page": [
-    "Vultr voc-s-8c-64gb-1280s-amd is an Optimized Cloud Compute instance built on the x86_64 architecture using AMD EPYC processors. The virtual machine provides 8 dedicated vCPUs mapped across 4 physical cores with simultaneous multithreading at a base clock frequency of 2.0 GHz. System memory is provisioned at 64.0 GB, establishing a generous 8:1 memory-to-vCPU ratio. Attached local storage includes a 1280 GB NVMe SSD, while networking includes one complimentary public IPv4 address. The instance does not include GPU acceleration.",
-    "Performance profiles place the server in the top quartile for single-core stress testing and PassMark memory operations, supported by 1026.89 GB/sec cached small-block read bandwidth and 127.29 GB/sec uncached large-block throughput. Multi-core compute benchmarks, including Geekbench multi-core (8979.0) and PassMark CPU (18130.87), demonstrate steady middle-tier performance across multi-threaded tasks, bzip3 decompression (44.79 GB/sec), and Clang software compilation. Instruction set support includes AVX, AES, and SHA-NI, though AVX-512 and AMX extensions are absent.",
-    "Hardware tradeoffs emerge in larger computational tasks; while small 135M language model prompt processing handles 1012.76 tokens/sec, medium 7B model prompt processing drops to lower-tier levels at 23.58 tokens/sec due to the lack of dedicated vector acceleration. However, the balance of substantial RAM capacity and fast NVMe storage delivers high operational efficiency for memory-heavy workloads, in-memory caching layers such as Redis (measured at 15.7 million SET ops/sec), relational database hosting, and high-throughput static web serving."
+    "Vultr voc-s-8c-64gb-1280s-amd is an Optimized Cloud Compute instance built on the x86_64 architecture and powered by AMD EPYC hardware under a KVM hypervisor. The instance is configured with 8 dedicated vCPUs mapped across 4 physical cores with 2 threads per core, operating at a base frequency of 2.0 GHz. Memory capacity totals 64.0 GB, providing an 8.0 GB RAM allocation per vCPU. Attached storage consists of 1280 GB of local NVMe SSD storage. There are no discrete GPUs allocated to this instance profile.",
+    "Benchmark results show competitive single-core execution alongside balanced multi-core metrics. In stress-ng testing, single-core CPU throughput reached 2933.77, placing it in the top 25%, while multi-core performance measured 23239.79 within the middle tier. PassMark memory testing achieved 2766.09, demonstrating strong memory performance. Memory bandwidth tests recorded 127.29 GB/sec for uncached large-block reads and 75.3 GB/sec for uncached writes. Geekbench 6 results yielded a single-core score of 1730.0 and a multi-core score of 8979.0, supplemented by 15.7 million Redis SET operations per second and 8.62 GB/sec in static web serving throughput.",
+    "The 1:8 vCPU-to-RAM ratio paired with 1280 GB of fast local NVMe SSD provides solid cost efficiency for data-intensive setups requiring strong memory and local disk without overpaying for massive core counts. The primary architectural tradeoff is the moderate 2.0 GHz clock speed and the absence of advanced vector extensions like AVX-512, which leads to weaker results in specific compute areas such as medium-tier 7B model prompt processing (23.58 tokens/sec).",
+    "This hardware balance makes the instance well suited for memory-intensive caching systems, in-memory datastores, relational databases requiring fast local NVMe storage, and general enterprise workloads with medium parallelism."
   ],
-  "description": "Vultr voc-s-8c-64gb-1280s-amd is an Optimized Cloud Compute virtual machine powered by AMD EPYC processors on the x86_64 architecture. It provides 8 dedicated vCPUs across 4 physical cores clocked at 2.0 GHz, coupled with 64.0 GB of system memory and a bundled 1280 GB NVMe SSD. The 8:1 RAM-to-vCPU ratio supports memory-intensive deployments, reflected in upper-quartile PassMark memory and stress-ng single-core benchmark scores. Although lacking hardware accelerators and AVX-512 extensions\u2014which limits large language model inference speed\u2014the configuration delivers consistent middle-tier multi-core computing and memory bandwidth exceeding 127 GB/sec for uncached reads. Bundled high-capacity NVMe storage and robust memory density make this server well suited for relational databases, Redis caching clusters, Clang build environments, and enterprise web services requiring sustained memory and I/O capacity.",
-  "og_description": "Vultr voc-s-8c-64gb-1280s-amd is an Optimized Cloud Compute instance featuring 8 dedicated AMD EPYC vCPUs, 64 GB RAM, and a bundled 1280 GB NVMe SSD for memory-intensive enterprise workloads.",
-  "meta_description": "Vultr voc-s-8c-64gb-1280s-amd provides 8 dedicated AMD EPYC vCPUs, 64 GB RAM, and 1280 GB NVMe SSD storage for memory-heavy cloud workloads.",
-  "tagline": "High-memory dedicated x86 compute featuring generous local NVMe storage and balanced throughput for enterprise databases and memory-centric applications.",
+  "description": "Vultr voc-s-8c-64gb-1280s-amd is an Optimized Cloud Compute virtual machine powered by an AMD EPYC processor with 8 dedicated vCPUs across 4 physical cores at 2.0 GHz. The system provides 64.0 GB of system memory, matching a generous 1:8 vCPU-to-RAM ratio, alongside 1280 GB of local NVMe SSD storage and zero GPUs. Benchmark evaluation demonstrates strong single-core stress-ng performance (2933.77) and strong PassMark memory throughput (2766.09), backed by an uncached read bandwidth of 127.29 GB/sec and 15.7 million Redis SET operations per second. Multi-core performance sits solidly in the median range with a Geekbench multi-core score of 8979.0. While lower clock frequencies and a lack of AVX-512 limit heavier AI inference tasks, the large memory pool and local NVMe storage provide high qualitative efficiency for relational databases, Redis caching layers, and storage-focused enterprise workloads.",
+  "og_description": "Vultr voc-s-8c-64gb-1280s-amd features 8 dedicated AMD EPYC vCPUs, 64 GB RAM, and 1280 GB NVMe SSD storage, delivering strong memory bandwidth for databases and caching services.",
+  "meta_description": "Vultr voc-s-8c-64gb-1280s-amd provides 8 dedicated AMD EPYC vCPUs, 64 GB RAM, and 1280 GB NVMe storage for database, caching, and web workloads.",
+  "tagline": "Dedicated AMD EPYC computing with 64 GB RAM and 1280 GB local NVMe storage for memory-intensive applications.",
   "bullet_points": [
-    "8 dedicated vCPUs on AMD EPYC architecture running at 2.0 GHz",
-    "64.0 GB of system RAM providing an 8 GB per vCPU allocation",
-    "1280 GB bundled local NVMe SSD storage",
-    "Strong memory subsystem performance and top-quartile single-core CPU throughput",
-    "Suitable for Redis caching, relational databases, build pipelines, and web serving"
+    "8 dedicated vCPUs on 4 physical AMD EPYC cores at 2.0 GHz",
+    "64.0 GB system RAM (8.0 GB per vCPU)",
+    "1280 GB fast local NVMe SSD storage",
+    "Strong memory subsystem performance with 127.29 GB/sec read bandwidth",
+    "15.7 million Redis SET operations per second",
+    "Optimized for database management, caching tiers, and backend web serving"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "General Purpose"
   ]
 }

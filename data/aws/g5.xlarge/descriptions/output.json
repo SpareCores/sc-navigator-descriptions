@@ -1,24 +1,21 @@
 {
   "page": [
-    "Amazon Web Services g5.xlarge is an accelerated computing instance powered by the AWS Nitro hypervisor. The virtual machine provides 4 dedicated vCPUs mapped across 2 physical cores of an AMD EPYC 7R32 processor running at 3.3 GHz on the x86_64 architecture. The system is equipped with 16 GB of DDR4 memory clocked at 3 GHz, 250 GB of local NVMe SSD storage, and a baseline network bandwidth of 2 Gbps. Primary acceleration is delivered via a dedicated NVIDIA Ampere A10G GPU equipped with 22 GB of video memory.",
-    "Benchmark outcomes demonstrate clear bifurcation between host CPU limitations and accelerated compute efficiency. In standard general-purpose metrics, the 4 vCPUs demonstrate modest performance: Geekbench single-core scored 1333.0 (middle 50%) and multi-core scored 3052.0 (bottom 25%), while stress-ng recorded bottom 10% rankings in both single-core (767.0) and multi-core (1532.66) operations. PassMark CPU scored 5636.52, and Redis set operations reached 3.79 million ops/second, aligning with the bottom 25% percentile.",
-    "Conversely, the bundled NVIDIA A10G GPU achieves top-tier results in machine learning inference benchmarks. In prompt processing for a 135M parameter model, throughput reached 9337.99 tokens/second alongside 409.6 tokens/second in generation. With a medium 7B model, the GPU delivered 2889.75 tokens/second for prompt ingestion and 94.25 tokens/second during text generation, placing both results in the top 10% tier.",
-    "From an architectural tradeoff perspective, the g5.xlarge provides cost-effective access to modern GPU resources without the overhead of massive multi-GPU nodes. The limited core count and baseline network cap of 2 Gbps make it unsuited for CPU-bound data pipelines or distributed cluster coordination. Rather, it is purpose-built for low-latency deep learning inference, small-to-midsize LLM deployment, ray tracing, and remote graphics workloads."
+    "Amazon Web Services g5.xlarge is an accelerated computing instance managed by the AWS Nitro System. It is equipped with a dedicated AMD EPYC 7R32 processor featuring 4 vCPUs across 2 physical cores running at 3.3 GHz, accompanied by 16 GB of DDR4 system memory. Hardware acceleration is provided by a single NVIDIA A10G GPU based on the Ampere architecture with 22 GB of dedicated VRAM. The instance also bundles a 250 GB local NVMe SSD for fast transient storage alongside a 2 Gbps baseline network bandwidth.",
+    "Benchmark results highlight strong GPU performance alongside modest host CPU throughput. In artificial intelligence workloads, the instance achieves top-tier results in the top 10% of benchmarks for small and medium language model inference, delivering 2,889.75 tokens per second for prompt processing and 94.25 tokens per second for text generation on 7B parameter models. Conversely, general CPU and memory benchmarks\u2014such as multi-core stress-ng tests, PassMark CPU ratings, and multi-threaded decompression\u2014place in the bottom 10% to 25%, constrained by the 2 physical core configuration.",
+    "This hardware balance offers qualitative cost efficiency for GPU-focused applications where host CPU compute needs are secondary. The inclusion of 22 GB GPU memory and local NVMe storage reduces external dependency for moderate model weights and cache files. The g5.xlarge is best suited for machine learning inference on models up to 7B parameters, real-time graphics rendering, video processing, and GPU-accelerated development workloads."
   ],
-  "description": "Amazon Web Services g5.xlarge is an accelerated computing instance designed for machine learning inference and graphics-intensive tasks. Built on the AWS Nitro hypervisor, it features 4 vCPUs derived from an AMD EPYC 7R32 processor at 3.3 GHz, 16 GB of DDR4 memory, and 250 GB of local NVMe SSD storage. Hardware acceleration is provided by a dedicated NVIDIA A10G GPU with 22 GB of VRAM. Benchmark results exhibit distinct operational tiers: while raw CPU and memory metrics rank in the lower percentiles across stress-ng and Geekbench tests, LLM inference throughput achieves top-tier performance, processing 2889.75 tokens per second on prompt ingestion with a 7B parameter model. With 2 Gbps baseline networking, the g5.xlarge provides a resource profile balanced specifically for deep learning inference, image processing, ray tracing, and localized graphics rendering rather than CPU-heavy computing workloads.",
-  "og_description": "Amazon Web Services g5.xlarge delivers 4 vCPUs on AMD EPYC 7R32 hardware, 16 GB DDR4 RAM, 250 GB NVMe storage, and an NVIDIA A10G 22 GB GPU, targeting low-latency AI inference and graphics.",
-  "meta_description": "Amazon Web Services g5.xlarge features 4 vCPUs, 16 GB RAM, 250 GB NVMe SSD storage, and an NVIDIA A10G 22 GB GPU for inference and graphics workloads.",
-  "tagline": "An accelerated compute instance pairing dedicated NVIDIA A10G GPU performance with local NVMe storage for efficient AI inference.",
+  "description": "Amazon Web Services g5.xlarge is an accelerated computing server powered by the Nitro hypervisor, featuring an AMD EPYC 7R32 processor with 4 vCPUs, 2 physical cores, 16 GB of DDR4 RAM, and an integrated NVIDIA A10G GPU with 22 GB of VRAM. It includes a 250 GB local NVMe SSD and 2 Gbps baseline network bandwidth. Benchmark data shows outstanding performance in GPU-driven operations, ranking in the top tier for small and medium language model inference, achieving over 2,889 tokens per second in prompt processing on 7B models. In contrast, standard CPU compute and memory bandwidth metrics reflect its compact 2-core footprint, scoring within lower percentiles on synthetic CPU tests. The instance is designed for budget-conscious GPU workloads, delivering cost-effective processing for deep learning inference, graphics rendering, and video pipelines.",
+  "og_description": "Amazon Web Services g5.xlarge pairs an AMD EPYC CPU with an NVIDIA A10G 22 GB GPU, 16 GB RAM, and a 250 GB NVMe SSD, delivering top-tier performance for small to mid-sized ML model inference.",
+  "meta_description": "Amazon Web Services g5.xlarge provides an NVIDIA A10G GPU with 22 GB VRAM, 4 vCPUs, 16 GB RAM, and local NVMe SSD storage for accelerated workloads.",
+  "tagline": "Single-GPU accelerated computing featuring NVIDIA A10G graphics, local NVMe storage, and high-throughput machine learning inference for medium-sized language models.",
   "bullet_points": [
-    "Single NVIDIA A10G GPU with 22 GB VRAM for accelerated graphics and AI workloads",
-    "4 dedicated vCPUs on an AMD EPYC 7R32 processor clocked at 3.3 GHz",
-    "16 GB of DDR4 system memory running at 3 GHz",
-    "250 GB integrated local NVMe SSD storage",
-    "Top-tier performance in small and midsize LLM inference generation benchmarks",
-    "Suited for machine learning inference, ray tracing, and remote graphics rendering"
+    "NVIDIA A10G Ampere GPU with 22 GB dedicated VRAM",
+    "4 vCPUs (2 physical cores) powered by AMD EPYC 7R32 at 3.3 GHz",
+    "16 GB DDR4 system memory and 250 GB local NVMe SSD",
+    "Top-tier performance in 135M and 7B LLM inference benchmarks",
+    "Tailored for ML inference, remote graphics, and video rendering"
   ],
   "categories": [
-    "GPU Accelerated",
-    "General Purpose"
+    "GPU Accelerated"
   ]
 }

@@ -1,23 +1,21 @@
 {
   "page": [
-    "Amazon Web Services r6g.large is a memory-optimized cloud instance powered by custom 64-bit ARM architecture. Running on the AWS Nitro hypervisor, the instance provides 2 dedicated physical cores and 2 vCPUs based on the AWS Graviton2 processor using the ARMv8 Neoverse-N1 microarchitecture clocked at 2.5 GHz. Each core has access to 64 KB of L1 data cache and 1.0 MB of L2 cache, backed by 32 MB of shared L3 cache with hardware cryptographic acceleration via ARM AES instructions.",
-    "The instance is equipped with 16.0 GB of system memory, establishing a generous 1:8 vCPU-to-RAM allocation ratio (8.0 GB per core). Local storage is absent, meaning workloads require network-attached storage solutions. Networking features a baseline bandwidth of 1 Gbps with zero complimentary public IPv4 addresses. The instance includes no GPU acceleration, focusing entirely on memory density.",
-    "Benchmark results demonstrate modest raw compute throughput alongside stable caching capabilities. In CPU evaluations, the r6g.large achieved 1,519.48 in stress-ng single-core tests and 3,014.98 in multi-core tests, alongside a Geekbench single-core score of 933.0 and multi-core score of 1,706.0. Memory bandwidth reached 117.04 GB/sec on cached read-only tests and 36.62 GB/sec on uncached 256 MB read blocks. In application-focused metrics, Redis SET operations reached 2.28 million operations per second, while PassMark database operations scored 1,309.06.",
-    "Given its ARM-based architecture and substantial memory-to-core ratio, the r6g.large delivers qualitative cost efficiency for memory-bound tasks that do not demand extreme single-thread or vector compute capabilities. The instance is suited for caching layers, in-memory databases like Redis or Memcached, lightweight transactional relational databases, and data preprocessing tasks."
+    "Amazon Web Services r6g.large is a memory-optimized virtual server running on the AWS Nitro hypervisor. The instance is powered by an arm64 AWS ARMv8 Neoverse-N1 processor operating at 2.5 GHz. The compute topology provides 2 dedicated physical cores and 2 vCPUs with 1 thread per core, accompanied by 64 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache. Memory allocation totals 16.0 GB of RAM, resulting in an 8.0 GB per core ratio. The server includes no bundled local storage and contains zero GPUs, relying on remote block storage and an assigned 1 Gbps baseline network bandwidth.",
+    "Benchmark results reflect the entry-level core count and ARM architecture profile. The processor delivers average single-core performance in stress-ng evaluations with a score of 1519.48, though multi-core throughput registers lower at 3014.98. Memory bandwidth reaches 36.62 GB/sec for uncached large block reads and 18.28 GB/sec for large block writes. In application-focused metrics, the instance achieves 2.28 million operations per second in Redis SET benchmarks, 1309.06 in PassMark database operations, and 2.33 GB/sec in static web serving throughput.",
+    "The hardware configuration provides high memory density relative to core count, yielding operational cost efficiency for workloads that require RAM capacity without high compute parallelization. Because local storage is absent and network baseline throughput is 1 Gbps, the instance is targeted at in-memory caching tiers, small relational database instances, memory-heavy microservices, and general arm64 background tasks."
   ],
-  "description": "Amazon Web Services r6g.large is a memory-optimized instance featuring 2 dedicated vCPUs on the 64-bit ARM Neoverse-N1 architecture running at 2.5 GHz under the Nitro System. With 16.0 GB of RAM, the instance delivers a high memory-to-vCPU ratio of 8.0 GB per core. The hardware lacks local storage and GPU accelerators, relying on a 1 Gbps baseline network interface. In synthetic and application benchmarks, the instance recorded a stress-ng single-core score of 1,519.48, Geekbench multi-core performance of 1,706.0, and Redis throughput of 2.28 million SET operations per second. Memory throughput reached 117.04 GB/sec for cached reads. Due to its balanced memory capacity and power-efficient Graviton architecture, the r6g.large is well suited for in-memory caches, small-to-midsize relational databases, and memory-dependent microservices.",
-  "og_description": "Amazon Web Services r6g.large is a memory-optimized instance featuring 2 Graviton2 ARM cores, 16 GB RAM, and a 1 Gbps baseline network interface, suited for in-memory caching and databases.",
-  "meta_description": "Amazon Web Services r6g.large offers 2 ARM Neoverse-N1 vCPUs, 16 GB RAM, and 1 Gbps network bandwidth for memory-intensive caching and database tasks.",
-  "tagline": "An ARM-based memory-optimized instance providing two dedicated Graviton cores paired with sixteen gigabytes of RAM for memory-centric workloads.",
+  "description": "Amazon Web Services r6g.large is a memory-optimized virtual machine based on the AWS Nitro hypervisor and the 64-bit ARMv8 Neoverse-N1 architecture. Operating at 2.5 GHz, it supplies 2 dedicated physical cores without multithreading, providing 2 vCPUs alongside 16.0 GB of system memory for an 8.0 GB per core ratio. The instance includes no local storage, contains 0 GPUs, and offers a baseline network speed of 1 Gbps. Benchmark evaluations indicate average single-core stress-ng performance, paired with lower multi-core ratings due to the two-core profile, while memory bandwidth achieves 36.62 GB/sec on large read blocks. The platform manages 2.28 million Redis SET operations per second. With its high memory-to-CPU ratio, r6g.large delivers efficient memory allocation for workloads such as Redis or Memcached instances, intermediate database read replicas, and memory-bound arm64 services.",
+  "og_description": "Amazon Web Services r6g.large is a memory-optimized ARM64 virtual machine featuring 2 dedicated Neoverse-N1 cores, 16 GB RAM, no local storage, and a 1 Gbps baseline network connection for memory-bound tasks.",
+  "meta_description": "Amazon Web Services r6g.large is an ARM64 memory-optimized instance with 2 Neoverse-N1 vCPUs, 16 GB RAM, 1 Gbps networking, and no local storage.",
+  "tagline": "An ARM64 memory-optimized configuration delivering two dedicated compute cores and sixteen gigabytes of RAM for memory-intensive caching and database applications.",
   "bullet_points": [
-    "AWS Graviton2 processor with 2 dedicated ARM Neoverse-N1 cores at 2.5 GHz",
-    "16.0 GB total system memory providing 8.0 GB of RAM per vCPU",
-    "No bundled local storage and 1 Gbps baseline network throughput",
-    "Over 2.28 million operations per second on Redis SET benchmarks",
-    "Targeted for in-memory caching, microservices, and lightweight databases"
+    "2 dedicated ARMv8 Neoverse-N1 cores clocked at 2.5 GHz",
+    "16.0 GB total RAM yielding 8.0 GB per vCPU",
+    "No integrated local disk storage and zero GPU accelerators",
+    "1 Gbps baseline networking through AWS Nitro architecture",
+    "Designed for in-memory caches, small databases, and memory-bound tasks"
   ],
   "categories": [
-    "Memory Optimized",
-    "General Purpose"
+    "Memory Optimized"
   ]
 }

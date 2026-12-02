@@ -1,22 +1,23 @@
 {
   "page": [
-    "Microsoft Azure D2plds_v7 is an ARM-based virtual machine configuration within the Dpldsv7 series, built on the Microsoft Hyper-V hypervisor. The instance features 2 dedicated arm64 vCPUs paired with 4.0 GB of memory, yielding 2.0 GB of RAM per vCPU. This 1:2 processor-to-memory ratio is structured for compute-centric routines that do not require heavy memory footprints, operating without attached discrete GPUs.",
-    "Integrated local storage is delivered through a 118 GB local NVMe SSD, providing high-throughput and low-latency storage for temporary files, swap space, or caching layers. The instance is also Premium Storage capable for external persistent disk attachments. It provisions zero complimentary public IPv4 addresses, necessitating virtual network integration or dedicated public address assignments for external accessibility.",
-    "By adopting a low-memory ARM profile on dedicated compute cores, the D2plds_v7 provides a resource-dense and cost-efficient footprint for tasks sensitive to per-core execution costs. The primary hardware tradeoff centers on the limited 4.0 GB memory pool, which restricts large in-memory frameworks. It is suited for microservices, lightweight web servers, continuous integration build nodes, and development staging environments."
+    "Microsoft Azure D2plds_v7 is an ARM-based virtual machine instance positioned in the reduced-memory tier of the general-purpose Dplds_v7 family. Operating under the Hyper-V hypervisor, the instance provides 2 dedicated vCPUs running on an arm64 processor architecture alongside 4.0 GB of system memory, resulting in an allocation of 2.0 GB per core. The hardware configuration bundles 118 GB of local NVMe SSD temporary storage and maintains support for external Azure Premium Storage volumes. There are no graphics processing units provisioned on this instance.",
+    "The 1:2 vCPU-to-RAM ratio marks a deliberate departure from standard 1:4 memory allocations, emphasizing compute execution over large in-memory footprints. The inclusion of 118 GB of host-attached NVMe storage ensures high-throughput, low-latency scratch space, though workloads must handle its non-persistent nature. Network deployment requires planned routing or allocated IP resources, as zero complimentary public IPv4 addresses are included.",
+    "Qualitatively, the pairing of ARM-based execution with a lean memory profile provides a cost-efficient deployment model by reducing unused memory overhead for low-footprint services. Microsoft Azure D2plds_v7 is suited for lightweight web serving, continuous integration agents, microservices, container hosting, and distributed processing tasks with modest working sets."
   ],
-  "description": "Microsoft Azure D2plds_v7 is an ARM-based virtual machine running on the Microsoft Hyper-V hypervisor. It is configured with 2 dedicated arm64 vCPUs and 4.0 GB of system memory, providing a compute-biased 1:2 vCPU-to-memory ratio at 2.0 GB per core. The instance includes a bundled 118 GB local NVMe SSD suitable for high-speed scratch space and transient data handling, alongside Premium Storage compatibility for persistent storage requirements. The instance contains no discrete GPU hardware and allocates zero complimentary public IPv4 addresses. With its lean memory allocation and dedicated ARM architecture, the D2plds_v7 delivers predictable execution efficiency for compute-focused tasks that operate within a modest memory ceiling. It is well-suited for lightweight web serving, application microservices, batch processing, and CI/CD agent execution.",
-  "og_description": "Microsoft Azure D2plds_v7 is an ARM-based virtual machine featuring 2 dedicated arm64 vCPUs, 4.0 GB of memory, and 118 GB of local NVMe SSD storage, designed for cost-efficient compute workloads.",
-  "meta_description": "Microsoft Azure D2plds_v7 features 2 dedicated arm64 vCPUs, 4.0 GB of RAM, and a 118 GB local NVMe SSD for lightweight, compute-focused tasks.",
-  "tagline": "Energy-efficient ARM-based compute offering dedicated processing, high-speed local NVMe storage, and optimized memory allocation for agile cloud workloads.",
+  "description": "Microsoft Azure D2plds_v7 is an ARM-based virtual machine instance within the Dplds_v7 family, combining 2 dedicated vCPUs on an arm64 architecture with 4.0 GB of system memory. Operating on the Hyper-V hypervisor, the instance delivers 2.0 GB of RAM per vCPU, establishing a compute-oriented 1:2 resource ratio. Hardware provisioning includes 118 GB of direct-attached NVMe SSD local storage for low-latency temporary data, along with support for Azure Premium Storage. The server contains no GPU hardware and provides zero complimentary public IPv4 addresses. By utilizing power-efficient ARM architecture alongside a lower RAM allocation, the instance delivers high cost efficiency for workloads that do not demand expansive memory tables. Microsoft Azure D2plds_v7 is well fitted for lightweight web servers, containerized microservices, build nodes, and stateless background processing tasks.",
+  "og_description": "Microsoft Azure D2plds_v7 is an ARM-based virtual machine offering 2 dedicated vCPUs, 4.0 GB RAM, and 118 GB of local NVMe SSD storage on an arm64 architecture managed by the Hyper-V hypervisor.",
+  "meta_description": "Microsoft Azure D2plds_v7 provides 2 dedicated ARM64 vCPUs, 4.0 GB of memory, and 118 GB of local NVMe SSD storage for lean compute workloads.",
+  "tagline": "An arm64 virtual machine featuring two dedicated cores, four gigabytes of memory, and fast local NVMe storage for lightweight compute workloads.",
   "bullet_points": [
-    "2 dedicated ARM64 processor cores on Microsoft Hyper-V",
-    "4.0 GB system RAM providing a compute-oriented 1:2 vCPU-to-RAM ratio",
-    "118 GB bundled local NVMe SSD for fast temporary storage",
-    "Premium Storage capable for scalable persistent disk attachments",
-    "Optimal for microservices, edge routing, CI/CD runners, and lightweight web serving"
+    "ARM64 architecture with 2 dedicated vCPUs operating under Hyper-V",
+    "4.0 GB system memory providing a 1:2 vCPU-to-RAM allocation",
+    "118 GB bundled local NVMe SSD ephemeral storage",
+    "Azure Premium Storage capable with zero integrated GPUs",
+    "Suited for microservices, lightweight web serving, and CI/CD agents"
   ],
   "categories": [
     "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

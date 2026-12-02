@@ -1,25 +1,24 @@
 {
   "page": [
-    "Microsoft Azure L80as_v4 is a storage-optimized virtual machine engineered for high-throughput I/O and large-scale data manipulation. Powered by the AMD EPYC 9V74 processor based on the x86_64 architecture, this instance provisions 80 dedicated vCPUs spanning 40 physical cores with multithreading enabled at a clock speed of up to 3.7 GHz. System memory capacity totals 640.0 GB of RAM, maintaining an 8.0 GB per-vCPU ratio. Attached directly to the instance is 19,200 GB of local NVMe SSD storage, designed to deliver high local disk bandwidth without relying exclusively on remote persistent volumes. The instance runs under Microsoft Hyper-V virtualization and does not bundle hardware GPUs.",
-    "Performance benchmarks confirm robust computational and disk-adjacent capabilities. Multi-core compute tests such as Geekbench (multi-core score of 22,523.0) and PassMark CPU (score of 86,210.97) register in the top 10% tier, aided by modern vector instruction sets including AVX-512 extensions and cryptographic acceleration via VAES and SHA-NI. The instance excels at software compilation (61,006.0 in Geekbench Clang) and multi-threaded decompression (499.47 GB/sec in bzip3). In data store evaluations, the configuration achieves 106.48 million operations per second in Redis SET tests and 28,377.64 in PassMark database operations, both placing in the top 25% bracket.",
-    "From an architectural efficiency perspective, the L80as_v4 pairs dense dedicated compute with an extensive 19.2 TB local NVMe layer and 640 GB of system memory. Although single-threaded decompression and PassMark overall memory throughput score within the average tier, uncached memory bandwidth sustains 190.57 GB/sec for reads and 117.51 GB/sec for writes. The absence of complimentary public IPv4 addresses requires planned network ingress architecture.",
-    "This server type is primarily suited for large relational databases, distributed NoSQL datastores like Apache Cassandra and Redis, real-time analytics engines, big data ETL processing, and high-concurrency static web serving."
+    "Microsoft Azure L80as_v4 is an x86_64 storage-optimized virtual machine powered by dedicated AMD EPYC 9V74 processors running at up to 3.7 GHz. The system provides 80 vCPUs across 40 physical cores with multithreading enabled, supported by 32 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache per core cluster. Built under the Hyper-V hypervisor, the processor architecture supports instructions including AVX-512 (with VNNI and BF16), VAES, and SHA-NI for cryptographic efficiency.",
+    "Hardware capacity is defined by 640.0 GB of system memory, matching an 8.0 GB per vCPU ratio, alongside a massive 19,200 GB local NVMe SSD storage allocation. The server includes no GPUs and zero complimentary public IPv4 addresses, directing its architectural footprint entirely toward memory- and disk-intensive data processing rather than graphics or network edge distribution.",
+    "Benchmark results demonstrate top-tier execution across high-thread computing tasks, including a multi-core Geekbench score of 22,523.0 and a PassMark CPU score of 86,210.97. Clang compilation and ray tracing benchmarks also register in the top decile. In disk and operational tests, the configuration delivers strong throughput, managing 106.48 million Redis SET operations per second and 28,377.64 operations in PassMark database benchmarks. Uncached memory read bandwidth measures 190.57 GB/sec, while uncached write bandwidth reaches 117.51 GB/sec.",
+    "Because the 19.2 TB NVMe SSD array is bundled directly with the compute capacity, this server delivers high resource density for workloads demanding low-latency I/O without incurring external block storage overhead. The configuration is primarily suited for large relational databases, distributed NoSQL datastores, real-time analytics engines, in-memory caches, and high-concurrency compilation pipelines."
   ],
-  "description": "Microsoft Azure L80as_v4 is a storage-optimized virtual machine featuring 80 dedicated vCPUs and 40 physical cores on an AMD EPYC 9V74 x86_64 processor clocked at 3.7 GHz. The hardware configuration bundles 640.0 GB of RAM with a massive 19,200 GB local NVMe SSD footprint, operating under Microsoft Hyper-V with no discrete GPU accelerators. Benchmarks highlight exceptional multi-core performance, achieving a PassMark CPU score of 86,210.97 and a Geekbench multi-core score of 22,523.0, both placing in the top 10% tier. Memory performance reaches 190.57 GB/sec for large uncached reads and 117.51 GB/sec for writes. In database benchmarks, it processes 106.48 million Redis SET operations per second. Delivering exceptional local storage density per compute thread, the L80as_v4 is ideal for I/O-intensive workloads, including distributed NoSQL databases, transactional processing, big data analytics pipelines, and parallel compilation tasks.",
-  "og_description": "Microsoft Azure L80as_v4 features 80 vCPUs on AMD EPYC 9V74, 640 GB RAM, and 19.2 TB of local NVMe SSD storage, delivering top-tier multi-core computing and database throughput.",
-  "meta_description": "Microsoft Azure L80as_v4 delivers 80 dedicated vCPUs via AMD EPYC 9V74, 640 GB RAM, and 19.2 TB local NVMe storage for data-heavy workloads.",
-  "tagline": "Dense 80-vCPU compute with 640 GB memory and massive 19.2 TB local NVMe storage for intensive I/O workloads.",
+  "description": "Microsoft Azure L80as_v4 is a storage-optimized virtual machine powered by an AMD EPYC 9V74 processor offering 80 dedicated vCPUs (40 physical cores) at 3.7 GHz. The system integrates 640.0 GB of RAM alongside 19,200 GB of local NVMe SSD storage, providing substantial local I/O capacity and an 8 GB per vCPU memory allocation without discrete GPUs. In synthetic and realistic performance benchmarks, the instance achieves top-tier results in Geekbench multi-core processing, PassMark CPU testing, and Clang compilation, alongside strong results in Redis operations (106.48 million ops/sec) and database workloads. Memory throughput reaches 190.57 GB/sec for uncached read operations. The hardware bundle delivers high local density for I/O-bound data applications, making it well matched for distributed NoSQL databases, transactional data stores, search clusters, and heavy compilation workloads requiring fast temporary storage.",
+  "og_description": "Microsoft Azure L80as_v4 is a storage-optimized virtual machine equipped with 80 AMD EPYC 9V74 vCPUs, 640 GB RAM, and 19.2 TB of direct NVMe SSD storage for intensive database workloads.",
+  "meta_description": "Microsoft Azure L80as_v4 is a storage-optimized instance featuring 80 AMD EPYC 9V74 vCPUs, 640 GB of RAM, and 19.2 TB of local NVMe SSD storage.",
+  "tagline": "High-capacity storage-optimized virtual machine pairing eighty AMD EPYC vCPUs with 640 GB memory and nineteen terabytes of NVMe SSD capacity.",
   "bullet_points": [
-    "80 dedicated vCPUs powered by AMD EPYC 9V74 at 3.7 GHz with AVX-512 support",
-    "640.0 GB system RAM providing an 8.0 GB per-vCPU memory allocation",
-    "19,200 GB of integrated ultra-fast local NVMe SSD storage",
-    "Top-tier Geekbench multi-core score of 22,523 and PassMark CPU score of 86,210.97",
-    "High-throughput storage and caching yielding 106.48 million Redis SET ops/sec",
-    "Optimized for distributed NoSQL datastores, massive analytics engines, and data processing"
+    "AMD EPYC 9V74 processor with 80 vCPUs (40 physical cores) at 3.7 GHz",
+    "640.0 GB system memory providing an 8.0 GB per vCPU capacity ratio",
+    "Bundled 19,200 GB high-throughput local NVMe SSD storage array",
+    "Top-tier performance in multi-core compilation and CPU benchmarks",
+    "Over 106 million Redis SET operations per second in memory testing",
+    "Targeted for large-scale databases, search indices, and NoSQL clusters"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized",
-    "Compute Optimized"
+    "Memory Optimized"
   ]
 }

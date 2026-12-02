@@ -1,20 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform c4d-standard-32-lssd is a general-purpose server type built on the x86_64 processor architecture. It provides 32 dedicated vCPUs and 124.0 GB of system memory, resulting in an allocation of 3.88 GB of RAM per vCPU. The instance does not feature graphical processing units, focusing strictly on standard central processing workloads.",
-    "Integrated local storage is a key specification for this machine type, supplying 805 GB of total capacity across two local NVMe SSDs. This low-latency solid-state storage operates directly within the host system. Standard networking does not include complimentary public IPv4 addresses, necessitating configured network routing or Cloud NAT for external access.",
-    "The provision of dedicated CPU cores ensures consistent computational throughput without thread contention. Incorporating local NVMe storage provides strong resource density for disk-intensive workflows compared to configurations relying exclusively on remote persistent disks. Because local NVMe storage is ephemeral, workloads require external redundancy configurations to manage data persistence risks.",
-    "Given its balanced ratio of processing capacity to memory and fast local disk access, the c4d-standard-32-lssd is well suited for database engines requiring scratch space or fast write buffers, continuous integration build clusters, batch processing, and transactional enterprise applications."
+    "Google Cloud Platform c4d-standard-32-lssd is a general-purpose virtual machine instance hosted on the KVM hypervisor. The system is provisioned with 32 dedicated x86_64 vCPUs and 124.0 GB of system memory, yielding approximately 3.88 GB of RAM per vCPU. It operates without discrete GPU accelerators and does not include complimentary public IPv4 addresses in its baseline configuration.",
+    "A key characteristic of this configuration is its integrated direct-attached storage. The instance bundles 805 GB of local NVMe SSD capacity across two physical drives. This local storage setup provides low-latency disk operations directly on the host machine, bypassing network-attached disk overhead at the expense of persistence guarantees across stopped instances.",
+    "From a cost-efficiency perspective, the tight integration of high-density vCPUs, balanced RAM, and bundled local NVMe storage reduces the need for expensive high-IOPS network volumes. This configuration suits I/O-intensive tasks, such as temporary database indexing, local cache layers, fast CI/CD compilation jobs, and high-throughput transactional databases."
   ],
-  "description": "Google Cloud Platform c4d-standard-32-lssd is a general-purpose virtual machine offering 32 dedicated x86_64 vCPUs and 124.0 GB of system memory, providing a balanced 3.88 GB of RAM per core. The instance omits GPU accelerators, prioritizing standard compute execution. A key physical asset is the inclusion of 805 GB of high-speed local NVMe SSD storage across two drives, minimizing latency for disk operations directly on the host. Networking provisions do not include complimentary public IPv4 addresses. With dedicated core scheduling, the system avoids multi-tenant compute contention, maintaining stable execution rates across demanding multi-threaded tasks. This hardware profile provides favorable resource density for throughput-dependent applications, making the server suitable for operational databases requiring fast caching layers, data ingestion pipelines, container nodes, and large-scale software compilation environments.",
-  "og_description": "Google Cloud Platform c4d-standard-32-lssd offers 32 dedicated x86_64 vCPUs, 124 GB of RAM, and 805 GB of local NVMe SSD storage, optimized for balanced general-purpose and high-throughput database workloads.",
-  "meta_description": "Google Cloud Platform c4d-standard-32-lssd features 32 dedicated x86_64 vCPUs, 124 GB RAM, and 805 GB of local NVMe SSD storage for balanced compute workloads.",
-  "tagline": "Dedicated thirty-two core x86 architecture with balanced memory capacity and integrated low-latency NVMe solid-state storage for intensive disk-bound enterprise applications.",
+  "description": "Google Cloud Platform c4d-standard-32-lssd is a general-purpose virtual machine running on the KVM hypervisor with an x86_64 architecture. It provides 32 dedicated vCPUs and 124.0 GB of memory, yielding a balanced ratio of 3.88 GB of RAM per core. The server does not feature GPU hardware. A primary hardware feature is the inclusion of 805 GB of bundled local NVMe SSD storage across two drives, delivering low-latency I/O operations directly from the host. Because local SSDs are ephemeral, workloads requiring long-term data persistence require secondary storage replication. Complimentary public IPv4 addressing is not included. This server configuration is suited for I/O-sensitive general computing, including transactional databases, high-speed caching tiers, and build pipelines requiring fast local scratch disks.",
+  "og_description": "Google Cloud Platform c4d-standard-32-lssd features 32 dedicated x86_64 vCPUs, 124 GB RAM, and 805 GB of local NVMe SSD storage for low-latency database and high-throughput enterprise workloads.",
+  "meta_description": "Google Cloud Platform c4d-standard-32-lssd provides 32 dedicated x86_64 vCPUs, 124 GB of RAM, and 805 GB of high-speed local NVMe SSD storage.",
+  "tagline": "Balanced 32-vCPU computing and 124 GB memory configuration enhanced with 805 GB of low-latency local NVMe SSD storage.",
   "bullet_points": [
-    "32 dedicated x86_64 vCPUs with guaranteed compute resources",
-    "124.0 GB total system RAM (3.88 GB memory per vCPU)",
-    "805 GB integrated local NVMe SSD storage across 2 drives",
-    "Zero GPU accelerators for focused central compute tasks",
-    "Suited for databases, build pipelines, and transactional services"
+    "32 dedicated x86_64 vCPUs on the KVM hypervisor",
+    "124.0 GB system memory (3.88 GB per vCPU ratio)",
+    "805 GB bundled local NVMe SSD across two drives",
+    "Zero GPU accelerators and zero complimentary public IPv4 addresses",
+    "Fit for local caching, transactional databases, and I/O-heavy build pipelines"
   ],
   "categories": [
     "General Purpose",

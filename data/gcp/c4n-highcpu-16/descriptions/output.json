@@ -1,21 +1,22 @@
 {
   "page": [
-    "Google Cloud Platform c4n-highcpu-16 is an x86_64 instance type belonging to the Network Optimized machine family. The system provision provides 16 dedicated vCPUs coupled with 32 GB of system memory, yielding a 1:2 compute-to-memory ratio of 2.0 GB of RAM per vCPU. It does not include integrated GPU accelerators and offers no local ephemeral storage, requiring reliance on external block storage devices for operating system and data retention needs.",
-    "Hardware resource distribution prioritizes raw processing density over memory overhead. With 16 dedicated execution threads and no complimentary public IPv4 addresses included by default, networking infrastructure must be managed through cloud network routing or assigned external IP resources. The lean memory profile minimizes unutilized memory capacity for applications that are primarily compute-bound and network-centric.",
-    "From a cost-efficiency perspective, the high-CPU footprint avoids the expense of surplus memory when hosting compute-dominated processes. The configuration is suitable for network appliances, reverse proxies, ingress load balancers, API gateways, traffic routing layers, and horizontally scaled microservices that require dedicated CPU execution without high memory footprints."
+    "Google Cloud Platform c4n-highcpu-16 is an instance within the network-optimized machine family, operating under the KVM hypervisor. It is powered by the x86_64 processor architecture and provides 16 dedicated virtual CPUs alongside 32.0 GB of system memory. This configuration establishes a compute-dense memory-to-core allocation of 2.0 GB of RAM per vCPU. The server type contains no hardware GPU accelerators and is provisioned without onboard local storage devices.",
+    "Hardware resource allocation is strictly dedicated, preventing virtualization resource contention across the 16 vCPUs. Storage requirements must be satisfied via network-attached volumes, as the instance includes no integrated NVMe or solid-state disk storage. Additionally, network provisioning allocates zero complimentary public IPv4 addresses with the instance deployment.",
+    "The 1:2 memory-to-vCPU ratio represents a cost-effective operational profile for computational tasks that do not mandate high memory capacities or expensive GPU components. It is appropriate for compute-intensive network appliances, stateless proxy routing, API gateways, web serving tiers, and distributed continuous integration or build execution environments."
   ],
-  "description": "Google Cloud Platform c4n-highcpu-16 is a network-optimized compute instance designed for network-intensive and processing-heavy applications. Built on the x86_64 architecture, the server features 16 dedicated vCPUs paired with 32 GB of memory, establishing a 2.0 GB per core ratio aligned with compute-focused profiles. It does not include discrete GPU accelerators and comes with no bundled local storage, directing all storage requirements to attached network volumes. Furthermore, no complimentary public IPv4 addresses are assigned at provisioning. The compact memory allocation relative to core count maintains resource efficiency by reducing idle memory overhead during compute-intensive tasks. Consequently, the c4n-highcpu-16 is suited for network appliances, high-traffic proxy servers, load balancing layers, web serving, and distributed microservice workloads.",
-  "og_description": "Google Cloud Platform c4n-highcpu-16 is a network-optimized server featuring 16 dedicated x86_64 vCPUs, 32 GB of RAM, zero local storage, and no GPU hardware, built for compute-focused, high-throughput network workloads.",
-  "meta_description": "Google Cloud Platform c4n-highcpu-16 features 16 dedicated x86_64 vCPUs, 32 GB memory, and no local disk for compute and network-intensive workloads.",
-  "tagline": "Dedicated 16-core x86_64 compute configuration with a lean memory profile tailored for high-throughput network-intensive infrastructure and distributed services.",
+  "description": "Google Cloud Platform c4n-highcpu-16 is an x86_64 virtual instance within the network-optimized machine family, delivered via the KVM hypervisor. The system is equipped with 16 dedicated vCPUs and 32.0 GB of system memory, establishing a 2.0 GB per vCPU ratio that emphasizes compute capacity over memory volume. Hardware acceleration is not present, with zero GPUs and no local disk storage included in the base specification, requiring attached network storage for persistent filesystem operations. In addition, no complimentary public IPv4 addresses are provisioned. Dedicated CPU allocation ensures sustained processing throughput without multi-tenant host interference. With its compute-focused design and lack of unneeded hardware accelerators, it offers efficient resource utilization for network gateways, reverse proxies, CI/CD build nodes, and distributed computing tasks.",
+  "og_description": "Google Cloud Platform c4n-highcpu-16 is a network-optimized x86_64 instance featuring 16 dedicated vCPUs, 32.0 GB RAM, and KVM virtualization, engineered for compute-heavy, network-focused workloads.",
+  "meta_description": "Google Cloud Platform c4n-highcpu-16 offers 16 dedicated x86_64 vCPUs and 32 GB RAM on KVM, tailored for compute-oriented networking workloads without local disk.",
+  "tagline": "Dedicated sixteen-core x86_64 architecture offering high computational density with two gigabytes of system memory per vCPU for network-intensive processing tasks.",
   "bullet_points": [
-    "16 dedicated x86_64 vCPUs with 32 GB system memory (2.0 GB per vCPU)",
-    "Belongs to the GCP Network Optimized machine family",
-    "No integrated local storage; utilizes remote block volumes",
-    "Zero discrete GPU hardware accelerators",
-    "Suited for network proxying, ingress controllers, and compute-focused microservices"
+    "16 dedicated x86_64 vCPUs managed by KVM hypervisor",
+    "32.0 GB total system memory (2.0 GB per vCPU)",
+    "No integrated local storage and no GPU hardware accelerators",
+    "Zero complimentary public IPv4 addresses included",
+    "Suited for network proxying, CI/CD runners, and stateless compute workloads"
   ],
   "categories": [
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }

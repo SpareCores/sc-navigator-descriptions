@@ -1,24 +1,23 @@
 {
   "page": [
-    "Microsoft Azure D2nlds_v6 is a low-memory, local-disk virtual machine instance from the Dnldv6 family. Built on an x86_64 Intel processor architecture and running on Microsoft Hyper-V, this configuration provides 2 dedicated virtual CPUs and 4.0 GB of system memory, yielding a 1:2 vCPU-to-RAM ratio of 2.0 GB per core. The instance includes 118 GB of integrated NVMe SSD local scratch storage and supports Premium Storage configurations, but it does not bundle dedicated GPUs or complimentary public IPv4 addresses.",
-    "The 1:2 processor-to-memory ratio positions the D2nlds_v6 away from memory-heavy applications and toward workloads focused on direct processing capacity and local disk caching. By allocating less RAM per core than standard general-purpose profiles, the hardware avoids excess memory overhead, serving environments that require dedicated compute cycles without high memory allocation footprints.",
-    "Integrated NVMe SSD storage provides low-latency local disk access for transient data, temporary caches, and rapid read/write scratch space, reducing dependency on external network storage for short-term files. The limitation to 4.0 GB total RAM constitutes a tradeoff for memory-intensive jobs, bounding its scope to small-footprint workloads such as web serving, microservices, continuous integration agents, and compute tasks requiring direct fast scratch space."
+    "Microsoft Azure D2nlds_v6 is an x86_64 virtual machine from the Dnldv6 family, hosted on the Hyper-V hypervisor. The instance is powered by dedicated Intel processor cores, delivering 2 vCPUs alongside 4.0 GB of system memory. This configuration results in a ratio of 2.0 GB of memory per core. Local storage is provided through a bundled 118 GB NVMe solid-state drive, and the instance is capable of attaching Premium Storage. Discrete GPU acceleration is not present, and the instance allocates zero complimentary public IPv4 addresses.",
+    "The D2nlds_v6 architecture adopts a low-memory profile relative to standard general-purpose offerings, utilizing a 1:2 vCPU-to-memory ratio. The inclusion of high-speed local NVMe storage provides fast temporary read and write operations, reducing dependency on remote volumes for transient files. Because the two vCPUs are dedicated rather than shared or burstable, processing throughput remains steady without CPU credit limitations.",
+    "The primary operational constraint is the 4.0 GB memory capacity, which precludes memory-intensive databases and large in-memory caches. However, the balance of dedicated compute and integrated NVMe scratch space offers a cost-effective design for resource-constrained tasks. The instance fits lightweight web serving, network proxy routing, continuous integration worker agents, containerized microservices, and small-scale batch data transformations."
   ],
-  "description": "Microsoft Azure D2nlds_v6 is an x86_64 virtualization instance belonging to the Dnldv6 family, powered by an Intel processor under Microsoft Hyper-V. The system is equipped with 2 dedicated vCPUs, 4.0 GB of RAM, and 118 GB of onboard NVMe SSD local storage. Operating with a 1:2 vCPU-to-RAM ratio of 2.0 GB per core, this configuration represents a low-memory variant optimized for cost-effective computing where extensive RAM is unnecessary. It does not include hardware accelerators or complimentary public IPv4 addresses, but it is capable of interfacing with Premium Storage. The local NVMe SSD provides rapid, low-latency scratch storage, making this instance suitable for edge processing nodes, stateless application layers, CI/CD runners, and lightweight proxy or web serving workloads that benefit from fast local caching without expansive memory overhead.",
-  "og_description": "Microsoft Azure D2nlds_v6 provides 2 dedicated Intel x86_64 vCPUs, 4.0 GB of memory, and 118 GB of fast local NVMe SSD storage for compute-focused, low-memory cloud workloads.",
-  "meta_description": "Microsoft Azure D2nlds_v6 features 2 dedicated Intel vCPUs, 4.0 GB RAM, and a 118 GB local NVMe SSD for compute tasks with low memory requirements.",
-  "tagline": "A compact dual-core compute configuration offering low memory overhead paired with fast integrated NVMe SSD local scratch storage.",
+  "description": "Microsoft Azure D2nlds_v6 is a dual-core virtual machine within the Dnldv6 series, featuring an x86_64 Intel processor running under the Hyper-V hypervisor. The instance provides 2 dedicated vCPUs and 4.0 GB of memory, which establishes a reduced memory profile of 2.0 GB per core. A key hardware inclusion is the 118 GB local NVMe solid-state drive, delivering fast ephemeral I/O capabilities, supported further by Premium Storage compatibility. The configuration contains no discrete GPU and does not bundle complimentary public IPv4 addresses. With its 1:2 vCPU-to-memory allocation, the server functions as a low-memory, compute-oriented variant of standard general-purpose offerings. The primary architectural tradeoff is limited memory headroom, which restricts large dataset manipulation in RAM. Consequently, the D2nlds_v6 is suited for network-oriented microservices, lightweight web servers, continuous integration tasks, containerized proxy routing, and batch processing workloads that benefit from direct local NVMe storage access.",
+  "og_description": "Microsoft Azure D2nlds_v6 is a virtual machine featuring 2 dedicated x86_64 Intel vCPUs, 4.0 GB RAM, and a 118 GB local NVMe SSD, tailored for low-memory, I/O-sensitive lightweight workloads.",
+  "meta_description": "Microsoft Azure D2nlds_v6 offers 2 dedicated Intel vCPUs, 4.0 GB RAM, and 118 GB local NVMe SSD storage for compute-focused, low-memory cloud workloads.",
+  "tagline": "Low-memory dedicated dual-core compute capacity paired with fast local NVMe storage for lightweight microservices, batch processing, and proxy routing.",
   "bullet_points": [
-    "2 dedicated x86_64 vCPUs powered by an Intel processor",
-    "4.0 GB total system memory (2.0 GB per core ratio)",
-    "118 GB of integrated NVMe SSD local storage",
-    "Premium Storage capable hypervisor integration",
-    "No bundled GPU accelerators or public IPv4 addresses",
-    "Tailored for lightweight web serving, CI/CD jobs, and stateless nodes"
+    "Dedicated 2-vCPU Intel x86_64 processor configuration",
+    "4.0 GB system memory providing 2.0 GB per vCPU",
+    "Integrated 118 GB local NVMe SSD for low-latency scratch storage",
+    "Premium Storage capable with Hyper-V virtualization",
+    "Optimized for lightweight web serving, network proxies, and batch jobs"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

@@ -1,25 +1,24 @@
 {
   "page": [
-    "Microsoft Azure E96-48ads_v7 is a constrained-core, memory-optimized virtual machine provisioned on the Microsoft Hyper-V hypervisor. It runs on an x86_64 AMD EPYC 9V45 processor capable of clock speeds up to 4.5 GHz, utilizing 48 dedicated vCPUs mapped to 24 physical cores with multithreading enabled. The instance is paired with 768.0 GB of RAM, offering a high allocation of 16.0 GB per vCPU. Local storage is provided through a high-capacity 5670 GB NVMe SSD, while no discrete GPUs or complimentary public IPv4 addresses are bundled with this configuration.",
-    "Benchmark results demonstrate strong computing and compression throughput. The instance achieves top-tier performance in single-core stress-ng tests (3775.28) and single-threaded data compression, reaching 41.42 GB/sec in gzip compression and 18.08 GB/sec in bzip3 decompression. Multi-core compute performance remains in the top quartile across stress-ng (89048.42) and PassMark CPU metrics (78218.98). Memory subsystem benchmarks show high cached throughput at 4989.53 GB/sec for small read blocks and 99.65 GB/sec for large write blocks, though large uncached reads register within the middle 50% tier at 156.1 GB/sec.",
-    "The constrained-core layout of the E96-48ads_v7 offers distinct cost efficiency for software environments licensed per core, such as enterprise relational database engines. By restricting the vCPU count to 48 while retaining the full 768.0 GB memory footprint and 5670 GB NVMe local disk, users reduce per-core licensing expenses while maintaining high memory density and local I/O performance. In transactional workloads, it sustains strong throughput, delivering 76.45 million operations per second in Redis SET tests and 29451.72 in PassMark database operations.",
-    "This server type is primarily fitted for large-scale in-memory databases, relational database engines with high RAM requirements, big data caching tiers, and data analytics pipelines requiring significant temporary NVMe storage. It also supports CPU-based inference workloads, executing small model text generation in the top tier at 410.07 tokens/sec."
+    "Microsoft Azure E96-48ads_v7 is a memory-optimized virtual machine built on the Hyper-V hypervisor, featuring a constrained vCPU topology to deliver high per-core memory capacity. It is powered by the AMD EPYC 9V45 processor using the x86_64 architecture, clocking up to 4.5 GHz. The instance allocates 48 dedicated virtual CPUs across 24 physical cores with two threads per core. The processor includes 48 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache, alongside hardware instruction extensions such as AVX-512, AES, and SHA_NI.",
+    "Hardware resource distribution is geared toward memory-heavy applications, supplying 768.0 GB of total RAM, which equals 16.0 GB per vCPU. Storage capabilities include a large integrated local capacity of 5,670 GB delivered via NVMe SSD, facilitating high IOPS operations and rapid scratch space management without relying exclusively on remote storage volumes.",
+    "Performance evaluation places the instance in the top 10 percent of evaluated systems for single-core stress-ng CPU execution and single-threaded gzip compression at 41.42 GB/sec. Multi-core compute performance sits in the top 25 percent with a stress-ng score of 89,048.42 and a Passmark CPU score of 78,218.98. In-memory data structures benefit from strong cached read bandwidth of 4,989.53 GB/sec and a Redis benchmark result reaching 76.45 million SET operations per second.",
+    "By constraining the compute allocation to 48 vCPUs on a 96-vCPU footprint while maintaining the full 768 GB memory allotment, the E96-48ads_v7 offers cost efficiency for workloads governed by per-core software licensing. The instance is suited for large relational databases, extensive in-memory caches, data analytics pipelines, and ETL processing requiring substantial local scratch space."
   ],
-  "description": "Microsoft Azure E96-48ads_v7 is a memory-optimized virtual machine featuring 48 dedicated vCPUs derived from 24 physical cores on an AMD EPYC 9V45 processor clocked up to 4.5 GHz. Configured with a constrained-core architecture, it combines 768.0 GB of system memory (16.0 GB per vCPU) with 5670 GB of fast local NVMe SSD storage, without discrete GPUs. In performance benchmarks, the instance demonstrates top-tier single-core compute and gzip compression, alongside strong multi-core processing, PassMark database operation scores, and Redis throughput exceeding 76 million operations per second. The high memory-to-core ratio provides favorable qualitative cost efficiency for software stacks licensed per CPU core that require expansive RAM. The E96-48ads_v7 is well suited for memory-intensive relational databases, large-scale Redis deployments, in-memory caching, and local storage-dependent data analytics workflows.",
-  "og_description": "Microsoft Azure E96-48ads_v7 is a memory-optimized instance featuring 48 vCPUs on an AMD EPYC 9V45 processor, 768 GB RAM, and a 5670 GB NVMe SSD for memory-dense database workloads.",
-  "meta_description": "Microsoft Azure E96-48ads_v7 features 48 AMD EPYC vCPUs, 768 GB RAM, and 5670 GB local NVMe storage, suited for memory-intensive database workloads.",
-  "tagline": "Memory-dense AMD EPYC compute with 768 GB RAM and integrated high-capacity NVMe storage for enterprise database workloads.",
+  "description": "Microsoft Azure E96-48ads_v7 is a memory-optimized instance featuring 48 dedicated vCPUs from an AMD EPYC 9V45 processor running at 4.5 GHz, supported by 768.0 GB of RAM. Designed with a constrained vCPU profile, it yields an elevated memory ratio of 16.0 GB per vCPU alongside 5,670 GB of bundled local NVMe SSD storage. Benchmark results place its single-core compute and gzip compression in the top 10 percent, while multi-core execution and Passmark database tests consistently rank in the top 25 percent. The system delivers 76.45 million Redis SET operations per second and cached memory bandwidth near 5,000 GB/sec. This hardware profile provides economic advantages for environments constrained by per-core software licensing fees. The configuration is optimal for memory-bound workloads, including relational database engines, Redis and KeyDB clusters, large-scale ETL pipelines, and high-throughput data processing tasks.",
+  "og_description": "Microsoft Azure E96-48ads_v7 is a memory-optimized virtual machine featuring 48 dedicated AMD EPYC 9V45 vCPUs, 768 GB of system memory, and 5,670 GB of high-speed local NVMe SSD storage.",
+  "meta_description": "Microsoft Azure E96-48ads_v7 is a memory-optimized instance offering 48 AMD EPYC vCPUs, 768 GB of RAM, and 5,670 GB of local NVMe storage.",
+  "tagline": "High-memory compute instance pairing 768 GB of RAM with dedicated AMD EPYC processing and substantial local NVMe SSD storage for intensive workloads.",
   "bullet_points": [
-    "AMD EPYC 9V45 processor with 48 dedicated vCPUs (24 physical cores) up to 4.5 GHz",
-    "768.0 GB total system memory providing 16.0 GB per vCPU",
-    "Bundled 5670 GB high-speed local NVMe SSD storage",
-    "High-throughput Redis execution reaching 76.45 million SET operations per second",
-    "Constrained-core design reduces per-core software licensing overhead",
-    "Optimized for enterprise in-memory databases, Redis caching, and analytics"
+    "48 dedicated AMD EPYC 9V45 vCPUs operating at up to 4.5 GHz",
+    "768 GB of system memory delivering 16 GB of RAM per vCPU",
+    "5,670 GB of integrated high-speed local NVMe SSD storage",
+    "Top-tier single-core compute and data compression throughput",
+    "Strong database execution performance exceeding 76 million Redis operations per second",
+    "Well suited for memory-intensive enterprise databases and large-scale caching"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }

@@ -1,23 +1,23 @@
 {
   "page": [
-    "Amazon Web Services r7a.2xlarge is an x86_64 memory-optimized virtual machine managed by the AWS Nitro System. It is powered by a 3.7 GHz AMD EPYC 9R14 processor configured with 8 dedicated physical cores and 8 vCPUs (1 thread per core). Memory capacity is 64.0 GB of high-frequency 5 GHz DDR5 RAM, maintaining an 8:1 memory-to-vCPU ratio with 8.0 GB per core. The CPU features 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache, alongside vector instruction sets including AVX-512, AVX-512 VNNI, and AVX-512 BF16. The instance provides a baseline network bandwidth of 3 Gbps, contains no dedicated local NVMe storage, and includes no hardware GPU acceleration.",
-    "Benchmark testing demonstrates strong single-threaded performance, recording a Geekbench single-core score of 2076.0 and a stress-ng single-core score of 3075.89, placing it in the top 25% of evaluated systems. It also shows elevated performance in single-threaded bzip3 decompression at 13.93 GB/sec and small-model LLM text generation at 304.57 tokens/sec. Multithreaded operations align with average expectations for an 8-core slice, reflecting a Geekbench multi-core score of 10685.0 and a PassMark CPU score of 20038.21. In memory-intensive testing, cached small-block reads reach 1184.87 GB/sec, though uncached large-block read bandwidth drops to 38.35 GB/sec, ranking in the lower quartile.",
-    "With its 8:1 memory density and dedicated CPU allocation, the r7a.2xlarge offers a balanced resource profile for memory-bound applications without the overhead of simultaneous multithreading (SMT). Because it lacks local storage, workloads must rely on network-attached storage architectures. The system is well fitted for in-memory databases, Redis caching clusters, high-throughput data processing, and enterprise application backends requiring stable single-core frequency and substantial DDR5 memory headroom."
+    "Amazon Web Services r7a.2xlarge is a memory-optimized cloud instance powered by the AWS Nitro System and an AMD EPYC 9R14 processor. Built on the x86_64 architecture, it provides 8 dedicated physical cores with 8 vCPUs running at 3.7 GHz, completely avoiding hardware multithreading contention with a single thread per core. The compute hardware is complemented by 32 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache, along with vector instructions including AVX-512 extensions and hardware cryptography accelerators.",
+    "System memory consists of 64.0 GB of high-speed DDR5 operating at 5 GHz, providing a generous 1:8 allocation of 8.0 GB of RAM per vCPU. The instance does not include bundled local storage, requiring network-attached block storage for persistent data, and features a baseline network bandwidth of 3 Gbps without dedicated GPU hardware accelerators.",
+    "Benchmark results demonstrate strong single-thread execution, placing in the top quartile for single-core stress-ng tests, Geekbench single-core scores (2076.0), and bzip3 decompression throughput. Multi-core performance aligns with the middle tier across PassMark and Geekbench metrics. In memory throughput, cached reads show solid throughput, while large uncached read transfers sit in the lower quartile. The instance proves efficient in memory-heavy tasks, logging 19.78 million Redis SET operations per second and steady database processing marks.",
+    "Given its high memory-to-vCPU ratio and dedicated core layout, the r7a.2xlarge offers solid qualitative resource efficiency for memory-bound applications without paying for unneeded accelerator silicon or high core counts. It is well matched for mid-sized relational database systems, in-memory caching clusters, search indexing, and memory-intensive data processing pipelines."
   ],
-  "description": "Amazon Web Services r7a.2xlarge is a memory-optimized instance running on the Nitro hypervisor, equipped with an 8-core AMD EPYC 9R14 processor clocked at 3.7 GHz on the x86_64 architecture. It provides 64.0 GB of DDR5 memory running at 5 GHz, delivering an 8:1 memory-to-vCPU ratio. The configuration allocates 1 thread per core without SMT, includes 32 MB of L3 cache, and provides 3 Gbps of baseline networking. It contains no local storage volumes and no GPU accelerators. Performance metrics show top-quartile single-core throughput, including a 2076.0 Geekbench single-core result, alongside steady multi-core compute and caching capabilities like 19.78 million Redis SET operations per second. However, uncached large-block memory read bandwidth remains in the lower quartile. This setup suits memory-intensive enterprise tasks, in-memory caching layers, medium-scale relational databases, and data processing pipelines.",
-  "og_description": "Amazon Web Services r7a.2xlarge is an 8-core, 64 GB memory-optimized instance powered by AMD EPYC 9R14 processors, designed for in-memory databases, caching, and enterprise applications.",
-  "meta_description": "Amazon Web Services r7a.2xlarge features 8 AMD EPYC cores, 64 GB DDR5 RAM, and 3 Gbps network baseline for memory-intensive workloads.",
-  "tagline": "DDR5 memory-optimized performance with dedicated AMD EPYC cores, high single-thread efficiency, and an 8-to-1 memory-to-vCPU architecture.",
+  "description": "Amazon Web Services r7a.2xlarge is a memory-optimized instance featuring 8 dedicated x86_64 cores powered by a 3.7 GHz AMD EPYC 9R14 processor with single-threaded execution per core. Equipped with 64.0 GB of DDR5 memory running at 5 GHz, the configuration yields an 8.0 GB RAM-to-core ratio suited for memory-intensive enterprise tasks. The instance includes a 3 Gbps baseline network interface, zero bundled local storage, and no GPU hardware. Benchmark metrics reveal strong single-core CPU throughput alongside average multi-core and cached memory results, achieving 19.78 million Redis SET operations per second. With broad vector support including AVX-512, r7a.2xlarge is balanced for in-memory caches, relational databases, and data processing workflows.",
+  "og_description": "Amazon Web Services r7a.2xlarge provides 8 dedicated AMD EPYC cores, 64 GB of DDR5 RAM, and a 3 Gbps network baseline. It delivers strong single-thread processing for memory-intensive database workloads.",
+  "meta_description": "Amazon Web Services r7a.2xlarge features 8 dedicated AMD EPYC cores, 64 GB DDR5 RAM, and 3 Gbps network bandwidth for memory-intensive database workloads.",
+  "tagline": "DDR5 memory-optimized architecture delivering eight dedicated AMD EPYC cores and 64 GB RAM for memory-intensive caching and database workloads.",
   "bullet_points": [
-    "8 dedicated physical AMD EPYC 9R14 cores at 3.7 GHz (x86_64)",
-    "64.0 GB high-speed DDR5 system memory (8 GB per core)",
-    "Strong single-core compute performance with AVX-512 support",
-    "3 Gbps baseline network bandwidth running on AWS Nitro hypervisor",
-    "Zero integrated local storage, requiring network-attached storage volumes",
-    "Best suited for in-memory databases, Redis caches, and data pipelines"
+    "AMD EPYC 9R14 processor with 8 dedicated cores running at 3.7 GHz",
+    "64.0 GB high-speed DDR5 memory (8.0 GB allocation per core)",
+    "Strong single-core processing with AVX-512 and cryptographic extensions",
+    "Baseline network throughput of 3 Gbps under the AWS Nitro hypervisor",
+    "No integrated local disk storage and no GPU accelerators",
+    "Suited for in-memory key-value stores, relational databases, and data caching"
   ],
   "categories": [
-    "Memory Optimized",
-    "Compute Optimized"
+    "Memory Optimized"
   ]
 }

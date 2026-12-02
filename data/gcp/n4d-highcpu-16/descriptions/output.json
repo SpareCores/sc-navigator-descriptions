@@ -1,20 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform n4d-highcpu-16 is a virtual instance built on the x86_64 processor architecture within the general-purpose class. It allocates 16 dedicated vCPUs paired with 32.0 GB of system memory, yielding a 1:2 vCPU-to-RAM ratio of 2.0 GB per virtual core. The instance includes no bundled hardware accelerators or GPUs, and local storage is listed as None, necessitating the use of remote persistent disk volumes for operating systems and runtime data.",
-    "The 1:2 memory-to-core configuration targets tasks that prioritize parallel execution throughput over high per-core memory capacity. By provisioning a lean memory tier relative to its 16 processing threads, it eliminates the cost overhead associated with unused memory in compute-dense scenarios. However, the absence of local NVMe storage and integrated public IPv4 addresses means system architects must plan for network-attached storage throughput and network egress requirements.",
-    "Workloads suited for this server configuration include continuous integration and build automation runners, stateless web serving fleets, media transcoding, data transformation tasks, and distributed batch processing nodes where working datasets fit comfortably inside 32 GB of operational memory."
+    "Google Cloud Platform n4d-highcpu-16 is an x86_64 compute instance provisioned on the KVM hypervisor. The system provides 16 dedicated vCPUs and 32 GB of system memory, establishing a 1:2 ratio with 2.0 GB of memory per core. The configuration includes no integrated GPU accelerators and does not bundle local disk storage, necessitating the attachment of persistent network volumes for operating system disks and data workloads.",
+    "The compute-skewed architecture is targeted at processing-heavy operations where high core density is necessary without the overhead of surplus RAM. Qualitatively, this lean memory-to-core allocation provides an efficient resource footprint for tasks that do not maintain large resident datasets. An operational tradeoff of this hardware profile is the absence of local solid-state drives, making disk throughput and latency dependent on remote network storage interfaces.",
+    "Given the dedicated core allocation and compute-focused profile, Google Cloud Platform n4d-highcpu-16 fits parallelized processing tasks. Primary workloads include distributed software compilation, continuous integration and deployment pipelines, video and media transcoding, batch processing, and dynamic web serving."
   ],
-  "description": "Google Cloud Platform n4d-highcpu-16 is an x86_64 virtual compute instance configured with 16 dedicated vCPUs and 32.0 GB of system memory, establishing a 1:2 memory-to-vCPU ratio with 2.0 GB of RAM per core. The machine type includes no integrated graphics processors or local storage volumes, requiring external persistent storage attachments for operating system installation and scratch space. Networking configurations do not include complimentary public IPv4 addresses. Because of its compute-skewed resource profile, this server avoids the expense of surplus memory capacity while providing substantial multi-threaded processing density. The machine is suited for compute-bound operations that operate with moderate memory requirements, including software build environments, batch processing jobs, API application tiers, and distributed data processing pipelines.",
-  "og_description": "Google Cloud Platform n4d-highcpu-16 is a virtual machine featuring 16 dedicated x86_64 vCPUs, 32 GB of RAM, and zero local disk storage, configured for compute-heavy batch processing and CI/CD tasks.",
-  "meta_description": "Google Cloud Platform n4d-highcpu-16 provides 16 dedicated x86_64 vCPUs and 32 GB of system RAM for compute-focused workloads requiring external storage.",
-  "tagline": "Dedicated compute infrastructure delivering sixteen cores with balanced two gigabytes of memory per core for high-throughput batch and processing tasks.",
+  "description": "Google Cloud Platform n4d-highcpu-16 is an x86_64 virtual machine provisioned on the KVM hypervisor. The instance features 16 dedicated vCPUs and 32 GB of memory, yielding a compute-skewed ratio of 2.0 GB of RAM per core. Hardware acceleration is absent, with zero GPUs allocated, and the system contains no bundled local storage, requiring network-attached storage for persistent storage operations. By pairing a high virtual core count with a lean memory footprint, the configuration provides qualitative cost efficiency for compute-intensive workloads that do not demand expansive in-memory caching. The absence of local solid-state drives requires consideration of remote block storage latency for storage-sensitive operations. This server is suitable for batch computation tasks, software build and CI/CD pipelines, parallel media encoding, and processing-heavy backend web services.",
+  "og_description": "Google Cloud Platform n4d-highcpu-16 is an x86_64 virtual machine offering 16 dedicated vCPUs and 32 GB of RAM on KVM. It provides a 1:2 compute-focused memory ratio for batch processing and build pipelines.",
+  "meta_description": "Google Cloud Platform n4d-highcpu-16 is an x86_64 cloud instance featuring 16 dedicated vCPUs and 32 GB RAM, configured for compute-heavy workloads.",
+  "tagline": "Dedicated sixteen-core x86 compute instance with a lean memory footprint designed for batch processing, compilation, and CPU-intensive parallel applications.",
   "bullet_points": [
-    "16 dedicated x86_64 vCPUs",
-    "32.0 GB total system memory (2.0 GB per vCPU)",
-    "No integrated local storage; external persistent storage required",
-    "Zero hardware accelerator or GPU capacity",
-    "No complimentary public IPv4 addresses included",
-    "Suited for CI/CD runners, batch transformation, and stateless web tiers"
+    "16 dedicated x86_64 vCPUs on the KVM hypervisor",
+    "32 GB system memory providing a 1:2 vCPU-to-RAM ratio",
+    "Zero integrated GPUs and no bundled local storage",
+    "Qualitatively cost-efficient allocation for CPU-bound tasks",
+    "Best suited for batch computing, CI/CD pipelines, and media encoding"
   ],
   "categories": [
     "Compute Optimized",

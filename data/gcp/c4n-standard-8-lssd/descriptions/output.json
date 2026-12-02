@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform c4n-standard-8-lssd is a network-optimized virtual machine instance configured with 8 dedicated x86_64 vCPUs and 30 GB of system memory, providing 3.75 GB of RAM per core. The instance integrates local storage comprising a 403 GB NVMe solid-state drive, eliminating the need to provision standalone block volumes for temporary disk access. It operates without discrete GPU accelerators and does not include complimentary public IPv4 addresses.",
-    "The hardware configuration pairs dedicated core scheduling with direct-attached NVMe storage. By provisioning the 403 GB NVMe SSD directly to the node, the architecture delivers high local disk throughput and minimal I/O latency. A primary tradeoff involves the ephemeral nature of direct-attached NVMe media, which requires users to maintain state redundancy elsewhere, alongside the 3.75 GB per core ratio that aligns closely with standard rather than memory-heavy profiles.",
-    "From a cost-efficiency perspective, the integrated NVMe storage optimizes spending by eliminating external storage provisioning overhead for high-IOPS scratch disks and transient caches. Google Cloud Platform c4n-standard-8-lssd is well suited for database replicas, distributed caching tiers, search index workers, continuous integration nodes, and low-latency transactional processing environments."
+    "Google Cloud Platform c4n-standard-8-lssd is an instance within the Network Optimized machine family, designed to support workloads that require dedicated processing and low-latency local storage. It is built on the x86_64 processor architecture and managed by a KVM hypervisor. The virtual machine delivers 8 dedicated vCPUs alongside 30.0 GB of system memory, resulting in an allocation ratio of 3.75 GB of RAM per vCPU core. It does not include hardware-accelerated GPU units.",
+    "A key component of the hardware configuration is the bundled local storage subsystem, providing 403 GB across a direct-attached NVMe SSD. This local solid-state disk avoids network-attached storage latency for scratch space, transient caching, and rapid data ingestion. The instance does not include complimentary public IPv4 addresses, which factors into outbound and ingress routing design when deployed in public-facing topologies.",
+    "Because the compute allocation is fully dedicated rather than shared or burstable, performance consistency is preserved under heavy processing demands. The combination of an 8-vCPU allocation, 30 GB of system memory, and onboard NVMe solid-state storage makes the server efficient for localized transactional databases, intermediate ETL buffering, Redis key-value stores, and network services that demand fast temporary read and write capabilities."
   ],
-  "description": "Google Cloud Platform c4n-standard-8-lssd is a network-optimized cloud instance providing 8 dedicated x86_64 vCPUs and 30 GB of system memory, yielding an allocation of 3.75 GB per core. The instance includes an integrated 403 GB local NVMe SSD, delivering low-latency disk access and high-throughput local storage without requiring separate storage volumes for transient data. It contains no GPU hardware and does not include complimentary public IPv4 addressing. The combination of dedicated compute cores and local NVMe storage ensures consistent execution for disk-bound operations. This configuration fits workloads requiring fast local scratch space alongside dependable CPU scheduling, such as caching nodes, database replicas, search indexing engines, and real-time transaction processing.",
-  "og_description": "Google Cloud Platform c4n-standard-8-lssd offers 8 dedicated x86_64 vCPUs, 30 GB of memory, and a bundled 403 GB NVMe SSD for I/O-intensive workloads requiring low-latency storage.",
-  "meta_description": "Google Cloud Platform c4n-standard-8-lssd features 8 dedicated x86_64 vCPUs, 30 GB RAM, and a 403 GB local NVMe SSD for high-throughput applications.",
-  "tagline": "Dedicated eight-core compute paired with thirty gigabytes of memory and integrated NVMe solid-state storage for high-throughput, low-latency processing.",
+  "description": "Google Cloud Platform c4n-standard-8-lssd is a network-optimized virtual machine instance configured with 8 dedicated x86_64 vCPUs and 30.0 GB of system memory, providing 3.75 GB of RAM per vCPU. Operating on the KVM hypervisor, this instance includes 403 GB of integrated local NVMe SSD storage, eliminating the latency overhead associated with network-attached block devices for fast transient read and write operations. The instance does not include GPU acceleration hardware or complimentary public IPv4 addresses. With a balanced allocation between compute resources and system memory alongside direct-attached solid-state storage, the c4n-standard-8-lssd is designed for data-intensive processing, distributed caching layers, low-latency relational or key-value databases, and high-throughput network applications that benefit from local scratch space and sustained, non-burstable processor execution.",
+  "og_description": "Google Cloud Platform c4n-standard-8-lssd is a network-optimized server offering 8 dedicated x86_64 vCPUs, 30 GB RAM, and a 403 GB local NVMe SSD for high-performance, I/O-intensive workloads.",
+  "meta_description": "Google Cloud Platform c4n-standard-8-lssd features 8 dedicated x86_64 vCPUs, 30 GB RAM, and 403 GB local NVMe SSD storage on KVM virtualization.",
+  "tagline": "Dedicated eight-core compute balanced with thirty gigabytes of memory and integrated high-speed local NVMe storage for fast I/O operations.",
   "bullet_points": [
-    "8 dedicated x86_64 vCPUs with 30 GB memory (3.75 GB per core)",
-    "Integrated 403 GB local NVMe SSD storage",
-    "Zero discrete GPU hardware acceleration",
-    "Network-optimized family architecture without complimentary public IPv4",
-    "Suitable for caching tiers, database replicas, and low-latency I/O pipelines"
+    "8 dedicated x86_64 vCPUs on KVM hypervisor",
+    "30.0 GB system RAM (3.75 GB per vCPU ratio)",
+    "403 GB bundled local NVMe SSD storage",
+    "Zero attached GPU hardware accelerators",
+    "Suited for I/O-intensive caching, databases, and ETL workloads"
   ],
   "categories": [
     "Storage & Database",

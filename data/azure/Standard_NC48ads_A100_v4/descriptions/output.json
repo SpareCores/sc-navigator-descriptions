@@ -1,25 +1,24 @@
 {
   "page": [
-    "Microsoft Azure NC48ads_A100_v4 is a GPU-accelerated virtual machine designed for high-throughput parallel compute, deep learning training, and large-scale model inference. It is powered by 48 dedicated physical cores from the AMD EPYC 7V13 processor running on the x86_64 architecture at 3.7 GHz. The hardware architecture features 440 GB of system memory, providing approximately 9.17 GB per core. The instance includes two NVIDIA A100 GPUs based on the Ampere architecture with a combined total of 160 GB of VRAM, paired with 2,057 GB of local NVMe SSD storage.",
-    "Benchmark results demonstrate exceptional capability in AI and parallel processing tasks. The dual A100 GPUs place prompt processing and text generation in the top tier across medium (7B) and large (70B) language models, reaching 3,522.73 tokens per second in 7B prompt evaluation and 501.25 tokens per second in 70B prompt evaluation. Compute capacity is reinforced by robust multi-threaded processing, reflected in a Geekbench multi-core score of 17,886 and PassMark CPU score of 64,635.14. Image processing ranks in the top ten percent at 17,947, while local cached memory bandwidth achieves 5,095.95 GB/sec.",
-    "From an architectural standpoint, the combination of dedicated non-hyperthreaded cores, 160 GB aggregate GPU memory, high host memory density, and low-latency NVMe scratch space delivers balanced throughput for intensive pipelines. A key architectural tradeoff is the absence of AVX-512 and AMX instructions on the AMD EPYC 7V13 processor, shifting dense matrix multiplication workloads entirely to the NVIDIA Ampere tensor cores. Single-threaded metrics, including a Geekbench single-core score of 1,726, align with middle-tier expectations, confirming that performance scaling depends heavily on multi-threading and GPU acceleration.",
-    "The NC48ads_A100_v4 is suited for distributed machine learning training, large language model (LLM) serving, high-performance computing (HPC) simulations, image rendering, and batch data processing pipelines requiring high GPU VRAM and fast local storage caching."
+    "Microsoft Azure NC48ads_A100_v4 is a high-performance GPU-accelerated virtual machine designed for compute-intensive and machine learning tasks. It is powered by an AMD EPYC 7V13 processor running on the x86_64 architecture at 3.7 GHz. The instance provides 48 dedicated physical cores with 1 thread per core, backed by 440.0 GB of system RAM (approximately 9.17 GB per core). For local ephemeral storage, it integrates a fast 2057 GB NVMe SSD.",
+    "Hardware acceleration is anchored by 2 NVIDIA A100 GPUs belonging to the Ampere generation, delivering a total of 160 GB of high-bandwidth VRAM (80 GB per GPU). This substantial video memory pool makes the instance capable of loading and operating large neural networks locally without spilling memory to host RAM.",
+    "Benchmark outcomes demonstrate top-tier execution across large language model pipelines. LLM prompt processing achieves 8,361.48 tokens/sec on 135M parameter models and 3,522.73 tokens/sec on 7B parameter models, ranking in the top 10%. Text generation is similarly competitive, reaching 141.58 tokens/sec on 7B models and 23.97 tokens/sec on 70B models. On general compute, multi-threaded stress-ng scores (123,608.36) and PassMark CPU metrics (64,635.14) both land in the top 25%, reinforced by a strong Redis throughput of 75.26 million operations/sec.",
+    "While single-core metrics\u2014such as a Geekbench single-core score of 1,726.0 and standard large-block memory read/write bandwidths\u2014fall into middle ranges, the instance delivers high resource density. It balances dual-accelerator tensor throughput with substantial host memory and local NVMe storage, making it cost-efficient for advanced AI model training, large-scale LLM inference, scientific simulation, and image processing workflows."
   ],
-  "description": "Microsoft Azure NC48ads_A100_v4 is a high-density, GPU-accelerated virtual machine equipped with 48 dedicated physical cores from an AMD EPYC 7V13 processor operating at 3.7 GHz on the x86_64 architecture. The server incorporates 440 GB of system memory, 2,057 GB of integrated local NVMe SSD storage, and two NVIDIA A100 Ampere GPUs offering an aggregate of 160 GB VRAM. Benchmark testing highlights top-tier performance in deep learning inference, processing up to 3,522.73 tokens per second on 7B LLM prompts, alongside strong multi-core compute metrics with a PassMark CPU score of 64,635.14. While single-threaded CPU throughput remains moderate, the hardware is optimized for parallel workloads. NC48ads_A100_v4 is primarily suited for large language model deployment, AI model fine-tuning, complex computer vision pipelines, and GPU-intensive high-performance computing workloads.",
-  "og_description": "Microsoft Azure NC48ads_A100_v4 features 48 dedicated AMD EPYC cores, 440 GB RAM, 2,057 GB NVMe SSD storage, and dual NVIDIA A100 GPUs with 160 GB total VRAM for demanding AI and HPC tasks.",
-  "meta_description": "Microsoft Azure NC48ads_A100_v4 offers 48 dedicated AMD EPYC cores, 440 GB RAM, 2,057 GB NVMe SSD storage, and dual NVIDIA A100 GPUs with 160 GB VRAM.",
-  "tagline": "Dual NVIDIA A100 GPUs with 160 GB VRAM and 48 dedicated AMD cores for large-scale AI acceleration.",
+  "description": "Microsoft Azure NC48ads_A100_v4 is a GPU-accelerated instance optimized for AI training, large language model inference, and high-performance computing. Driven by a 48-core AMD EPYC 7V13 processor clocked at 3.7 GHz with dedicated thread allocation, it includes 440.0 GB of system memory and 2,057 GB of local NVMe SSD storage. The core accelerator profile features two NVIDIA Ampere A100 GPUs supplying a combined 160 GB of VRAM. Benchmark results exhibit top-decile performance in LLM prompt ingestion and text generation across 7B and 70B models, alongside top-tier memory and image-processing marks. System trade-offs include mid-tier single-core CPU speeds and average uncached memory bandwidth. NC48ads_A100_v4 is suited for distributed machine learning training, generative AI model serving, and GPU-accelerated database operations.",
+  "og_description": "Microsoft Azure NC48ads_A100_v4 features 48 dedicated AMD EPYC cores, 440 GB RAM, 2 TB NVMe SSD, and dual NVIDIA A100 GPUs with 160 GB VRAM, built for LLM inference and deep learning workloads.",
+  "meta_description": "Microsoft Azure NC48ads_A100_v4 offers 48 AMD EPYC cores, 440 GB RAM, 2x NVIDIA A100 GPUs (160 GB VRAM), and 2 TB NVMe SSD for intensive AI workloads.",
+  "tagline": "Dual NVIDIA A100 GPUs, 160 GB VRAM, and 48 AMD EPYC cores engineered for intensive LLM inference and deep learning.",
   "bullet_points": [
-    "Dual NVIDIA Ampere A100 GPUs offering 160 GB combined high-bandwidth VRAM",
-    "48 dedicated physical cores on an AMD EPYC 7V13 processor at 3.7 GHz",
-    "440 GB system memory providing over 9 GB per dedicated CPU core",
-    "2,057 GB integrated local NVMe SSD storage for low-latency scratch space",
-    "Top-tier performance across small, medium, and large LLM inference workloads",
-    "Well-suited for deep learning, large model serving, and GPU-accelerated computing"
+    "Dual NVIDIA Ampere A100 GPUs with 160 GB total VRAM",
+    "48 dedicated AMD EPYC 7V13 physical cores clocked at 3.7 GHz",
+    "440.0 GB system RAM with 2,057 GB high-speed local NVMe SSD",
+    "Top-tier LLM inference and prompt processing benchmark results",
+    "Tailored for AI model training, 70B LLM serving, and scientific compute"
   ],
   "categories": [
     "GPU Accelerated",
-    "Memory Optimized",
+    "Compute Optimized",
     "Storage & Database"
   ]
 }

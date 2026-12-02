@@ -1,21 +1,22 @@
 {
   "page": [
-    "Google Cloud Platform m4n-megamem-224 is an x86_64 server designed to deliver extreme memory capacity alongside high core counts. The machine features 224 dedicated vCPUs paired with 2976 GB of system memory, yielding an allocation of 13.29 GB of RAM per vCPU. This substantial ratio categorizes the instance as an ultra-high-density memory environment, tailored to satisfy workloads where standard compute-to-memory ratios lead to severe memory starvation.",
-    "From an architectural standpoint, the instance does not provision local NVMe or solid-state storage out of the box, mandating network-attached persistent storage for operating system images and persistent state storage. In addition, there are no integrated GPU accelerators or complimentary public IPv4 addresses bundled with the deployment. Consequently, operational performance is dictated entirely by CPU throughput, system bus memory handling, and external storage networking capabilities.",
-    "In terms of qualitative cost efficiency, the m4n-megamem-224 delivers value by consolidating multi-terabyte datasets within a single virtual machine boundary. This approach eliminates the distributed systems overhead, network serialization costs, and latency penalties associated with scaling out across multiple smaller nodes. It is especially suited for enterprise transactional workloads, large-scale SAP HANA deployments, massive in-memory caching clusters, and extensive data processing pipelines that demand monolithic RAM pools."
+    "Google Cloud Platform m4n-megamem-224 is a memory-dense compute instance provisioned on the KVM hypervisor. Powered by the x86_64 architecture, it delivers 224 dedicated virtual CPUs paired with 2976 GB of system memory, yielding approximately 13.29 GB of RAM per core. The instance operates without discrete accelerator hardware, featuring zero GPUs.",
+    "Storage architecture requires external allocation, as the m4n-megamem-224 includes no bundled local NVMe or SSD storage disks. Network communication relies on standard network routing, without complimentary public IPv4 addresses included out of the box. Resource allocation guarantees dedicated vCPU access, avoiding noisy-neighbor resource competition typical of shared-core architectures.",
+    "The qualitative cost structure reflects its specialized hardware profile, designed for extreme memory capacity rather than localized high-speed disk I/O. The trade-off centers on the complete reliance on network-attached persistent storage volumes, which requires careful network throughput planning. Workload fit focuses on enterprise-scale in-memory databases, large-scale SAP HANA deployments, massive caching tiers, and expansive data analytics pipelines that require monolithic memory footprints."
   ],
-  "description": "Google Cloud Platform m4n-megamem-224 is an ultra-high-memory server instance built on x86_64 architecture, providing 224 dedicated vCPUs and 2976 GB of system memory. Designed for massive scale, the platform offers an expansive memory footprint of approximately 13.29 GB per core, placing it into an extreme memory-to-compute ratio class. The instance includes no bundled local storage, requiring workloads to rely completely on network-attached block storage volumes for persistent data. Hardware accelerators such as GPUs are absent, concentrating all system capability on host compute and vast memory capacity. This configuration maximizes consolidation for workloads that cannot be easily partitioned across multiple virtual machines. The m4n-megamem-224 is engineered specifically for large-scale in-memory enterprise databases like SAP HANA, extensive in-memory caching systems, large-scale ETL graph processing, and advanced real-time analytical workloads requiring multi-terabyte working memory.",
-  "og_description": "Google Cloud Platform m4n-megamem-224 provides 224 dedicated x86_64 vCPUs and 2976 GB of system memory. Delivering 13.29 GB of RAM per vCPU without bundled local storage, it targets large in-memory databases.",
-  "meta_description": "Google Cloud Platform m4n-megamem-224 is an x86_64 instance featuring 224 dedicated vCPUs, 2976 GB RAM, and no local disk storage, built for memory-heavy enterprise tasks.",
-  "tagline": "High-capacity x86_64 architecture combining 224 dedicated vCPUs with 2976 GB of system memory for demanding enterprise in-memory workloads and large-scale data processing.",
+  "description": "Google Cloud Platform m4n-megamem-224 is a memory-optimized instance featuring 224 dedicated vCPUs and 2976 GB of system RAM based on the x86_64 architecture under the KVM hypervisor. Designed for large-scale memory demands, it provides 13.29 GB of memory per core without discrete GPU acceleration. The server lacks bundled local storage, requiring network-attached persistent disk configurations for persistence. It also provisions zero complimentary public IPv4 addresses. The hardware footprint caters qualitatively to enterprises requiring monolithic memory configurations over localized scratch disk performance. As a result, the instance is targeted at in-memory database systems, large cache infrastructures, memory-intensive analytical operations, and large enterprise ERP environments.",
+  "og_description": "Google Cloud Platform m4n-megamem-224 features 224 dedicated x86_64 vCPUs, 2976 GB RAM, and zero local storage on KVM, serving monolithic enterprise in-memory databases and large-scale analytical workloads.",
+  "meta_description": "Google Cloud Platform m4n-megamem-224 provides 224 dedicated x86_64 vCPUs and 2976 GB RAM on KVM, targeted at heavy in-memory database architectures.",
+  "tagline": "An ultra-high-memory compute instance providing dedicated x86_64 processing and massive capacity for enterprise memory-bound data structures.",
   "bullet_points": [
-    "224 dedicated x86_64 virtual processing cores",
-    "2976 GB total system memory (13.29 GB RAM per vCPU)",
-    "Zero bundled local storage, requiring network-attached persistent disks",
-    "No integrated GPU hardware accelerators",
-    "Suited for large-scale in-memory databases, real-time analytics, and enterprise ERP workloads"
+    "224 dedicated x86_64 vCPUs on the KVM hypervisor",
+    "2976 GB total system memory providing 13.29 GB RAM per core",
+    "No integrated local storage disks, necessitating external storage volumes",
+    "Zero GPU accelerators and zero complimentary public IPv4 addresses",
+    "Appropriate for large-scale in-memory databases, SAP HANA, and analytical caches"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

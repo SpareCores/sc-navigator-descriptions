@@ -1,22 +1,23 @@
 {
   "page": [
-    "Google Cloud Platform c4a-highmem-72-lssd is an arm64-based virtual server designed for memory-dense and I/O-intensive enterprise workloads. The instance is provisioned with 72 dedicated vCPUs operating on 64-bit ARM architecture without hardware multithreading. System memory is configured at 576 GB, maintaining an allocation ratio of 8.0 GB of RAM per vCPU, placing it within a memory-optimized operating profile.",
-    "Storage architecture features an integrated array composed of 16 local NVMe SSD drives that provide a cumulative capacity of 6,442 GB. This direct-attached NVMe configuration provides localized low-latency data access and sustained input/output operations directly on the host. Hardware GPU accelerators are not present on this machine type, and complimentary public IPv4 addresses are not included.",
-    "Because the server relies on an arm64 processor design, software workloads must be compatible with or compiled for ARM to execute natively. The dense allocation of 72 dedicated cores paired with substantial memory and multi-terabyte NVMe storage yields high resource density and operational efficiency for scaled computing tasks. This configuration aligns with in-memory caching engines, transactional relational or NoSQL database clusters, and low-latency data ingestion pipelines."
+    "Google Cloud Platform c4a-highmem-72-lssd is an Arm-based virtual machine configured for high-density memory and direct-attached storage requirements. Driven by the KVM hypervisor, the server provides 72 dedicated vCPUs utilizing the 64-bit arm64 architecture. The host allocates 576 GB of total system RAM, corresponding to an 8.0 GB memory-to-core ratio. This architecture excludes x86 vector or matrix extensions such as AVX-512 and AMX, relying instead on native Arm execution units for computational operations. GPU hardware accelerators are not included in this configuration.",
+    "Integrated local storage is a defining component of the c4a-highmem-72-lssd hardware layout, featuring 16 local NVMe SSD drives that provide a combined raw capacity of 6,442 GB. This direct-attached NVMe configuration offers low-latency, high-IOPS scratch and operational storage directly attached to the hypervisor, eliminating network transit latency associated with standard detached block volumes. The instance includes zero complimentary public IPv4 addresses, necessitating private networking or allocated gateway endpoints for external access.",
+    "Resource allocation on this instance balances heavy memory capacity with substantial high-speed local disk capacity. The Arm64 core design yields high power and resource efficiency for horizontally parallelized enterprise workloads, though workloads must be compiled for or compatible with AArch64 binaries. The instance configuration is structured for memory-intensive databases, low-latency caching tiers like distributed Redis, real-time analytics engines, and write-heavy operational datastores."
   ],
-  "description": "Google Cloud Platform c4a-highmem-72-lssd is a high-memory compute instance powered by an arm64 processor architecture. The configuration includes 72 dedicated vCPUs paired with 576 GB of system memory, delivering an allocation of 8.0 GB of RAM per vCPU. Storage architecture features 6,442 GB of direct-attached local NVMe SSD capacity across 16 drives, providing high-throughput local disk operations. The server does not include GPU accelerators or complimentary public IPv4 addresses. By leveraging arm64 architecture with dedicated core allocations, the platform provides resource density and consistent multi-threaded execution without multithreading contention. The combination of high RAM capacity, high core counts, and massive local NVMe disk arrays makes this instance well matched for in-memory databases, distributed caching layers, large-scale transactional workloads, and localized big data processing.",
-  "og_description": "Google Cloud Platform c4a-highmem-72-lssd provides 72 dedicated ARM64 vCPUs, 576 GB of system memory, and 6,442 GB of local NVMe SSD storage designed for memory-intensive applications and high-throughput databases.",
-  "meta_description": "Google Cloud Platform c4a-highmem-72-lssd is an ARM-based instance offering 72 vCPUs, 576 GB RAM, and 6,442 GB NVMe local SSD storage for data-intensive workloads.",
-  "tagline": "High-density ARM architecture combining seventy-two dedicated cores, extensive memory capacity, and integrated NVMe solid-state storage for enterprise database systems.",
+  "description": "Google Cloud Platform c4a-highmem-72-lssd is an Arm64 virtual machine featuring 72 dedicated vCPUs and 576 GB of RAM, deployed on the KVM hypervisor. Operating at a high memory density of 8.0 GB per vCPU, the server accommodates data sets requiring extensive memory footprints without demanding standard x86 instruction sets. Hardware storage is directly integrated, supplying 6,442 GB of high-speed local NVMe SSD storage distributed over 16 drives for rapid input and output operations. The instance operates without GPU accelerators and does not include complimentary public IPv4 networking. Delivering dense hardware capacity relative to its vCPU footprint, the instance is targeted at memory-intensive databases, large-scale distributed caching services, high-throughput log aggregation, and parallelized data analytics running natively on 64-bit Arm architecture.",
+  "og_description": "Google Cloud Platform c4a-highmem-72-lssd delivers 72 dedicated Arm64 vCPUs, 576 GB of system memory, and 6,442 GB across 16 local NVMe SSDs, engineered for high-throughput database systems and large-scale caching.",
+  "meta_description": "Google Cloud Platform c4a-highmem-72-lssd offers 72 dedicated Arm64 vCPUs, 576 GB RAM, and 6,442 GB of local NVMe SSD storage for memory and database workloads.",
+  "tagline": "High-capacity Arm64 compute featuring an eight-to-one memory ratio and extensive NVMe storage for memory-intensive caching and database workloads.",
   "bullet_points": [
-    "72 dedicated arm64 vCPUs with non-multithreaded core allocation",
-    "576 GB total system memory providing 8.0 GB RAM per vCPU",
-    "6,442 GB of direct-attached local NVMe SSD storage across 16 drives",
-    "Zero integrated graphics processors or GPU accelerators",
-    "Optimized for in-memory databases, large-scale caching, and high-I/O transactional workloads"
+    "72 dedicated vCPUs built on 64-bit Arm architecture",
+    "576 GB of system memory providing an 8 GB per vCPU ratio",
+    "6,442 GB of integrated local NVMe SSD storage across 16 drives",
+    "Zero integrated GPUs and zero complimentary public IPv4 addresses",
+    "Suited for in-memory databases, large-scale caching tiers, and I/O-intensive analytics"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "General Purpose"
   ]
 }

@@ -1,23 +1,24 @@
 {
   "page": [
-    "Google Cloud Platform c3d-highmem-90-lssd is a memory-optimized and storage-rich instance powered by the AMD EPYC 9B14 processor on the x86_64 architecture. The server provides 90 dedicated vCPUs mapped across 45 physical cores with multithreading enabled. The CPU configuration includes 32 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache, alongside support for instruction extensions such as AVX-512, AVX512 VNNI, and AVX512 BF16. System memory measures 720 GB, providing an 8:1 memory-to-vCPU ratio. Local storage is bundled as 3216 GB of NVMe SSD capacity across eight drives. There are no GPUs or complimentary public IPv4 addresses included.",
-    "Benchmark results demonstrate strong computational throughput and memory performance. The multi-core stress-ng benchmark recorded 129,175.86, placing it in the top 25 percent, while Geekbench multi-core reached 19,780.0. The instance achieved top 10 percent scores on PassMark overall CPU (87,474.24), extended instructions (115,257.04), and encryption (100,477.67), alongside top-tier results in software compilation with Clang (60,820.0) and ray tracing (91,776.0). Uncached memory read bandwidth delivered 217.31 GB/sec, supporting Redis operations at 118.1 million operations per second and static web throughput of 53.81 GB/sec. Large uncached write bandwidth was average at 77.28 GB/sec, as were single-core metrics.",
-    "With substantial RAM density and integrated high-speed local NVMe storage, this server offers efficient resource consolidation for I/O-heavy and memory-intensive applications. It is suited for in-memory databases, large-scale Redis caching tiers, distributed data processing, Clang build farms, and heavy database operations. Systems requiring continuous GPU acceleration or balanced read-write memory streams should evaluate instances with dedicated accelerators or alternative memory bus layouts."
+    "Google Cloud Platform c3d-highmem-90-lssd is an x86_64 instance type based on AMD EPYC 9B14 processors. It features 90 vCPUs backed by 45 dedicated physical cores with multithreading enabled, supported by 720.0 GB of memory (8.0 GB per core). Local high-speed storage is bundled directly into the configuration, supplying 3216 GB across NVMe SSD drives. Accelerators such as GPUs are not present, and the instance allocates zero complimentary public IPv4 addresses.",
+    "Benchmark outcomes demonstrate solid parallel computing capabilities across dense multi-threaded workflows. The instance recorded top-tier (top 10%) scores in the PassMark CPU overall suite (87474.24), PassMark encryption (100477.67), and Clang software compilation (60820.0). Geekbench multi-core performance (19780.0) and stress-ng multi-core execution (129175.86) remain in the top 25%. However, single-core processing sits largely within average thresholds, evidenced by a Geekbench single-core score of 1879.0 and single-threaded gzip compression of 27.58 GB/sec.",
+    "Memory throughput reaches 217.31 GB/sec for uncached 256MB read operations, while cached 16KB small block reads hit 6368.24 GB/sec. Uncached write bandwidth moderates to 77.28 GB/sec. The instance delivers high transaction processing, achieving 118.1 million operations per second on Redis SET tasks and 28922.72 on PassMark database benchmarks.",
+    "Given the 1:8 core-to-RAM allocation, bundled NVMe SSD capacity, and high multi-core scaling, the c3d-highmem-90-lssd is well aligned for large in-memory databases, dense caching deployments, software build clusters, and storage-heavy data processing pipelines requiring substantial local scratch space."
   ],
-  "description": "Google Cloud Platform c3d-highmem-90-lssd is a memory-optimized and storage-intensive instance equipped with 90 dedicated vCPUs from an AMD EPYC 9B14 processor on the x86_64 architecture across 45 physical cores. The instance features 720 GB of system memory, yielding an 8:1 memory-to-vCPU ratio, and includes 3216 GB of high-speed local NVMe SSD storage across eight drives. It does not include discrete GPUs. Benchmarks highlight upper-tier multi-threaded execution, with PassMark CPU score reaching 87,474.24, Clang compilation scoring 60,820.0, and Redis throughput exceeding 118 million operations per second. Memory read bandwidth reaches 217.31 GB/sec for uncached blocks, though uncached write speeds are moderate at 77.28 GB/sec. This configuration provides a consolidated platform for memory-resident workloads, in-memory databases, large-scale ETL pipelines, and high-concurrency transactional database environments.",
-  "og_description": "Google Cloud Platform c3d-highmem-90-lssd features 90 AMD EPYC vCPUs, 720 GB of memory, and 3216 GB of local NVMe SSD storage, delivering top-tier multi-core execution for memory-bound workloads.",
-  "meta_description": "Google Cloud Platform c3d-highmem-90-lssd offers 90 vCPUs, 720 GB RAM, and 3216 GB NVMe SSD storage for memory-intensive enterprise database workloads.",
-  "tagline": "High-density AMD EPYC architecture delivering 720 GB memory and 3.2 TB local NVMe storage for enterprise in-memory workloads.",
+  "description": "Google Cloud Platform c3d-highmem-90-lssd is a memory-optimized and storage-rich x86_64 server driven by AMD EPYC 9B14 processors. It is configured with 90 vCPUs across 45 physical cores, 720.0 GB of RAM, and 3216 GB of local NVMe SSD storage, with no integrated GPUs. Multithreaded computational tests show top-tier metrics in PassMark CPU tests and Clang compilation, alongside strong results in stress-ng multi-core loads and large-block read operations. Write bandwidth and single-core execution sit closer to benchmark averages. Featuring an 8:1 memory-to-vCPU ratio alongside low-latency local NVMe arrays, this configuration is well-structured for memory-intensive enterprise databases, fast Redis caching tiers, large-scale build farms, and parallelized data ingestion workloads.",
+  "og_description": "Google Cloud Platform c3d-highmem-90-lssd provides 90 vCPUs via AMD EPYC 9B14 processors, 720 GB RAM, and 3216 GB local NVMe SSD storage for memory-intensive enterprise workloads.",
+  "meta_description": "Google Cloud Platform c3d-highmem-90-lssd features 90 vCPUs on AMD EPYC 9B14, 720 GB RAM, and 3216 GB local NVMe SSD storage for high-memory databases.",
+  "tagline": "High-density memory footprint paired with 90 AMD EPYC vCPUs and bundled NVMe SSD storage for memory-intensive caching and database engines.",
   "bullet_points": [
-    "90 dedicated vCPUs powered by AMD EPYC 9B14 on x86_64 architecture",
-    "720 GB system RAM providing an 8:1 memory-to-vCPU allocation ratio",
-    "3216 GB integrated NVMe SSD storage across 8 local drives",
-    "Top-tier performance in PassMark CPU, encryption, and Clang compilation",
-    "Well suited for in-memory databases, caching tiers, and large data processing"
+    "90 vCPUs powered by AMD EPYC 9B14 processors with 45 physical cores",
+    "720.0 GB RAM providing an 8.0 GB per-vCPU memory allocation",
+    "3216 GB high-speed integrated local NVMe SSD storage",
+    "Strong multi-threaded performance with top 10% ratings in PassMark CPU and Clang compilation",
+    "Engineered for in-memory databases, Redis deployments, build systems, and big data processing"
   ],
   "categories": [
     "Memory Optimized",
     "Storage & Database",
-    "General Purpose"
+    "Compute Optimized"
   ]
 }

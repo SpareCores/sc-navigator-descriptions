@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform n4d-highcpu-80 is an x86_64 architecture compute instance featuring 80 dedicated virtual CPUs and 160 GB of system memory. Engineered for compute-focused requirements within the general infrastructure family, the instance maintains a consistent 1:2 vCPU-to-RAM ratio, which provides 2.0 GB of system memory per vCPU.",
-    "Hardware provisioning does not include local NVMe or ephemeral SSD storage, requiring all persistent storage and root filesystem mounts to be hosted on network-attached block volumes. The instance includes 0 discrete GPU accelerators and allocates no complimentary public IPv4 addresses, requiring standard cloud networking mechanisms for external connectivity.",
-    "By delivering a high concentration of dedicated execution threads without excess memory overhead, the n4d-highcpu-80 configuration exhibits high resource efficiency for tasks bounded by CPU availability rather than memory capacity. The server type is well aligned for distributed continuous integration runners, parallel software compilation, batch processing, video transcode operations, and multi-threaded analytical compute engines."
+    "Google Cloud Platform n4d-highcpu-80 is an x86_64 virtual machine instance deployed on the KVM hypervisor. The system allocates 80 dedicated virtual CPUs paired with 160 GB of total RAM, creating a compute-heavy 1:2 ratio of 2.0 GB of memory per core. This hardware profile is oriented toward workloads requiring substantial processor density without the higher memory footprint found in balanced or memory-intensive instance classes.",
+    "Hardware capabilities include dedicated vCPU allocation without integrated GPU accelerators. The instance provides no bundled local storage volumes, necessitating external persistent disks or network-attached storage for operating systems and workload data. Additionally, no complimentary public IPv4 addresses are assigned directly to the instance, requiring network configuration through cloud gateways or ephemeral addresses.",
+    "By limiting system memory to 2.0 GB per vCPU, the instance offers qualitative cost efficiency for execution pipelines that do not demand expansive in-memory cache capacity. Workloads that align with this profile include parallel software compilation, distributed compute workers, continuous integration agents, video processing, and CPU-bound batch tasks."
   ],
-  "description": "Google Cloud Platform n4d-highcpu-80 is an x86_64 architecture virtual machine provisioned with 80 dedicated virtual CPU cores and 160 GB of system memory. Structured with a 1:2 compute-to-RAM ratio that delivers 2.0 GB of memory per core, the configuration prioritizes high thread counts over deep memory allocations. The instance includes no attached GPU coprocessors and contains no bundled local solid-state storage, directing all filesystem and storage operations across network-attached persistent storage services. Public IPv4 connectivity requires user-provisioned network resources, as complimentary addresses are omitted. The dense vCPU architecture offers qualitative resource efficiency for parallel execution models that do not demand extensive RAM pools or hardware acceleration. This machine type serves compute-heavy tasks including parallel software builds, batch computation pipelines, continuous integration workloads, and data compression workflows.",
-  "og_description": "Google Cloud Platform n4d-highcpu-80 is an x86_64 cloud server offering 80 dedicated vCPUs, 160 GB RAM, and a 1:2 compute-to-memory allocation designed for multi-threaded, CPU-intensive computing workloads.",
-  "meta_description": "Google Cloud Platform n4d-highcpu-80 provides 80 dedicated x86_64 vCPUs and 160 GB memory tailored for compute-heavy batch processing and parallel builds.",
-  "tagline": "A high-density compute configuration featuring eighty dedicated x86_64 vCPUs and balanced two-to-one memory distribution for parallel execution environments and batch workloads.",
+  "description": "Google Cloud Platform n4d-highcpu-80 is an x86_64 compute-oriented virtual machine operating on the KVM hypervisor. The instance provides 80 dedicated vCPUs accompanied by 160 GB of system memory, delivering a 1:2 vCPU-to-RAM ratio of 2.0 GB per core. The configuration includes zero dedicated GPU accelerators and provides no onboard local storage, requiring network-attached block volumes for persistent disk storage. Because memory allocation is constrained relative to core count, resource efficiency is maintained by avoiding unutilized RAM overhead in CPU-bound environments. The n4d-highcpu-80 instance suits high-throughput batch processing, parallel software compilation, continuous integration and build testing, distributed data transformation, and compute-focused engineering simulations.",
+  "og_description": "Google Cloud Platform n4d-highcpu-80 is a compute-focused instance featuring 80 dedicated x86_64 vCPUs and 160 GB of RAM. Designed without local disks or GPUs, it suits dense parallel computing and batch workloads.",
+  "meta_description": "Google Cloud Platform n4d-highcpu-80 is an x86_64 instance offering 80 dedicated vCPUs and 160 GB of RAM for compute-intensive batch processing workloads.",
+  "tagline": "A dedicated 80-core compute-focused virtual machine engineered for high-throughput batch execution and parallel processing workloads requiring a compact memory footprint.",
   "bullet_points": [
-    "80 dedicated x86_64 virtual CPU cores",
-    "160 GB system memory (2.0 GB allocation per vCPU)",
-    "No integrated GPUs or local scratch storage bundled",
-    "Requires external network storage for filesystem persistence",
-    "Suited for CI/CD runners, batch processing, and parallel compilation"
+    "80 dedicated x86_64 vCPUs via KVM hypervisor",
+    "160 GB system memory providing 2.0 GB per core",
+    "No bundled local storage or integrated GPU hardware",
+    "Lean memory-to-core ratio targeting CPU-bound efficiency",
+    "Suited for parallel builds, batch tasks, and CI/CD pipelines"
   ],
   "categories": [
     "Compute Optimized",

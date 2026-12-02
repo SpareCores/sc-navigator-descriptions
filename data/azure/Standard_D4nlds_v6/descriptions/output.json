@@ -1,25 +1,24 @@
 {
   "page": [
-    "Microsoft Azure D4nlds_v6 is a network-optimized, low-memory virtual machine belonging to the Dnldv6 family. Built on an x86_64 Intel processor architecture, the instance provides 4 dedicated virtual CPUs paired with 8.0 GB of system memory, establishing a 1:2 vCPU-to-RAM ratio of 2.0 GB per core. Virtualization is managed via the Microsoft Hyper-V hypervisor. The instance does not include graphical accelerators, allocating all system resources toward direct host execution.",
-    "A key hardware element is the inclusion of a 236 GB local NVMe SSD, providing low-latency ephemeral scratch space alongside support for Azure Premium Storage. Networking features are optimized for throughput-intensive requirements, though the configuration omits complimentary public IPv4 addresses, requiring auxiliary networking services when external ingress is necessary.",
-    "The 1:2 vCPU-to-memory configuration delivers qualitative cost efficiency for processing scenarios that do not demand extensive RAM footprints. Compared to standard 1:4 general-purpose instances, this setup avoids allocating underutilized memory, lowering expenditure per compute unit. The primary operational tradeoff is the tight 8.0 GB memory ceiling, which limits usage for large in-memory caching or deep virtualization layers.",
-    "Workloads well aligned with the D4nlds_v6 include network appliances, dedicated web serving nodes, distributed compute worker nodes, continuous integration pipelines, and stateless microservices requiring fast local disk caching."
+    "Microsoft Azure D4nlds_v6 is an x86_64 virtual machine instance within the Dnldv6 series, operating on the Hyper-V hypervisor. The instance is powered by an Intel processor featuring 4 dedicated vCPUs paired with 8.0 GB of system memory, yielding a 1:2 vCPU-to-memory allocation of 2.0 GB per vCPU. Hardware acceleration is absent, with zero GPUs provisioned on this configuration.",
+    "Local ephemeral storage is provided via an integrated 236 GB NVMe SSD, alongside compatibility for Azure Premium Storage. The architectural design emphasizes networking throughput and high local storage I/O, though system memory remains constrained relative to standard general-purpose profiles.",
+    "By adopting a 1:2 compute-to-memory ratio, this instance targets workloads where raw CPU cycles and fast scratch storage take priority over expansive memory footprints. The compact memory allocation requires careful operational overhead management, ensuring workloads avoid out-of-memory states.",
+    "Appropriate deployments for the Microsoft Azure D4nlds_v6 include network-focused microservices, CI/CD automated build nodes, edge proxies, compute-driven batch processing tasks, and stateless web application servers utilizing local SSD storage for intermediate caching."
   ],
-  "description": "Microsoft Azure D4nlds_v6 is an x86_64 Intel-based virtual machine configured with 4 dedicated vCPUs and 8.0 GB of memory, yielding a compute-dense 2.0 GB per vCPU allocation. Part of the network-optimized Dnldv6 series, it integrates 236 GB of high-speed local NVMe SSD storage and supports Azure Premium Storage, with no bundled GPUs. Virtualized through Microsoft Hyper-V, the instance is engineered to reduce infrastructure costs for workloads that demand dedicated compute and network throughput without the overhead of surplus memory. The lean 1:2 vCPU-to-RAM ratio provides strong cost efficiency for CPU-centric tasks, while the constrained memory capacity represents a tradeoff against memory-heavy applications. The D4nlds_v6 is well suited for network appliances, containerized application nodes, build runners, and stateless processing jobs relying on fast ephemeral disk access.",
-  "og_description": "Microsoft Azure D4nlds_v6 is a network-optimized server offering 4 dedicated x86_64 Intel vCPUs, 8.0 GB RAM, and a bundled 236 GB local NVMe SSD for compute-driven, disk-intensive workloads.",
-  "meta_description": "Microsoft Azure D4nlds_v6 features 4 dedicated Intel vCPUs, 8.0 GB RAM, and a 236 GB local NVMe SSD designed for network-optimized cloud workloads.",
-  "tagline": "A network-optimized four-vCPU cloud server with lean memory allocation and dedicated fast NVMe local storage for efficient compute operations.",
+  "description": "Microsoft Azure D4nlds_v6 is a compute-focused x86_64 virtual machine featuring 4 dedicated Intel vCPUs and 8.0 GB of RAM, resulting in a lean 2.0 GB of memory per core. Operating on the Hyper-V hypervisor, this instance excludes discrete GPU hardware while integrating 236 GB of high-speed local NVMe SSD storage and offering compatibility with Premium Storage. The server combines dedicated execution resources with network-optimized capabilities and rapid local disk access, trading large RAM capacity for efficient compute density. This profile provides effective resource allocation for tasks that require direct processing throughput and fast scratch disk I/O without incurring the memory footprint of traditional general-purpose configurations. The D4nlds_v6 is well matched for network-intensive services, continuous integration build jobs, intermediate caching layers, stateless web hosting, and discrete batch computing workloads.",
+  "og_description": "Microsoft Azure D4nlds_v6 is a virtual machine featuring 4 dedicated Intel vCPUs, 8.0 GB RAM, and a fast 236 GB NVMe SSD local drive, engineered for compute and network-intensive tasks.",
+  "meta_description": "Microsoft Azure D4nlds_v6 offers 4 dedicated Intel vCPUs, 8.0 GB RAM, and a 236 GB NVMe SSD local disk on Hyper-V for compute-oriented cloud workloads.",
+  "tagline": "A network-focused compute instance combining dedicated Intel processing with integrated NVMe SSD scratch storage and a lean memory architecture.",
   "bullet_points": [
-    "4 dedicated x86_64 Intel vCPUs running on Microsoft Hyper-V",
-    "8.0 GB total system RAM (2.0 GB per virtual CPU)",
-    "Bundled 236 GB local NVMe SSD ephemeral storage",
-    "Azure Premium Storage capable architecture",
-    "Cost-efficient configuration for compute-intensive and network-oriented tasks",
-    "Suited for network proxies, CI/CD workers, and stateless microservices"
+    "4 dedicated Intel x86_64 vCPUs on Hyper-V virtualization",
+    "8.0 GB system RAM providing a compact 1:2 vCPU-to-memory ratio",
+    "236 GB integrated local NVMe SSD storage",
+    "Premium Storage capable with network-optimized architecture",
+    "Targeted for CI/CD builds, network proxies, and stateless batch computing"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

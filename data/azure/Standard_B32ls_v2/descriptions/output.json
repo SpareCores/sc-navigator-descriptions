@@ -1,25 +1,24 @@
 {
   "page": [
-    "Microsoft Azure B32ls_v2 is a burstable virtual machine belonging to the Bsv2 series. The instance is powered by an x86_64 Intel Xeon 8370C processor running at a base clock frequency of 2.8 GHz under the Microsoft Hyper-V hypervisor. It provides 32 vCPUs mapped across 16 physical cores with simultaneous multithreading enabled. The CPU supports vector and cryptography instructions including AVX-512, AVX-512 VNNI, VAES, and SHA-NI, paired with 48 MB of L3 cache.",
-    "Memory capacity is configured at 64.0 GB of RAM, yielding an allocation of 2.0 GB per vCPU. This low memory-to-vCPU ratio aligns with compute-leaning burstable architectures. The instance contains no local ephemeral storage, requiring remote Azure storage options for persistence and operating system disks. Hardware accelerators are absent, with zero GPUs present. Benchmarked uncached memory bandwidth reaches 142.03 GB/sec for large-block reads and 66.03 GB/sec for writes.",
-    "Benchmark results demonstrate consistent mid-tier performance across general compute suites, scoring 1634.0 in Geekbench single-core and 13883.0 in multi-core evaluations. Stress-ng scores show 1899.38 in single-core and 31040.35 in multi-core metrics. In real-world simulation tasks, it handles static web serving at 33.06 GB/sec and manages 32.15 million Redis SET operations per second. While small-scale LLM generation (135M model) performs strongly at 292.79 tokens per second, large models such as 70B demonstrate weak throughput at 6.5 tokens per second during prompt ingestion.",
-    "Given its burstable CPU credit allocation and low memory footprint, the instance offers cost-efficient scaling for intermittent processing rather than continuous sustained load. Best-fit deployments include batch compilation pipelines, bursty application servers, CI/CD runners, and variable-traffic web services that do not require dense RAM footprints or onboard NVMe storage."
+    "Microsoft Azure B32ls_v2 is a burstable virtual machine belonging to the Bsv2 family, configured with a low-memory ratio for workloads that require high thread counts without extensive memory overhead. Running on the Hyper-V hypervisor, the instance provides 32 vCPUs and 16 physical cores powered by an Intel Xeon 8370C processor running at a base clock speed of 2.8 GHz. The underlying x86_64 architecture incorporates 48 KB of L1d cache, 1 MB of L2 cache, and 48 MB of L3 cache, alongside hardware support for AVX, AVX-512, AVX512_VNNI, and cryptographic acceleration through AES and SHA_NI.",
+    "The instance is provisioned with 64.0 GB of system memory, providing an allocation of 2.0 GB of RAM per vCPU. It does not include dedicated graphics processing units or bundled local storage, requiring the attachment of remote managed storage volumes for persistent data. In synthetic testing, memory bandwidth achieves 142.03 GB/sec for large uncached reads and 66.03 GB/sec for uncached writes, complementing a PassMark memory score of 2719.62.",
+    "Benchmark evaluations position the B32ls_v2 solidly within the mid-tier performance band across general compute metrics. It achieved a Geekbench multi-core score of 13883.0 and a PassMark CPU score of 36737.19, with stress-ng recording 31040.35 in multi-core throughput. While small-scale execution demonstrates strong results in lightweight tasks such as 135M-parameter LLM text generation at 292.79 tokens per second, larger workloads like 70B model prompt processing decline into the lower performance quartile at 6.5 tokens per second due to memory density and burstable CPU limits.",
+    "From an architectural standpoint, the B32ls_v2 delivers cost-efficient scaling for compute-heavy parallel workloads that operate in intermittent cycles. The lower RAM-to-vCPU ratio offers an economical footprint for services that do not justify standard general-purpose memory allocations. Consequently, this server profile fits build servers, CI/CD compilation pipelines, batch processing queues, static web serving nodes, and intermediate caching layers like Redis."
   ],
-  "description": "Microsoft Azure B32ls_v2 is a burstable virtual machine from the Bsv2 series, engineered for variable-demand workloads requiring high thread counts with low memory overhead. Driven by an Intel Xeon 8370C processor clocked at 2.8 GHz, it supplies 32 vCPUs across 16 physical cores, supported by 48 MB of L3 cache and AVX-512 instruction support. The system delivers 64.0 GB of RAM, maintaining a 2.0 GB per vCPU density, and operates without bundled local storage or GPU accelerators. Synthetic benchmarks reflect standard mid-range compute capabilities, recording 13883.0 in Geekbench multi-core and 31040.35 in stress-ng multi-core testing. Data handling demonstrates 32.15 million Redis SET operations per second and 33.06 GB/sec in static web serving. The instance presents a cost-effective platform for intermittent workloads, continuous integration workers, code compilation, and bursty web application tiers.",
-  "og_description": "Microsoft Azure B32ls_v2 is a burstable virtual machine offering 32 vCPUs on an Intel Xeon 8370C processor, 64 GB RAM, and Hyper-V virtualization for variable compute workloads without local storage.",
-  "meta_description": "Microsoft Azure B32ls_v2 features 32 burstable vCPUs, an Intel Xeon 8370C processor, 64 GB RAM, and premium storage compatibility for bursty workloads.",
-  "tagline": "A high-core-count burstable virtual machine with balanced memory allocation designed for non-continuous compute tasks, compilation queues, and scalable microservices.",
+  "description": "Microsoft Azure B32ls_v2 is a burstable virtual machine equipped with 32 vCPUs and 16 physical cores based on the 2.8 GHz Intel Xeon 8370C processor. Built on the x86_64 architecture with AVX-512 instruction support, it provides 64.0 GB of RAM, yielding a lean 2.0 GB per vCPU allocation. The instance features no integrated local storage or GPUs, relying on network-attached storage. Benchmark testing shows average multi-core CPU capacity, yielding a PassMark CPU score of 36737.19 and a Geekbench multi-core score of 13883.0, alongside 33.06 GB/sec in static web serving throughput and 32.15 million operations per second in Redis SET tests. The low-memory configuration offers a cost-effective design for bursty, thread-dense workloads including CI/CD compilation, batch jobs, and distributed microservices.",
+  "og_description": "Microsoft Azure B32ls_v2 is a burstable VM providing 32 vCPUs on an Intel Xeon 8370C processor, 64 GB RAM, and no local storage, tailored for intermittent, thread-dense parallel workloads.",
+  "meta_description": "Microsoft Azure B32ls_v2 features 32 burstable vCPUs on an Intel Xeon 8370C processor, 64 GB RAM, and no bundled storage for compute-dense workloads.",
+  "tagline": "Burstable 32-vCPU architecture with lean memory density, delivering cost-efficient compute capacity for non-continuous, thread-parallel execution.",
   "bullet_points": [
-    "32 burstable vCPUs across 16 Intel Xeon 8370C physical cores at 2.8 GHz",
-    "64.0 GB total system memory providing 2.0 GB RAM per vCPU",
-    "Hardware vector processing with AVX-512 and AVX-512 VNNI support",
-    "No integrated local storage, requiring remote network-attached disks",
-    "Throughput of 32.15 million Redis SET operations per second",
-    "Optimized for CI/CD build nodes, batch processing, and bursty web servers"
+    "32 burstable vCPUs driven by a 2.8 GHz Intel Xeon 8370C processor",
+    "64.0 GB RAM providing a compact 2.0 GB memory-per-core ratio",
+    "Hardware vector and cryptographic instruction support including AVX-512 and AES",
+    "No integrated local disk or GPU accelerators, using remote storage",
+    "Best fit for CI/CD compilation pipelines, batch processors, and web caching"
   ],
   "categories": [
     "Burstable & Budget",
-    "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

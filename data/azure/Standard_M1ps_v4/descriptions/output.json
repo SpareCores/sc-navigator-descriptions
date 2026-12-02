@@ -1,20 +1,21 @@
 {
   "page": [
-    "Microsoft Azure M1ps_v4 is a memory-optimized virtual machine instance powered by an arm64-based architecture. Built on the Microsoft Hyper-V hypervisor, this instance provides a dedicated single vCPU paired with 16.0 GB of system memory, establishing a generous 1:16 CPU-to-memory ratio designed for memory-intensive workloads that require modest compute capabilities.",
-    "Hardware specifications highlight an ARM processor without integrated GPUs or local instance storage. Storage relies exclusively on remote attached volumes, with native support for Premium Storage tiers. Compute allocation remains fully dedicated, preventing noisy neighbor contention on the single core, although it lacks x86-specific instruction sets such as AVX or AMX vector extensions.",
-    "From a cost-efficiency standpoint, the ARM-based profile provides a dense allocation of memory per core, avoiding the higher resource costs typically tied to multi-core deployments when only RAM footprint is required. Tradeoffs include reliance on network-attached block storage and limited single-threaded processing capacity, making it unsuitable for highly parallelized or compute-bound pipelines.",
-    "The M1ps_v4 instance is targeted at workloads prioritizing large memory footprints over heavy processing, such as small-to-medium in-memory caches, lightweight database engines, proxy caching layers, and ARM-compatible background data buffering services."
+    "Microsoft Azure M1ps_v4 is an ARM-based virtual machine within the memory-optimized Mpsv4 family, operating on the Hyper-V hypervisor. The server features 1 dedicated vCPU built on the arm64 architecture along with 16.0 GB of system memory, producing a 1:16 core-to-memory ratio designed for RAM-dense requirements.",
+    "The instance does not include integrated local disk storage, requiring external block storage for data persistence, though it maintains full support for Premium Storage tiers. Hardware acceleration is absent, with zero GPUs included in the configuration. Networking configurations do not provide complimentary public IPv4 addresses.",
+    "From an efficiency standpoint, the hardware profile delivers high memory density relative to compute capacity, making it a cost-conscious choice for services constrained by working memory rather than CPU throughput. The primary architectural tradeoff is the single dedicated vCPU, which limits parallel thread execution, throughput scaling, and CPU-intensive processing.",
+    "The M1ps_v4 is best suited for workloads requiring a substantial memory footprint with minimal compute overhead. Recommended use cases include small in-memory key-value databases, low-throughput caching services, message buffering layers, and memory-dependent background workers compiled for 64-bit ARM environments."
   ],
-  "description": "Microsoft Azure M1ps_v4 is a memory-optimized virtual machine featuring a dedicated 1-vCPU configuration built on an arm64 processor architecture and managed by Microsoft Hyper-V. The system provides 16.0 GB of RAM, offering a high 1:16 compute-to-memory ratio intended for low-concurrency applications that demand substantial memory buffers. The instance includes no local ephemeral storage, utilizing remote block storage with Premium Storage capabilities instead, and operates without hardware GPU accelerators. With its dedicated core execution model and ARM power profile, the M1ps_v4 offers an economical infrastructure option for hosting memory-heavy software components without paying for surplus compute cores. It is suited for lightweight database tasks, distributed memory caching nodes, and basic message queuing services adapted for ARM environments.",
-  "og_description": "Microsoft Azure M1ps_v4 is an arm64 memory-optimized virtual machine featuring 1 dedicated vCPU, 16.0 GB of RAM, and Premium Storage capability for lightweight, memory-centric deployments.",
-  "meta_description": "Microsoft Azure M1ps_v4 features 1 dedicated arm64 vCPU and 16.0 GB RAM for memory-intensive workloads utilizing network-attached Premium Storage.",
-  "tagline": "ARM64 memory-optimized architecture providing sixteen gigabytes of dedicated memory per virtual processor for memory-bound services without extra compute overhead.",
+  "description": "Microsoft Azure M1ps_v4 is a memory-optimized cloud virtual machine utilizing the arm64 processor architecture managed under the Hyper-V hypervisor. The instance configuration features 1 dedicated vCPU paired with 16.0 GB of system memory, establishing a high 1:16 vCPU-to-memory distribution. It provides no local disk storage, operating strictly with remote storage architectures while maintaining support for Azure Premium Storage disks. Hardware accelerators are not present, offering zero GPUs, and the deployment includes zero complimentary public IPv4 addresses. Because of its single-core compute allocation coupled with an expansive memory baseline, the instance delivers qualitative cost efficiency for systems where memory footprint requirements outpace CPU throughput demands. The absence of multi-core parallelization makes it unsuitable for compute-intensive pipelines. Appropriate workload targets include low-throughput in-memory databases, lightweight caching tiers, intermediate message buffering services, and small data-processing workers optimized for 64-bit ARM architectures.",
+  "og_description": "Microsoft Azure M1ps_v4 is an ARM64-based memory-optimized instance featuring 1 dedicated vCPU and 16.0 GB of RAM. Supporting Premium Storage with no local disks, it fits small in-memory workloads.",
+  "meta_description": "Microsoft Azure M1ps_v4 is a memory-optimized ARM64 virtual machine offering 1 dedicated vCPU, 16.0 GB of RAM, and Premium Storage capability.",
+  "tagline": "An ARM64 memory-optimized virtual machine pairing one dedicated core with sixteen gigabytes of RAM for low-compute, memory-heavy workloads.",
   "bullet_points": [
-    "Dedicated 1 vCPU arm64 processor design",
-    "16.0 GB total system memory (1:16 vCPU-to-RAM ratio)",
-    "No local disk, designed for remote Azure Premium Storage",
-    "Zero GPU acceleration for lean memory hosting",
-    "Suited for in-memory caches, small databases, and buffer services"
+    "1 dedicated vCPU using 64-bit ARM architecture",
+    "16.0 GB system memory providing a 1:16 core-to-RAM ratio",
+    "No integrated local storage; Premium Storage compatible",
+    "Zero GPU accelerators present",
+    "Hyper-V virtualized infrastructure with no complimentary public IPv4",
+    "Targeted at memory-heavy, low-concurrency ARM64 services"
   ],
   "categories": [
     "Memory Optimized"

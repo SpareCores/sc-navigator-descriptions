@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform c4d-highmem-4 is an x86_64 virtual machine featuring 4 dedicated vCPUs and 31.0 GB of system memory. Operating with an allocation of 7.75 GB of RAM per vCPU, this instance provides a high memory-to-core ratio within its family. Hardware acceleration is absent, with zero GPUs allocated to the machine.",
-    "Storage on the c4d-highmem-4 instance relies entirely on external network-attached volumes, as no local physical storage is bundled. In addition, the instance includes zero complimentary public IPv4 addresses, requiring cloud NAT or separately provisioned external IP addresses for public internet access. From a cost-efficiency perspective, the architecture permits applications with high memory footprints to run without paying for unneeded vCPUs.",
-    "Given its hardware specifications, the c4d-highmem-4 instance is structured for memory-intensive workloads that operate effectively on a modest core count. Common operational use cases include in-memory key-value caching layers, moderate-scale relational databases, data transformation pipelines, and enterprise application backends."
+    "Google Cloud Platform c4d-highmem-4 is a virtual machine running on the KVM hypervisor on the x86_64 architecture. The server is configured with 4 dedicated vCPUs and 31.0 GB of system memory, providing an allocation of 7.75 GB of RAM per vCPU. The instance does not include bundled local disk storage or hardware accelerators, requiring external network-attached volumes for persistent data storage. Complimentary public IPv4 addresses are not included.",
+    "With a memory-to-core ratio close to 1:8, the c4d-highmem-4 prioritizes RAM capacity over dense compute allocation. The dedicated core assignment avoids noisy-neighbor CPU throttling, maintaining predictable execution performance. The lack of integrated local NVMe storage means storage throughput and latency depend on the attached persistent disk configuration. From a cost-efficiency perspective, this profile prevents over-provisioning compute resources when hosting applications that are primarily constrained by working memory rather than raw CPU cycles.",
+    "This instance configuration is targeted at mid-sized workloads requiring elevated memory footprints without heavy parallel processing demands. Typical use cases include distributed caching layers, relational database servers, stream processing workers, and memory-heavy ETL operations."
   ],
-  "description": "Google Cloud Platform c4d-highmem-4 is an x86_64 compute instance designed for memory-intensive general workloads. Equipped with 4 dedicated vCPUs and 31.0 GB of RAM, the system delivers an elevated memory ratio of 7.75 GB per vCPU. The instance contains no integrated GPUs and includes no local physical storage, requiring network-attached persistent storage for operating system and data requirements. Furthermore, complimentary public IPv4 addressing is not included. With its dedicated core execution model and substantial memory allocation relative to processing cores, c4d-highmem-4 offers balanced cost efficiency for tasks requiring considerable memory headroom without excessive vCPU provisioning. This profile fits memory-bound applications, including in-memory datastores, relational databases, data preprocessing jobs, and enterprise business services.",
-  "og_description": "Google Cloud Platform c4d-highmem-4 features 4 dedicated x86_64 vCPUs and 31 GB of RAM. Designed without local disks or GPUs, it suits in-memory caching and relational databases.",
-  "meta_description": "Google Cloud Platform c4d-highmem-4 is an x86_64 instance offering 4 dedicated vCPUs, 31 GB of RAM, no local storage, and zero GPUs for memory-focused tasks.",
-  "tagline": "Dedicated quad-core x86 compute configuration delivering high memory density for in-memory databases, caching systems, and analytics processing pipelines.",
+  "description": "Google Cloud Platform c4d-highmem-4 is an x86_64 virtual machine instance configured with 4 dedicated vCPUs and 31.0 GB of RAM, running on KVM hypervisors. Delivering 7.75 GB of memory per core, this configuration targets environments requiring high RAM allocations relative to compute capacity. The server includes no bundled local disk storage, relying on external network-attached storage systems for persistent volumes, and operates without discrete GPU accelerators or complimentary public IPv4 addresses. The dedicated vCPU model ensures steady processing throughput without the contention typical of shared-core options. By providing an expanded memory-to-core ratio, c4d-highmem-4 provides resource efficiency for workloads that require large active memory sets without necessitating excessive core counts. The machine type is suitable for in-memory caching systems, intermediate data manipulation, and relational databases.",
+  "og_description": "Google Cloud Platform c4d-highmem-4 is a virtual machine featuring 4 dedicated x86_64 vCPUs and 31 GB of RAM. It delivers a high memory-to-core ratio suited for in-memory caches, data processing, and relational databases.",
+  "meta_description": "Google Cloud Platform c4d-highmem-4 is a virtual machine offering 4 dedicated x86_64 vCPUs and 31 GB of RAM for memory-intensive enterprise workloads.",
+  "tagline": "Dedicated four-core compute paired with high-capacity system memory for running memory-intensive enterprise applications and mid-sized in-memory databases.",
   "bullet_points": [
-    "4 dedicated x86_64 vCPUs",
-    "31.0 GB total RAM yielding 7.75 GB per core",
-    "No bundled local storage, relying on network-attached disks",
-    "Zero GPU accelerators included",
-    "Best fit for in-memory caches, relational databases, and ETL workloads"
+    "4 dedicated x86_64 vCPUs virtualized via KVM",
+    "31.0 GB total RAM providing 7.75 GB memory per core",
+    "Zero bundled local disk storage requiring external block storage",
+    "No integrated GPUs and no complimentary public IPv4 addresses",
+    "Tailored for in-memory caches, relational databases, and ETL workloads"
   ],
   "categories": [
     "Memory Optimized",

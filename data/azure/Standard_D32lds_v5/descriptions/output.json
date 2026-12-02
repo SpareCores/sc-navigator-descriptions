@@ -1,23 +1,24 @@
 {
   "page": [
-    "Microsoft Azure D32lds_v5 is an x86_64 virtual machine based on the Microsoft Hyper-V hypervisor. The instance is powered by a dedicated Intel Xeon 8370C processor operating at 2.8 GHz, featuring 16 physical cores and 32 vCPUs via multithreading. It provides 48 KB of L1 data cache, 1 MB of L2 cache, and 48 MB of L3 cache per core cluster, alongside hardware support for AVX-512 vector extensions and SHA/AES cryptographic operations. The system is provisioned with 64 GB of RAM, establishing a 1:2 vCPU-to-memory ratio, and includes 1288 GB of integrated local SSD storage without dedicated GPUs.",
-    "Performance across synthetic and application benchmarks places the instance primarily within the median industry range, with select compute proficiencies. It delivers solid performance in multi-core tasks, achieving 31059.34 in stress-ng and 14190 in Geekbench multi-core. Image processing evaluates in the top 25 percent of tested systems, while small-model LLM text generation reaches 300.04 tokens per second. In contrast, massive model evaluation displays strict bottlenecks, dropping to 2.29 tokens per second on 70B parameter models due to the absence of dedicated accelerators and limited memory density.",
-    "The 1:2 memory configuration makes the D32lds_v5 an efficient design for compute-bound tasks that do not justify the resource overhead of traditional 1:4 memory profiles. The bundled 1288 GB local solid-state drive provides low-latency temporary scratch space for disk-intensive operations. Optimal deployments include compilation pipelines, batch media processing, distributed test runners, static web serving clusters, and containerized microservices requiring direct fast local caching."
+    "Microsoft Azure D32lds_v5 is an x86_64 compute-oriented virtual machine configured from the low-memory branch of the general-purpose D-series. It provides 32 dedicated vCPUs derived from 16 physical cores on a 2.8 GHz Intel Xeon 8370C processor with hyper-threading enabled. Memory capacity is allocated at 64.0 GB, establishing a 1:2 vCPU-to-RAM ratio with 2.0 GB of memory per core. The instance is bundled with 1288 GB of local SSD temporary storage and includes support for Azure Premium Storage, with zero complimentary public IPv4 addresses assigned by default.",
+    "The underlying Intel processor incorporates 48 MB of L3 cache alongside instruction set extensions including AVX-512 with VNNI, VAES, and SHA-NI cryptographic acceleration. Benchmark results reflect consistent mid-tier performance across synthetic CPU and memory metrics, recording a Geekbench multi-core score of 14,190.0, a PassMark CPU score of 36,820.34, and memory write bandwidth of 65.75 GB/sec on uncached 256 MB blocks. High-throughput tasks display localized efficiency, with Geekbench image processing reaching 13,882.0 points and small-model LLM generation reaching 300.04 tokens per second.",
+    "The 1:2 memory-to-core ratio delivers favorable cost efficiency for compute-heavy applications that do not require standard 1:4 enterprise RAM density. The included 1288 GB local SSD provides high-speed scratch space without attaching additional non-volatile volumes, reducing secondary storage overhead. However, the architectural constraint of 64 GB RAM alongside 32 vCPUs limits suitability for memory-intensive in-memory data structures or large AI models, as seen in weak throughput on 70B parameter LLM evaluations.",
+    "Microsoft Azure D32lds_v5 is appropriate for distributed batch compilation, web application farms, CI/CD runners, multi-threaded video or image processing pipelines, and microservices caching layers backed by fast local temporary storage."
   ],
-  "description": "Microsoft Azure D32lds_v5 is a 32-vCPU virtual machine featuring an Intel Xeon 8370C processor running at 2.8 GHz with dedicated allocation across 16 physical cores. Configured with a 1:2 compute-optimized memory balance, it provides 64 GB of RAM alongside 1288 GB of integrated local SSD storage and zero GPU hardware. Benchmark results indicate consistent middle-tier throughput across multi-core compute, memory bandwidth, and static web serving, with upper-quartile results in image manipulation and small language model generation. The server offers a balanced profile for computational tasks where high memory capacity is unnecessary, avoiding unused RAM overhead while providing fast local scratch storage. Primary workload targets include software build systems, batch processing, static web hosting, and distributed CI/CD pipelines.",
-  "og_description": "Microsoft Azure D32lds_v5 is an x86_64 virtual machine featuring 32 vCPUs on an Intel Xeon 8370C processor, 64 GB of memory, and 1288 GB of local SSD storage for compute-focused workloads.",
-  "meta_description": "Microsoft Azure D32lds_v5 is a 32-vCPU virtual machine powered by an Intel Xeon 8370C processor with 64 GB RAM and 1288 GB of local SSD storage.",
-  "tagline": "Dedicated Intel Xeon compute instance offering 32 vCPUs, 64 GB memory, and high-capacity bundled local SSD storage for compute workloads.",
+  "description": "Microsoft Azure D32lds_v5 is a compute-aligned virtual machine within the low-memory D-series family, featuring 32 dedicated vCPUs and 16 physical cores on a 2.8 GHz Intel Xeon 8370C processor. Backed by 64.0 GB of RAM, it maintains a 1:2 vCPU-to-RAM profile, supported by 48 MB of L3 cache and AVX-512 vector acceleration. The configuration includes 1288 GB of integrated local SSD scratch space, eliminating immediate external disk dependencies for ephemeral tasks. Benchmark scores reveal solid performance across standard compute metrics, such as a Geekbench multi-core score of 14,190.0 and strong throughput in image processing and small language model text generation. The reduced memory ratio provides cost efficiency for multi-threaded processing where high memory footprints are unnecessary. This instance fits code compilation, CI/CD build environments, batch data crunching, web serving, and media processing pipelines.",
+  "og_description": "Microsoft Azure D32lds_v5 is a virtual machine featuring 32 Intel Xeon 8370C vCPUs, 64 GB RAM, and 1288 GB local SSD storage, optimized for multi-threaded compute workloads and batch processing.",
+  "meta_description": "Microsoft Azure D32lds_v5 is a 32-vCPU virtual machine powered by Intel Xeon 8370C hardware with 64 GB RAM and 1288 GB of bundled local SSD storage.",
+  "tagline": "A high-density 32-core compute platform equipped with fast local SSD storage and a streamlined two-gigabyte per-core memory profile.",
   "bullet_points": [
-    "32 vCPUs powered by a 2.8 GHz Intel Xeon 8370C processor",
-    "64 GB total memory providing a 1:2 vCPU-to-RAM ratio",
-    "1288 GB bundled local SSD storage for scratch space and caching",
-    "Strong performance in image processing and small-scale LLM execution",
-    "Suited for CI/CD compilation, batch workloads, and web serving"
+    "32 dedicated vCPUs (16 physical cores) via 2.8 GHz Intel Xeon 8370C with AVX-512 VNNI",
+    "64.0 GB system memory (1:2 vCPU-to-RAM ratio)",
+    "Bundled 1288 GB local SSD for high-speed ephemeral scratch storage",
+    "No integrated GPU accelerator; standard Hyper-V virtualization architecture",
+    "Tailored for CI/CD compilation, batch transformations, and web server fleets"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

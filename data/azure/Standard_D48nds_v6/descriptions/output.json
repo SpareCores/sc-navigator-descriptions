@@ -1,20 +1,20 @@
 {
   "page": [
-    "Microsoft Azure D48nds_v6 is a general-purpose virtual machine belonging to the Dndv6 series, powered by Intel x86_64 processors running on the Microsoft Hyper-V hypervisor. The instance is provisioned with 48 dedicated vCPUs and 192.0 GB of system memory, providing a standard balanced allocation ratio of 4.0 GB per vCPU. This configuration is built for enterprise workloads that require balanced compute and memory capabilities alongside high-speed local temporary scratch space.",
-    "A key architectural component of the D48nds_v6 is the inclusion of 2832 GB of direct-attached local NVMe SSD storage. While standard remote Premium Storage is supported, the integrated NVMe storage volume offers high-throughput and low-latency access for temporary data, page files, caching layers, and database tempdb structures. Acceleration hardware such as dedicated GPUs is not present on this instance type.",
-    "From a cost-efficiency perspective, the bundling of 2832 GB of local NVMe storage eliminates the immediate need to provision expensive ultra-tier managed disks solely for intermediate disk caching and high-churn temporary datasets. However, because local NVMe storage is ephemeral by nature, durable workloads require appropriate replication architectures or external persistent block storage backends to avoid data loss on VM deallocation.",
-    "Microsoft Azure D48nds_v6 is well suited for relational database engines requiring high IOPS scratch storage, intermediate ETL processing pipelines, large-scale CI/CD build environments, and container host nodes running dense enterprise applications."
+    "Microsoft Azure D48nds_v6 is a general-purpose, network-optimized virtual machine instance deployed on the Hyper-V hypervisor. It runs on an x86_64 Intel processor architecture, providing 48 dedicated virtual CPUs and 192.0 GB of system memory. This configuration maintains a standard 1:4 vCPU-to-memory ratio with 4.0 GB of RAM allocated per core. The instance lacks hardware accelerators, containing zero GPUs, but supports Premium Storage configurations.",
+    "A primary hardware differentiator for the D48nds_v6 is its integrated local storage configuration. The instance includes 2832 GB of local NVMe SSD capacity, providing fast, direct-attached scratch storage alongside its network-optimized transport pipeline. Network operations do not include complimentary public IPv4 addresses, requiring standard Azure virtual network interfaces and external routing for public accessibility.",
+    "From an operational and resource allocation perspective, integrating high-capacity local NVMe storage with 48 dedicated cores and substantial RAM allows users to avoid provisioned remote storage overhead for high-IOPS temporary workloads. The system design is suitable for data-intensive processing, relational and NoSQL database hosting with local caching tiers, distributed CI/CD build farms, and high-throughput enterprise web applications."
   ],
-  "description": "Microsoft Azure D48nds_v6 is a general-purpose, network-optimized virtual machine featuring 48 dedicated Intel x86_64 vCPUs and 192.0 GB of RAM, adhering to a 1:4 compute-to-memory ratio. Hosted on the Microsoft Hyper-V hypervisor, the instance includes 2832 GB of bundled direct-attached local NVMe SSD storage in addition to supporting remote Premium Storage. It does not include dedicated graphics accelerators. The integrated local NVMe drive provides high-throughput scratch space, making the instance cost-efficient for operations with heavy temporary disk requirements by avoiding unnecessary persistent disk provisioning. Because local storage is ephemeral, non-transient data must reside on durable storage solutions. The D48nds_v6 is designed for workloads such as large relational database systems, multi-threaded CI/CD compilation, data transformation pipelines, and high-throughput web backends.",
-  "og_description": "Microsoft Azure D48nds_v6 is a general-purpose VM offering 48 dedicated Intel x86_64 vCPUs, 192 GB RAM, and 2832 GB of local NVMe SSD storage designed for database, caching, and ETL workloads.",
-  "meta_description": "Microsoft Azure D48nds_v6 is an Intel x86_64 virtual machine featuring 48 vCPUs, 192 GB RAM, and 2832 GB local NVMe SSD ephemeral storage.",
-  "tagline": "A general-purpose instance featuring 48 dedicated vCPUs, 192 GB of memory, and high-capacity local NVMe storage for I/O-intensive caching and processing.",
+  "description": "Microsoft Azure D48nds_v6 is an x86_64 general-purpose instance featuring 48 dedicated vCPUs on an Intel platform under the Hyper-V hypervisor. The virtual machine provides 192.0 GB of RAM, adhering to a 1:4 vCPU-to-memory distribution of 4.0 GB per core. In addition to support for Premium Storage, the instance features 2832 GB of direct-attached NVMe SSD local storage to support operations requiring high-speed data transfer and low read/write latencies. The instance includes no GPU acceleration and does not bundle complimentary public IPv4 addressing. Its balance of high compute density, substantial physical memory, and expansive direct NVMe storage makes it suited for large-scale enterprise applications, transactional databases requiring high-speed scratch space, distributed analytics, and caching layers.",
+  "og_description": "Microsoft Azure D48nds_v6 is a general-purpose instance offering 48 dedicated Intel x86_64 vCPUs, 192.0 GB of RAM, and 2832 GB of integrated NVMe SSD local storage for demanding compute and data operations.",
+  "meta_description": "Microsoft Azure D48nds_v6 features 48 dedicated Intel vCPUs, 192 GB RAM, and 2832 GB local NVMe storage on a network-optimized general-purpose architecture.",
+  "tagline": "A high-core general-purpose platform combining forty-eight dedicated x86_64 vCPUs, 192 GB memory, and high-capacity direct NVMe local solid-state storage.",
   "bullet_points": [
-    "48 dedicated Intel x86_64 vCPUs on Microsoft Hyper-V",
-    "192.0 GB of memory maintaining a balanced 1:4 vCPU-to-RAM ratio",
-    "2832 GB of high-speed local NVMe SSD temporary storage",
-    "Support for Azure Premium Storage persistent volumes",
-    "Optimized for enterprise databases, caching layers, and ETL pipelines"
+    "48 dedicated x86_64 Intel virtual CPU cores",
+    "192.0 GB system memory (4.0 GB RAM per vCPU allocation)",
+    "2832 GB direct-attached NVMe SSD local storage",
+    "Hyper-V virtualized infrastructure with Premium Storage capability",
+    "Zero GPUs and no complimentary public IPv4 addresses",
+    "Suited for database nodes, caching systems, and high-throughput enterprise workloads"
   ],
   "categories": [
     "General Purpose",

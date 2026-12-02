@@ -1,22 +1,21 @@
 {
   "page": [
-    "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 is an ARM-based compute instance powered by Ampere AmpereOne-M processors. The configuration features 64 physical cores operating at a base frequency of 3.6 GHz, assigning 64 dedicated vCPUs with a single thread per core to eliminate noisy-neighbor thread contention. System memory is sized at 128.0 GB, providing an allocation of 2.0 GB of RAM per dedicated core.",
-    "The instance operates without integrated local NVMe storage and includes no discrete graphics hardware. Persistent disk operations must rely on external cloud block volumes. One complimentary public IPv4 address is assigned to the instance for direct network reachability.",
-    "With its 1:2 vCPU-to-memory ratio and dedicated single-threaded architecture, the instance provides high compute density for multi-threaded arm64 applications. It is appropriate for parallel software compilation, high-concurrency microservices, continuous integration pipelines, batch data transforms, and multi-core tasks with moderate per-thread memory demands."
+    "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 is a compute-focused virtual machine instance powered by the arm64 architecture. It provides 64 dedicated physical cores (64 vCPUs) based on the Ampere AmpereOne-M processor family operating at 3.6 GHz. Because each vCPU maps directly to a physical core with one thread per core, the shape prevents noisy-neighbor CPU multithreading contention. The instance is paired with 128.0 GB of system memory, delivering an exact 1:2 core-to-memory ratio of 2.0 GB of RAM per core.",
+    "The instance operates under a KVM hypervisor without attached local NVMe or SSD storage, requiring external block or object storage volumes for persistent data. There are no discrete hardware accelerators included (0.0 GPUs). Networking features include one complimentary public IPv4 address. The absence of local disk drives shifts all I/O overhead to attached cloud storage systems, representing an operational tradeoff for disk-heavy tasks.",
+    "With its 64 dedicated Arm cores and dense 1:2 compute-to-memory configuration, VM.Standard.A4.Flex.32-128 delivers high CPU core density. This structure provides cost-efficient scaling for highly parallelized, CPU-intensive workloads that do not demand expansive RAM footprints, such as continuous integration and build systems, code compilation, containerized batch processing, and compute-focused microservices."
   ],
-  "description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 is an arm64 compute-oriented virtual machine built on Ampere AmpereOne-M hardware. It delivers 64 dedicated physical cores running at 3.6 GHz with one thread per core, translating directly to 64 dedicated vCPUs without hyperthreading overhead. The system is provisioned with 128.0 GB of system memory, yielding a 1:2 vCPU-to-memory ratio of 2.0 GB per core. The instance includes no onboard GPU accelerators and features no local drive storage, requiring external cloud block storage for persistent data. Network routing is enabled by one complimentary public IPv4 address. Given its dedicated single-thread core topology and dense execution layout, this shape delivers efficient compute performance for parallel ARM software builds, microservices architectures, continuous integration runners, containerized web clusters, and multi-core batch processing operations.",
-  "og_description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 features 64 dedicated Ampere AmpereOne-M cores at 3.6 GHz, 128 GB RAM, and 1 public IPv4 address, optimized for compute-heavy ARM workloads.",
-  "meta_description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 offers 64 dedicated Ampere AmpereOne-M ARM cores at 3.6 GHz with 128 GB RAM for compute tasks.",
-  "tagline": "High-density ARM compute instance providing sixty-four dedicated Ampere cores and balanced memory for scalable parallel processing and continuous integration pipelines.",
+  "description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 is an arm64 compute-oriented virtual machine instance featuring 64 dedicated physical cores running on Ampere AmpereOne-M processors at 3.6 GHz. Operating with single-threaded execution per core, the architecture eliminates multi-tenant hyperthreading contention. The server incorporates 128.0 GB of RAM, yielding a lean 2.0 GB per vCPU ratio aligned with compute-focused profiles. It does not include integrated local disk storage or hardware accelerators, requiring external block storage for persistent storage demands, while providing one complimentary public IPv4 address. This resource balance provides strong hardware density and qualitative cost efficiency for highly parallel compute workloads, including distributed build environments, containerized batch processing, and horizontally scalable microservices.",
+  "og_description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 offers 64 dedicated Ampere AmpereOne-M Arm cores at 3.6 GHz and 128 GB of RAM for scalable, compute-optimized cloud workloads.",
+  "meta_description": "Oracle Cloud Infrastructure VM.Standard.A4.Flex.32-128 features 64 dedicated Ampere AmpereOne-M Arm cores at 3.6 GHz, 128 GB RAM, and KVM virtualization.",
+  "tagline": "Dedicated 64-core Ampere Arm architecture engineered with a compute-optimized 1:2 memory ratio for parallel workloads.",
   "bullet_points": [
-    "64 dedicated Ampere AmpereOne-M physical cores running at 3.6 GHz",
-    "128.0 GB total system RAM providing 2.0 GB per core",
-    "Single-threaded dedicated core architecture without hyperthreading contention",
-    "Zero bundled local storage and no GPU accelerators",
-    "Suited for CI/CD runners, parallel batch processing, and ARM microservices"
+    "64 dedicated physical cores on 3.6 GHz Ampere AmpereOne-M arm64 architecture",
+    "128.0 GB of system memory providing a compute-optimized 2.0 GB per core ratio",
+    "Single thread per core allocation minimizing multi-threading resource contention",
+    "No integrated local storage, relying on external network-attached storage volumes",
+    "Suited for parallel compute pipelines, software compilation, and container clusters"
   ],
   "categories": [
-    "Compute Optimized",
-    "General Purpose"
+    "Compute Optimized"
   ]
 }

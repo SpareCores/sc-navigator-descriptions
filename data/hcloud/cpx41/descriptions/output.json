@@ -1,23 +1,25 @@
 {
   "page": [
-    "Hetzner Cloud cpx41 is a regular-purpose cloud server powered by the AMD EPYC processor family on the x86_64 architecture, managed via the QEMU hypervisor. The instance is provisioned with 8 shared vCPUs running at a base clock speed of 2.0 GHz, coupled with 16 GB of system memory, providing 1.95 GB of RAM per vCPU. Hardware cache provisions include 32 KB of L1 data cache, 0.5 MB of L2 cache, and 16 MB of L3 cache, alongside standard x86 instruction extensions including AVX, AES, and SHA-NI, while lacking AVX-512 or AMX accelerators. Local persistent storage is bundled with a 240 GB NVMe SSD, though no dedicated GPU hardware or complimentary public IPv4 addresses are included.",
-    "Benchmark evaluations place the cpx41 firmly in the middle performance tier across multi-threaded computational workloads. The system achieves a multi-core Geekbench score of 7734.0, a PassMark CPU score of 16713.01, and delivers 15.11 million operations per second in Redis SET evaluations. Its memory subsystem registers uncached read bandwidth of 97.09 GB/sec and write bandwidth of 61.62 GB/sec. Conversely, single-threaded processing represents a distinct bottleneck; stress-ng single-core performance registers in the lower 10 percent, while gzip single-threaded compression and medium-sized LLM prompt processing exhibit weaker relative throughput.",
-    "From an architectural efficiency perspective, cpx41 provides high vCPU and NVMe storage density relative to its hardware class. Because the 8 vCPUs operate on a shared resource model, performance may vary under noisy neighbor conditions. The 1:2 vCPU-to-memory ratio prioritizes parallel thread capacity over per-core memory allocation, making it an economical option for compute tasks that do not demand dedicated core pinning. The configuration aligns well with multi-process web serving, automated CI/CD software compilation, parallel integration testing, containerized microservices, and staging databases."
+    "Hetzner Cloud cpx41 is a virtual server instance powered by the KVM hypervisor on the x86_64 architecture. It features 8 shared AMD EPYC virtual cores running at a base clock speed of 2.0 GHz, backed by 16 MB of L3 cache. Memory capacity is configured at 16.0 GB of RAM, providing approximately 1.95 GB of memory per core. Bundled local storage includes a 240 GB NVMe SSD, while no discrete GPU acceleration is present. Public IPv4 addresses are not included complimentary.",
+    "Benchmark results place multi-core compute capability squarely in the middle tier, recording a Geekbench multi-core score of 7734.0 and a PassMark CPU score of 16713.01. However, single-core execution speed exhibits clear limitations, registering in the bottom 10 percent of stress-ng results with a score of 774.69 and displaying weak throughput in single-threaded gzip compression at 20.84 GB/sec. Large uncached memory read bandwidth reaches 97.09 GB/sec, supporting standard memory access profiles without saturation.",
+    "Given its shared CPU resource allocation and lower RAM-to-vCPU ratio of 1:2, the cpx41 offers cost efficiency for workloads prioritizing raw multi-thread capacity over sustained single-thread frequency. Tradeoffs center on the shared execution environment, which can introduce variance during heavy multi-tenant resource contention, as well as reduced performance during intensive compression or medium-scale prompt processing tasks.",
+    "Hetzner Cloud cpx41 fits multi-threaded general utility workloads, including build automation, CI/CD compilation pipelines, Redis key-value caching (scoring 15.11 million SET operations per second), static web server fleets delivering up to 9.92 GB/sec throughput, and entry-level database operations."
   ],
-  "description": "Hetzner Cloud cpx41 is a regular-purpose virtual server configured with 8 shared vCPUs based on the AMD EPYC x86_64 architecture clocked at 2.0 GHz, 16 GB of system RAM, and 240 GB of local NVMe SSD storage without integrated GPUs. Designed for cost-sensitive environments that benefit from parallel execution across multiple cores, cpx41 maintains a 1:2 vCPU-to-memory ratio. In benchmarks, the instance demonstrates mid-tier multi-threaded processing with a Geekbench multi-core score of 7734.0, a PassMark CPU score of 16713.01, and Redis throughput of 15.11 million operations per second. However, single-core execution is constrained, evidenced by lower stress-ng single-threaded scores. Given its shared CPU allocation model and bundled high-speed NVMe storage, cpx41 provides high multi-core density at an economical hardware profile. It is well matched for scalable web serving, software build environments, staging systems, and microservices where occasional resource contention is tolerable.",
-  "og_description": "Hetzner Cloud cpx41 is a budget-oriented virtual instance powered by 8 shared AMD EPYC vCPUs, 16 GB of system memory, and 240 GB of local NVMe SSD storage, suitable for web serving, compilation, and light database caching.",
-  "meta_description": "Hetzner Cloud cpx41 is a virtual server featuring 8 shared AMD EPYC vCPUs, 16 GB RAM, and a bundled 240 GB NVMe SSD for budget-conscious compute workloads.",
-  "tagline": "An eight-core shared AMD EPYC virtual instance with 16 GB RAM and fast 240 GB NVMe SSD storage for balanced compute workloads.",
+  "description": "Hetzner Cloud cpx41 is an x86_64 compute-oriented virtual server featuring 8 shared AMD EPYC vCPUs clocked at 2.0 GHz, 16.0 GB of system memory, and a 240 GB NVMe SSD. It provides a 1:2 memory-to-vCPU allocation with no discrete GPU. In benchmark evaluations, the cpx41 delivers mid-tier multi-threaded throughput, achieving 7734.0 in Geekbench multi-core and 15.11 million operations per second in Redis SET operations. However, single-core throughput remains restricted, as seen in stress-ng single-core results in the bottom decile and weak single-threaded gzip compression. The server provides a resource-dense configuration for parallel computing on budget shared infrastructure. It is best suited for CI/CD compilation, multi-threaded container workloads, intermediate database processing, and static web serving.",
+  "og_description": "Hetzner Cloud cpx41 is an 8 vCPU x86_64 virtual instance with 16.0 GB RAM, a 240 GB NVMe SSD, and AMD EPYC shared processors, delivering balanced multi-core performance for web and build servers.",
+  "meta_description": "Hetzner Cloud cpx41 features 8 shared AMD EPYC vCPUs, 16.0 GB RAM, and a 240 GB NVMe SSD, suited for multi-threaded builds and general web workloads.",
+  "tagline": "An eight-core virtual server with high thread count, bundled NVMe storage, and balanced multi-core execution for scalable utility workloads.",
   "bullet_points": [
-    "8 shared AMD EPYC x86_64 vCPUs running at 2.0 GHz base frequency",
-    "16 GB DDR memory providing 1.95 GB of RAM per vCPU core",
-    "Bundled 240 GB NVMe SSD local storage volume without integrated GPU",
-    "Solid multi-threaded execution with a Geekbench multi-core score of 7734.0",
-    "Constrained single-thread throughput suitable for parallelized rather than single-threaded jobs",
-    "Well suited for CI/CD compilation, web servers, microservice clusters, and development environments"
+    "8 shared AMD EPYC vCPUs clocked at 2.0 GHz with 16 MB L3 cache",
+    "16.0 GB system RAM configured at 1.95 GB per vCPU",
+    "240 GB bundled local NVMe SSD storage",
+    "Strong multi-threaded capability with 7734.0 Geekbench multi-core score",
+    "Average throughput of 9.92 GB/sec for static web serving tasks",
+    "Well suited for CI/CD compilation, caching layers, and web application servers"
   ],
   "categories": [
     "Compute Optimized",
-    "Burstable & Budget"
+    "Burstable & Budget",
+    "General Purpose"
   ]
 }

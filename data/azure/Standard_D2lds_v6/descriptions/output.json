@@ -1,24 +1,25 @@
 {
   "page": [
-    "Microsoft Azure D2lds_v6 is a low-memory compute instance equipped with local high-speed storage. The instance operates on the x86_64 architecture and is driven by an Intel Xeon 8573C processor running at a base clock speed of 4.2 GHz. The hardware configuration allocates 2 dedicated vCPUs derived from a single physical core using two threads per core. System memory is sized at 4.0 GB, yielding a 1:2 vCPU-to-memory ratio of 2.0 GB per vCPU. Advanced CPU features include Intel AMX (tile and int8) and AVX-512 extensions (vnni and bf16) alongside cryptographic hardware acceleration. Direct-attached storage consists of a 118 GB NVMe SSD, while GPU hardware is absent.",
-    "Benchmark outcomes demonstrate distinct divergence between single-threaded efficiency and parallel capacity. Single-core performance is robust, highlighted by a Geekbench single-core score of 2108.0 and a single-threaded gzip compression rate of 31.39 GB/sec, placing the processor in the top 25% tier. Conversely, multi-threaded metrics reflect the limitations of a single physical core; the Geekbench multi-core score reaches 2627.0 and stress-ng multi-core registers in the bottom 10% tier. Large-block uncached memory throughput is constrained, achieving 21.01 GB/sec for read-only streams and 14.28 GB/sec for write streams.",
-    "From a cost-efficiency perspective, the server profile provides a balance for workloads that require high single-threaded clock frequencies and fast scratch storage without paying for excess memory capacity. However, the 4.0 GB memory capacity and narrow thread pool present strict constraints for concurrent tasks. Web serving throughput achieves 4.36 GB/sec, and Redis SET throughput measures 2.94 million operations per second. The instance is suited for lightweight caching, code compilation, continuous integration build runners, small-scale batch jobs, and basic web utility services needing fast local NVMe disk access."
+    "Microsoft Azure D2lds_v6 is a low-memory, local-disk variant within Azure's general purpose compute family. It is powered by an Intel Xeon 8573C processor running at up to 4.2 GHz on the x86_64 architecture. The virtual machine allocates 2 vCPUs sourced from 1 physical core via hyper-threading. The system configuration includes 4.0 GB of RAM (2.0 GB per vCPU), a bundled 118 GB NVMe SSD for fast local scratch storage, and zero integrated GPUs. It supports modern instruction sets including AVX-512, AMX (tile and int8), and hardware crypto acceleration.",
+    "Benchmark outcomes demonstrate competitive single-threaded capabilities offset by constraints inherent to a 2-vCPU allotment. The instance achieved strong results in Geekbench single-core (2108.0) and single-threaded gzip compression (31.39 GB/sec). However, multi-core throughput is constrained, registering poor stress-ng multi-core performance (1984.89) and lower-tier Geekbench multi-core metrics (2627.0). Memory throughput also reflects the low-memory design, achieving 21.01 GB/sec uncached read bandwidth and 14.28 GB/sec write bandwidth.",
+    "Given the high single-core frequency paired with a reduced 1:2 vCPU-to-memory ratio, the instance provides cost efficiency for light, execution-focused workloads rather than memory-dense applications. Bundled NVMe storage delivers low-latency scratch space without relying solely on network-attached disks, though the 4.0 GB total RAM restricts concurrent operations.",
+    "The D2lds_v6 is best suited for entry-level microservices, small CI/CD runners, batch automation, lightweight edge web serving, and low-footprint application hosting that benefits from modern Intel vector instruction sets."
   ],
-  "description": "Microsoft Azure D2lds_v6 is a general-purpose, low-memory virtual machine powered by an Intel Xeon 8573C processor operating at 4.2 GHz. Built on the x86_64 architecture, the server features 2 dedicated vCPUs mapped to 1 physical core, 4.0 GB of system memory, and a bundled 118 GB local NVMe SSD without discrete GPU capabilities. Benchmark results highlight strong single-threaded throughput, reaching 2108.0 in Geekbench single-core tests and 31.39 GB/sec in gzip compression. However, multi-core and memory bandwidth scores remain in lower percentiles due to core count and memory constraints, with multi-core Geekbench registering 2627.0 and uncached memory writes reaching 14.28 GB/sec. This configuration offers cost efficiency for applications that prioritize clock speed and fast local storage over broad parallelism or large memory pools, making it appropriate for lightweight CI/CD agents, small batch scripts, and modest caching deployments.",
-  "og_description": "Microsoft Azure D2lds_v6 features 2 vCPUs on an Intel Xeon 8573C CPU at 4.2 GHz, 4.0 GB RAM, and a 118 GB NVMe SSD. It delivers strong single-core speeds for compact, storage-backed compute jobs.",
-  "meta_description": "Microsoft Azure D2lds_v6 features 2 vCPUs on a 4.2 GHz Intel Xeon CPU, 4.0 GB RAM, and a 118 GB NVMe SSD for storage-backed compute tasks.",
-  "tagline": "Dedicated dual-vCPU Intel computing with high clock frequencies, 4 GB RAM, and bundled local NVMe storage.",
+  "description": "Microsoft Azure D2lds_v6 is a general purpose instance featuring 2 vCPUs and 4.0 GB of RAM, powered by an Intel Xeon 8573C processor clocked at up to 4.2 GHz. Built on x86_64 architecture with hyper-threading over a single physical core, the instance integrates a bundled 118 GB NVMe SSD for local scratch storage, without a GPU. Benchmark testing highlights strong single-core performance, such as a Geekbench single-core score of 2108.0 and fast single-threaded gzip compression. However, its small core count and reduced memory density lead to modest multi-core throughput and lower memory bandwidth. This hardware configuration yields qualitative cost efficiency for resource-light tasks requiring modern CPU instructions like AVX-512 and AMX, making it suitable for lightweight web serving, microservices, and simple background batch jobs.",
+  "og_description": "Microsoft Azure D2lds_v6 features 2 vCPUs, 4 GB RAM, and a 118 GB NVMe SSD powered by an Intel Xeon 8573C processor at 4.2 GHz, tailored for light, single-thread focused cloud workloads.",
+  "meta_description": "Microsoft Azure D2lds_v6 provides 2 vCPUs, 4 GB RAM, and a 118 GB NVMe SSD on Intel Xeon 8573C hardware for lightweight general purpose computing.",
+  "tagline": "Compact dual-vCPU Intel compute profile pairing high clock speeds with integrated high-speed NVMe scratch storage.",
   "bullet_points": [
-    "Dual vCPUs running on an Intel Xeon 8573C processor clocked at 4.2 GHz",
-    "4.0 GB system RAM providing a compact 1:2 core-to-memory ratio",
-    "Bundled 118 GB local NVMe SSD scratch storage",
-    "Advanced instruction support including Intel AMX and AVX-512 extensions",
-    "High single-threaded performance contrasted with low multi-core throughput",
-    "Suited for CI/CD runners, lightweight batch jobs, and small cache nodes"
+    "2 vCPUs (1 physical core, 2 threads) powered by an Intel Xeon 8573C processor up to 4.2 GHz",
+    "4.0 GB system memory (2.0 GB per vCPU ratio)",
+    "Bundled 118 GB local NVMe SSD storage",
+    "Hardware support for AVX-512, AMX, and accelerated cryptography",
+    "Competitive single-core throughput with limited multi-core headroom",
+    "Well-aligned with lightweight microservices, small web servers, and CI/CD build tasks"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

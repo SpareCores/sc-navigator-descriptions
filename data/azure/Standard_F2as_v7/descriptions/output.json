@@ -1,21 +1,20 @@
 {
   "page": [
-    "Microsoft Azure F2as_v7 is an entry-level compute-optimized virtual machine instance based on the x86_64 architecture. Powered by the AMD EPYC 9V45 processor clocked at up to 4.5 GHz, the configuration provisions 2 dedicated physical cores across 2 vCPUs with 1 thread per core. The hardware architecture features 48 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache, backed by vector instruction sets including AVX-512, AVX512-VNNI, and AVX512-BF16 for modern numeric and cryptographic workloads.",
-    "The instance includes 8.0 GB of system memory, providing 4.0 GB per vCPU. No local storage is bundled with the instance, requiring network-attached remote disks, with support for Azure Premium Storage. Hardware acceleration via GPUs is not present. Dedicated core allocation ensures consistent compute availability without hypervisor contention or noisy neighbor effects common to shared-core architectures.",
-    "In synthetic benchmarks, the 4.5 GHz AMD EPYC processor achieves top-tier results in stress-ng single-core performance, ranking within the top 10 percent of evaluated instances. Multi-core stress-ng performance places in the middle 50 percent, reflecting the two-core resource boundary. This makes the instance cost-efficient for single-thread bound processes requiring minimal core concurrency rather than parallelized scale.",
-    "Microsoft Azure F2as_v7 is structured for compute-bound tasks that do not need heavy multi-threading or local disk scratch space, such as batch jobs, continuous integration agents, lightweight web backends, and microservices requiring high clock frequencies."
+    "Microsoft Azure F2as_v7 is a compute-optimized virtual machine instance deployed on the Hyper-V hypervisor. The instance is powered by the AMD EPYC 9V45 processor using the x86_64 architecture, configured with 2 dedicated vCPUs mapped to 2 physical cores with 1 thread per core. The processor operates at a clock speed of up to 4.5 GHz and provides 48 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache. It incorporates advanced vector and cryptographic instruction sets, including AVX-512 (F, VNNI, and BF16), AVX-VNNI, AES, VAES, and SHA-NI.",
+    "Memory capacity is configured at 8.0 GB of RAM, equating to 4.0 GB per core. The server does not include local storage, relying entirely on network-attached Premium Storage disks for persistent workloads. The configuration does not include discrete graphics processing hardware, operating with 0 GPUs. In synthetic stress-ng benchmarks, the F2as_v7 achieved a single-core score of 3779.98, categorizing it in the top tier (top 10%), while multi-core performance registered at 7529.28, placing it in the average tier (middle 50%).",
+    "Given its 1:4 vCPU-to-memory ratio paired with high single-thread clock frequencies and dedicated physical core mapping, the instance provides strong per-thread compute density for smaller footprints. The absence of bundled local storage introduces an architectural dependency on external volume latency and throughput. It is best suited for compute-focused tasks requiring rapid single-thread execution, lightweight build environments, continuous integration agents, and moderate web application serving."
   ],
-  "description": "Microsoft Azure F2as_v7 is a compute-optimized virtual machine featuring 2 dedicated vCPUs backed by 2 physical AMD EPYC 9V45 processor cores running at 4.5 GHz on the x86_64 architecture. The system provides 8.0 GB of memory (4.0 GB per core), 32 MB of L3 cache, and instruction support for AVX-512 and cryptographic extensions. There is no bundled local storage, relying entirely on network-attached options such as Azure Premium Storage, and no GPU accelerators are included. In benchmarks, the F2as_v7 demonstrates top-tier single-core CPU performance under stress-ng, placing in the top 10 percent, while overall multi-core performance remains average due to the dual-core profile. The lack of ephemeral local disks requires pairing with external block volumes. This server is suited for single-thread intensive workloads, continuous integration workers, web API serving, and lightweight compute pipelines.",
-  "og_description": "Microsoft Azure F2as_v7 features 2 dedicated 4.5 GHz AMD EPYC 9V45 cores, 8 GB RAM, and top-tier single-core benchmark performance, suited for compute-focused applications and CI/CD pipelines.",
-  "meta_description": "Microsoft Azure F2as_v7 provides 2 dedicated 4.5 GHz AMD EPYC cores, 8 GB RAM, and strong single-core compute performance for lightweight services.",
-  "tagline": "Dedicated dual-core AMD EPYC compute offering 4.5 GHz clock speeds and 8 GB of memory for compute-focused workloads.",
+  "description": "Microsoft Azure F2as_v7 is a compute-optimized instance built on the x86_64 AMD EPYC 9V45 processor clocked at 4.5 GHz. It features 2 dedicated physical cores, 2 vCPUs, and 8.0 GB of system memory, supported by 32 MB of L3 cache and AVX-512 vector instructions. The instance contains no bundled local storage and no GPU accelerators, using remote storage volumes for disk operations. In stress-ng benchmarks, it delivers top-tier single-core performance scoring 3779.98, alongside a multi-core score of 7529.28 in the average tier. The instance is positioned for compute-bound applications, CI/CD runners, and application serving requiring strong per-core execution speeds.",
+  "og_description": "Microsoft Azure F2as_v7 features 2 dedicated AMD EPYC 9V45 cores clocked at 4.5 GHz, 8.0 GB RAM, top-tier single-core CPU benchmark results, and external storage architecture for compute tasks.",
+  "meta_description": "Microsoft Azure F2as_v7 is a compute-optimized VM with 2 dedicated AMD EPYC 9V45 cores at 4.5 GHz, 8 GB RAM, and top-tier single-core performance.",
+  "tagline": "Two dedicated high-clock AMD EPYC cores with AVX-512 acceleration for high single-thread efficiency in compute-focused workloads.",
   "bullet_points": [
-    "2 dedicated vCPUs powered by AMD EPYC 9V45 cores running at 4.5 GHz",
-    "8.0 GB system memory (4.0 GB per physical core)",
-    "32 MB L3 cache with AVX-512 and AVX-VNNI vector extensions",
-    "Top-tier single-core stress-ng benchmark throughput",
-    "Requires remote block storage; no local ephemeral disk included",
-    "Fit for lightweight CI/CD agents, batch jobs, and single-threaded services"
+    "2 dedicated vCPUs powered by AMD EPYC 9V45 running up to 4.5 GHz",
+    "8.0 GB system memory with 4.0 GB allocation per core",
+    "AVX-512, AVX-VNNI, and hardware-accelerated cryptographic extensions",
+    "Top-tier single-core benchmark performance via stress-ng testing",
+    "Requires external network-attached storage due to no local disks",
+    "Targeted for CI/CD pipelines, compilation tasks, and web serving"
   ],
   "categories": [
     "Compute Optimized",

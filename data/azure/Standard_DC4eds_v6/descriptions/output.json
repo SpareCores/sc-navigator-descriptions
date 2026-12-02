@@ -1,20 +1,21 @@
 {
   "page": [
-    "Microsoft Azure DC4eds_v6 is a virtual machine configuration running on the Microsoft Hyper-V hypervisor. It is built on the x86_64 architecture and utilizes an Intel processor to provide 4 dedicated vCPUs alongside 16.0 GB of memory, establishing a 1:4 vCPU-to-RAM ratio of 4.0 GB per core. The server includes 236 GB of integrated local NVMe SSD storage, offering low-latency temporary read and write capabilities, while supporting Azure Premium Storage for persistent volume attachments. It does not include hardware-accelerated GPUs.",
-    "From an infrastructure standpoint, the dedicated vCPU allocation provides consistent execution cycles without the risk of CPU throttling common to shared-core or burstable tiers. The inclusion of 236 GB of high-speed local NVMe storage reduces external disk latency for caching layers and scratch processing. However, network configuration requires explicit planning, as the instance includes zero complimentary public IPv4 addresses, necessitating external routing or private networking setups.",
-    "With a balanced distribution of compute, memory, and fast local NVMe storage, the DC4eds_v6 delivers practical resource density for mid-sized enterprise environments. It is well aligned with workloads such as relational database backends, application runtime servers, containerized services, and CI/CD build environments that benefit from direct solid-state storage."
+    "Microsoft Azure DC4eds_v6 is a general-purpose virtual machine instance hosted on the Hyper-V hypervisor. It is powered by an x86_64 Intel processor configured with 4 dedicated vCPUs and 16.0 GB of system memory, maintaining a standard 1:4 CPU-to-memory ratio of 4.0 GB RAM per core. The instance lacks discrete GPU hardware and does not include complimentary public IPv4 addresses.",
+    "Storage configuration on the DC4eds_v6 includes 236 GB of local NVMe SSD capacity, alongside compatibility with Azure Premium Storage remote volumes. The local NVMe SSD provides low-latency temporary storage directly attached to the host, facilitating fast read and write operations for scratch files, ephemeral caches, and paging space.",
+    "From an architectural standpoint, the combination of dedicated x86_64 cores, standard memory density, and direct-attached NVMe storage supports consistent execution without hyper-threading resource contention. Qualitative cost efficiency stems from balancing dedicated compute capacity with integrated high-speed local storage, avoiding the overhead of external disk attachments for temporary data needs.",
+    "This instance profile is suited for intermediate general-purpose workloads requiring dedicated execution units and rapid local storage, including small-to-medium database engines, web application backends, software build agents, and continuous integration pipelines."
   ],
-  "description": "Microsoft Azure DC4eds_v6 is a general-purpose virtual machine deployed on Microsoft Hyper-V. Powered by an x86_64 Intel processor, the instance provides 4 dedicated vCPUs and 16.0 GB of system memory, maintaining a standard 1:4 compute-to-memory ratio of 4.0 GB per core. Its storage architecture features 236 GB of integrated local NVMe SSD space for high-throughput scratch operations and supports Premium Storage capabilities for persistent data. The instance does not bundle graphics accelerators or complimentary public IPv4 addresses. With dedicated processing cores delivering consistent execution and local solid-state drives providing fast I/O throughput, the DC4eds_v6 offers balanced resource density and operational efficiency. It is well structured for relational database hosting, containerized microservices, development environments, and mid-sized web applications that require dependable CPU performance coupled with responsive ephemeral local storage.",
-  "og_description": "Microsoft Azure DC4eds_v6 is a general-purpose instance featuring 4 dedicated Intel x86_64 vCPUs, 16 GB RAM, and 236 GB of local NVMe SSD storage for balanced compute and low-latency storage tasks.",
-  "meta_description": "Microsoft Azure DC4eds_v6 features 4 dedicated Intel vCPUs, 16 GB RAM, and a 236 GB local NVMe SSD, designed for general-purpose and database workloads.",
-  "tagline": "Balanced quad-core compute configuration with dedicated Intel cores, sixteen gigabytes of memory, and fast local NVMe storage for enterprise workloads.",
+  "description": "Microsoft Azure DC4eds_v6 is a general-purpose virtual machine equipped with 4 dedicated x86_64 Intel vCPUs and 16.0 GB of RAM, offering a balanced 4.0 GB per vCPU allocation. Running on the Hyper-V virtualization platform, this instance integrates 236 GB of fast local NVMe SSD temporary storage and supports Azure Premium Storage for external disk volumes. It operates without discrete GPU acceleration and includes zero complimentary public IPv4 addresses. The provision of dedicated compute cores combined with direct-attached NVMe storage ensures predictable performance and low I/O latency for temporary files without incurring external disk latency. The DC4eds_v6 is well suited for workloads such as web serving, relational and transactional database management, intermediate caching layers, and continuous integration build nodes.",
+  "og_description": "Microsoft Azure DC4eds_v6 is a general-purpose virtual machine offering 4 dedicated Intel x86_64 vCPUs, 16 GB of memory, and 236 GB of integrated local NVMe SSD storage on Hyper-V.",
+  "meta_description": "Microsoft Azure DC4eds_v6 is a general-purpose instance featuring 4 dedicated Intel vCPUs, 16 GB RAM, and 236 GB of local NVMe SSD storage.",
+  "tagline": "Dedicated four-core compute profile with balanced memory allocation and fast integrated local NVMe solid-state storage for enterprise workloads.",
   "bullet_points": [
-    "4 dedicated x86_64 vCPUs powered by an Intel processor",
-    "16.0 GB system memory (4.0 GB RAM per vCPU)",
-    "236 GB local NVMe SSD ephemeral storage",
-    "Support for Azure Premium Storage volumes",
+    "4 dedicated Intel x86_64 vCPUs via Hyper-V virtualization",
+    "16.0 GB system memory providing 4.0 GB per vCPU",
+    "236 GB direct-attached local NVMe SSD storage",
+    "Premium Storage remote disk support",
     "Zero complimentary public IPv4 addresses included",
-    "Well suited for transactional databases, application servers, and microservices"
+    "Targeted for web application serving, CI/CD, and transactional databases"
   ],
   "categories": [
     "General Purpose",

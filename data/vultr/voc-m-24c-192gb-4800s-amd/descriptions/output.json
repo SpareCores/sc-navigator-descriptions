@@ -1,24 +1,23 @@
 {
   "page": [
-    "Vultr voc-m-24c-192gb-4800s-amd is an Optimized Cloud Compute instance built for memory-intensive and large-footprint data tasks. Powered by an x86_64 AMD EPYC processor running at 2.0 GHz, the instance provides 24 dedicated vCPUs mapped across 12 physical cores with hyperthreading. It features 192 GB of system memory, establishing a generous 8.0 GB RAM-to-vCPU ratio. Local storage consists of an integrated 4800 GB NVMe SSD array. Hardware acceleration is absent, with zero GPUs included.",
-    "Benchmark results demonstrate significant compute capacity and exceptional large-block memory bandwidth. In stress-ng, the server scored 2,929.87 in single-core and 69,533.1 in multi-core metrics, positioning it within the top 25% of evaluated systems. Large-block uncached memory operations reached the top 10% tier, showing read bandwidth of 488.87 GB/sec and write bandwidth of 225.61 GB/sec. PassMark testing further validated its raw computation, earning a CPU score of 51,801.15 and an extended instructions score of 60,674.26, both landing in the top 25% bracket.",
-    "General application tasks fall within mid-tier performance thresholds. Geekbench yielded a single-core score of 1,837.0 and a multi-core score of 14,950.0. Operational tests demonstrated 55.54 million Redis SET operations per second and 18.9 GB/sec in static web serving throughput. CPU-bound small-model LLM inference generated 258.77 tokens per second on a 135M model, dropping to 26.84 tokens per second on a 7B model. While adequate for CPU-driven analysis, lack of dedicated accelerators limits large model efficiency.",
-    "The 8:1 RAM-to-vCPU ratio and large bundled NVMe storage provide high density without the overhead of external disk attachments. This balance suits in-memory databases, large-scale ETL pipelines, data analytics workloads, and high-capacity database systems that require persistent local fast storage alongside substantial memory headroom."
+    "Vultr voc-m-24c-192gb-4800s-amd is an instance in the Optimized Cloud Compute family. Powered by an x86_64 AMD EPYC processor running at a base clock speed of 2.0 GHz, the instance delivers 24 dedicated vCPUs mapped across 12 physical cores with 2 threads per core. Memory allocation is substantial at 192.0 GB of RAM, establishing an 8:1 memory-to-vCPU ratio (8.0 GB per core). For high-throughput local I/O, the instance bundles 4800 GB of NVMe SSD storage. There are no GPUs present on this configuration, and it includes one complimentary public IPv4 address under KVM virtualization.",
+    "Benchmark measurements indicate exceptional uncached memory bandwidth alongside strong multi-core processing power. In stress-ng evaluations, the server achieves top 25% results with a single-core score of 2,929.87 and a multi-core score of 69,533.1, reinforced by a PassMark CPU score of 51,801.15. Memory bandwidth tests demonstrate top 10% performance for large blocks, reaching 488.87 GB/sec for uncached reads and 225.61 GB/sec for writes. Standard system execution places it in the middle 50% across several suites, including a Geekbench multi-core score of 14,950.0 and static web serving throughput of 18.9 GB/sec.",
+    "A key tradeoff lies in instruction set extensions and single-threaded velocity. While the processor supports AVX, AES, and SHA-NI, it lacks modern vector acceleration such as AVX-512 and AMX, which bounds performance for dense mathematical operations or heavy neural network pipelines. LLM inference runs at modest rates (26.84 tokens/sec generation on a 7B model), confirming CPU-only limitations for machine learning. However, combining 192 GB of RAM with a 4800 GB NVMe volume yields strong resource density for data systems.",
+    "This server type is primarily suited for memory-intensive and storage-heavy enterprise applications. The large local storage footprint and 8:1 RAM ratio make it a solid match for relational and NoSQL databases, in-memory caching platforms such as Redis (measured at 55.54 million SET ops/sec), large batch ETL processes, and container host environments requiring dedicated core isolation."
   ],
-  "description": "Vultr voc-m-24c-192gb-4800s-amd is an Optimized Cloud Compute instance equipped with 24 dedicated vCPUs (12 physical AMD EPYC cores at 2.0 GHz) and 192 GB of RAM. Designed around an 8:1 memory-to-core ratio, it includes a large bundled 4800 GB NVMe SSD and no GPUs. Benchmark evaluations show top 25% stress-ng multi-core CPU performance (69,533.1) and top 10% uncached large-block memory read bandwidth (488.87 GB/sec) and write bandwidth (225.61 GB/sec). Standard throughput tests show 55.54 million Redis SET operations per second and 18.9 GB/sec static web serving. Combining high-capacity memory, strong multi-core processing, and fast local NVMe storage, this instance is suited for memory-intensive databases, large ETL jobs, caching clusters, and analytic data pipelines.",
-  "og_description": "Vultr voc-m-24c-192gb-4800s-amd delivers 24 dedicated AMD EPYC vCPUs, 192 GB of RAM, and 4800 GB of NVMe SSD storage, optimized for memory-heavy databases and data processing pipelines.",
-  "meta_description": "Vultr voc-m-24c-192gb-4800s-amd features 24 dedicated AMD EPYC vCPUs, 192 GB RAM, and 4800 GB NVMe SSD storage for memory-intensive workloads.",
-  "tagline": "Dedicated AMD EPYC compute with 192 GB RAM and 4800 GB fast NVMe storage for memory-intensive data workloads.",
+  "description": "Vultr voc-m-24c-192gb-4800s-amd is an Optimized Cloud Compute instance equipped with 24 dedicated AMD EPYC vCPUs (12 physical cores at 2.0 GHz), 192.0 GB of RAM, and 4800 GB of local NVMe SSD storage. It provides a memory-optimized 8:1 RAM-to-vCPU ratio and operates without a dedicated GPU. Benchmark results show top-tier large-block memory bandwidth, exceeding 488 GB/sec for uncached reads and 225 GB/sec for writes, alongside strong multi-core throughput in stress-ng and PassMark. While the lack of AVX-512 extensions and GPUs limits high-performance machine learning inference, its extensive memory and NVMe capacity deliver strong density for high-throughput operational workloads. It is particularly well suited for in-memory databases, caching layers, analytics, and data-intensive backends.",
+  "og_description": "Vultr voc-m-24c-192gb-4800s-amd features 24 dedicated AMD EPYC vCPUs, 192 GB RAM, and 4800 GB NVMe SSD storage, offering top-tier memory bandwidth for data-intensive workloads.",
+  "meta_description": "Vultr voc-m-24c-192gb-4800s-amd delivers 24 dedicated AMD EPYC vCPUs, 192 GB RAM, and 4800 GB NVMe SSD storage for memory-intensive enterprise workloads.",
+  "tagline": "Dedicated AMD EPYC performance paired with 192 GB of high-bandwidth memory and fast local NVMe storage.",
   "bullet_points": [
-    "24 dedicated vCPUs via 12 physical AMD EPYC cores at 2.0 GHz",
-    "192 GB system memory (8 GB per vCPU)",
-    "Bundled 4800 GB local NVMe SSD storage",
-    "Top 10% large-block uncached memory read bandwidth (488.87 GB/sec)",
-    "Suited for in-memory caching, large databases, and ETL processing"
+    "24 dedicated vCPUs (12 physical cores at 2.0 GHz) powered by AMD EPYC",
+    "192 GB system memory offering an 8:1 RAM-to-vCPU allocation ratio",
+    "4800 GB bundled local NVMe SSD storage",
+    "Top-tier uncached memory bandwidth reaching 488 GB/sec read and 225 GB/sec write",
+    "Best fit for in-memory databases, Redis caching, batch ETL, and data backends"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }

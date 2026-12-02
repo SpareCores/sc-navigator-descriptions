@@ -1,19 +1,20 @@
 {
   "page": [
-    "Microsoft Azure E32pds_v7 is a memory-optimized virtual machine powered by a 64-bit ARM architecture running on the Microsoft Hyper-V hypervisor. The hardware profile supplies 32 dedicated vCPUs paired with 256 GB of system memory, yielding an 8 GB memory-to-core ratio. The server does not incorporate graphics processing units or hardware accelerators.",
-    "Local ephemeral storage is provided via 1888 GB of integrated NVMe SSD space, enabling high-throughput data processing for temporary volumes, paging, and scratch operations. In addition to local storage, the instance supports Azure Premium Storage for attached persistent disk volumes. Networking provisions include no complimentary public IPv4 addresses, necessitating virtual network configuration or private endpoint routing for external network egress.",
-    "The ARM processor architecture delivers high compute and memory density, providing strong operational cost efficiency for systems scaling across significant memory footprints. A architectural tradeoff is the absence of x86 vector extensions, requiring binaries to be compiled specifically for arm64. Given the balanced 1:8 compute-to-memory profile and bundled NVMe scratch disk, the instance is structured for in-memory databases, Redis caching layers, relational database engines, and memory-constrained analytical workloads."
+    "Microsoft Azure E32pds_v7 is a memory-optimized virtual machine instance deployed on the Hyper-V hypervisor. It runs on an arm64 processor architecture and provides 32 dedicated vCPUs alongside 256 GB of system RAM, maintaining an 8 GB per vCPU ratio. The configuration incorporates 1888 GB of local NVMe SSD storage and supports Premium Storage capabilities. The instance does not include GPU acceleration hardware or complimentary public IPv4 addresses.",
+    "The dedicated arm64 architecture combined with an elevated memory allocation allows for resource-dense operation and sustained data throughput. Incorporating 1888 GB of direct-attached NVMe storage ensures low-latency scratch and temporary disk operations without relying solely on remote disk volumes. Workloads deploying to this instance must maintain compatibility with ARM64 instruction sets, as x86 binaries and GPU computing frameworks are not supported on this platform.",
+    "This instance family is designed for memory-intensive enterprise tasks that also require fast local I/O. Primary workload applications include large in-memory databases, Redis caching layers, relational database management systems with heavy temporary table requirements, and large-scale data analytics pipelines."
   ],
-  "description": "Microsoft Azure E32pds_v7 is an arm64 memory-optimized virtual machine providing 32 dedicated vCPUs and 256 GB of system RAM, maintaining an 8 GB per vCPU allocation. Operated under Microsoft Hyper-V, the platform bundles 1888 GB of local NVMe SSD storage and supports Azure Premium Storage for persistent workloads. The configuration excludes GPUs and includes zero complimentary public IPv4 addresses. The ARM-based architecture provides efficient resource scaling and high memory density relative to standard compute classes, though software must support arm64 execution environments. With extensive memory capacity and fast local NVMe temporary storage, this instance is suited for in-memory caching solutions, large relational database backends, and high-throughput data processing tasks requiring substantial working memory.",
-  "og_description": "Microsoft Azure E32pds_v7 is an arm64 memory-optimized instance featuring 32 dedicated vCPUs, 256 GB RAM, and 1888 GB of fast local NVMe SSD storage for memory-intensive enterprise database and analytics workloads.",
-  "meta_description": "Microsoft Azure E32pds_v7 features 32 dedicated arm64 vCPUs, 256 GB RAM, and 1888 GB local NVMe SSD storage for memory-bound database workloads.",
-  "tagline": "Dedicated 32-core ARM memory optimization with 256 GB RAM and fast integrated local NVMe storage for memory-heavy enterprise database workloads.",
+  "description": "Microsoft Azure E32pds_v7 is an arm64-based memory-optimized instance providing 32 dedicated vCPUs and 256 GB of system memory, establishing an 8 GB per vCPU ratio. Operating under the Hyper-V hypervisor, the virtual machine integrates 1888 GB of local NVMe SSD storage and offers support for Premium Storage tiers. The instance contains no GPU accelerators and includes zero complimentary public IPv4 addresses. By combining an energy-efficient ARM processor architecture with substantial memory density and high-speed attached NVMe storage, the E32pds_v7 provides strong resource efficiency for memory-heavy operations requiring fast local read and write operations. The instance requires ARM-compatible software stacks, representing an architectural consideration for existing deployments. Typical workloads suited for this configuration include in-memory data processing, high-throughput relational databases, caching layers, and enterprise analytics pipelines.",
+  "og_description": "Microsoft Azure E32pds_v7 is an arm64 memory-optimized virtual machine featuring 32 dedicated vCPUs, 256 GB RAM, and 1888 GB of local NVMe SSD storage designed for database and memory-bound enterprise workloads.",
+  "meta_description": "Microsoft Azure E32pds_v7 offers 32 arm64 vCPUs, 256 GB memory, and 1888 GB local NVMe SSD storage for memory-intensive and database workloads.",
+  "tagline": "High-density ARM64 memory optimization delivering thirty-two dedicated cores, 256 GB of RAM, and fast local NVMe SSD storage for database environments.",
   "bullet_points": [
-    "32 dedicated vCPUs based on 64-bit ARM architecture",
-    "256 GB system memory providing 8 GB RAM per vCPU",
-    "1888 GB local NVMe SSD ephemeral storage bundled",
-    "Support for Azure Premium Storage persistent volumes",
-    "Tailored for in-memory databases, distributed caches, and data processing"
+    "32 dedicated vCPUs built on 64-bit ARM architecture",
+    "256 GB total system memory with an 8 GB per vCPU ratio",
+    "1888 GB high-speed local NVMe SSD storage",
+    "Hyper-V virtualization with Azure Premium Storage support",
+    "No bundled GPUs and zero complimentary public IPv4 addresses",
+    "Engineered for in-memory databases, caching tiers, and analytics pipelines"
   ],
   "categories": [
     "Memory Optimized",

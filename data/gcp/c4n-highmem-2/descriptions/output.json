@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform c4n-highmem-2 is an instance within the Network Optimized server family based on the x86_64 architecture. It provides 2 dedicated vCPUs and 15.0 GB of RAM, yielding a high memory-to-core allocation of 7.5 GB per vCPU. The hardware specification contains no local disk storage, requiring external networked persistent storage, and incorporates 0 GPUs.",
-    "The configuration provides dedicated execution threads that prevent CPU contention from neighboring virtual machines. While benchmark data is unavailable for this specific profile, the allocation of 7.5 GB of memory per core allows workloads with modest processing demands to maintain moderate dataset sizes in RAM without requiring higher vCPU tiers. Network deployments require separate configuration for external addressing, as zero complimentary public IPv4 addresses are provisioned.",
-    "Workloads mapped to the c4n-highmem-2 profile include network proxies, in-memory caching nodes, intermediate telemetry buffers, small relational databases, and lightweight backend services requiring higher memory-per-core allocations than standard compute configurations."
+    "Google Cloud Platform c4n-highmem-2 is an instance within the Network Optimized machine family, utilizing KVM virtualization on the x86_64 architecture. The server is configured with 2 dedicated vCPUs and 15.0 GB of system memory, providing a high memory-to-core ratio of 7.5 GB of RAM per vCPU. It does not include hardware accelerators, providing zero GPUs, and includes zero complimentary public IPv4 addresses.",
+    "Storage architecture relies entirely on external persistent volumes, as the server has no bundled local storage. Empirical benchmark measurements across raw compute, memory bandwidth, compression, and application workloads are not available for this configuration, meaning raw execution throughput must be evaluated through empirical platform metrics.",
+    "From an operational tradeoff perspective, the high RAM allocation relative to its low core count makes it cost-efficient for memory-buffered networking workloads without paying for surplus CPU capacity. The absence of local disk implies that IOPS and throughput depend on remote disk provisioning. Google Cloud Platform c4n-highmem-2 is suitable for network gateways, lightweight in-memory caching nodes, connection proxies, and message queuing services requiring elevated memory overhead per worker thread."
   ],
-  "description": "Google Cloud Platform c4n-highmem-2 is an x86_64 compute instance belonging to the Network Optimized family. It provides 2 dedicated vCPUs paired with 15.0 GB of RAM, offering a high memory-to-vCPU ratio of 7.5 GB per core. The machine does not include onboard local storage, necessitating reliance on remote storage volumes, and features no hardware acceleration or complimentary public IPv4 addresses. With dedicated processing cores, the instance avoids resource contention typical of shared infrastructure while offering substantial memory headroom for smaller CPU configurations. This configuration targets memory-intensive networked services, lightweight caching layers, proxy routing, and microservice components that require dedicated execution stability alongside large memory allocations relative to overall core count.",
-  "og_description": "Google Cloud Platform c4n-highmem-2 is a network-optimized x86_64 server with 2 dedicated vCPUs, 15 GB of RAM, zero integrated local storage, and no complimentary public IPv4 addresses.",
-  "meta_description": "Google Cloud Platform c4n-highmem-2 features 2 dedicated x86_64 vCPUs and 15 GB of RAM in a network-optimized architecture without bundled local storage.",
-  "tagline": "A two-core x86_64 configuration delivering 7.5 GB of RAM per dedicated vCPU for network-oriented and memory-heavy micro-workloads.",
+  "description": "Google Cloud Platform c4n-highmem-2 is a Network Optimized instance operating on the x86_64 architecture with dedicated KVM virtualization. The configuration delivers 2 dedicated vCPUs and 15.0 GB of system RAM, providing an elevated memory allocation of 7.5 GB per vCPU. The instance does not include bundled local storage or integrated GPU accelerators, relying on external network-attached volumes for data retention and operating without complimentary public IPv4 addresses. Lacking local scratch storage and hardware accelerators, the system prioritizes memory-to-core density for workloads with moderate computational needs. The dedicated core provisioning avoids resource contention, making it structurally advantageous for network services requiring sizable in-memory buffers. This hardware layout is suited for microservices, network proxies, in-memory message brokers, lightweight data ingestion nodes, and edge API routers that benefit from substantial memory per thread.",
+  "og_description": "Google Cloud Platform c4n-highmem-2 is a network-optimized x86_64 virtual machine offering 2 dedicated vCPUs, 15.0 GB of RAM, and zero bundled local storage for memory-dense networking workloads.",
+  "meta_description": "Google Cloud Platform c4n-highmem-2 is a network-optimized x86_64 virtual machine featuring 2 dedicated vCPUs, 15 GB of RAM, and external storage reliance.",
+  "tagline": "A dual-core virtual machine pairing dedicated x86 compute with high memory capacity for memory-focused network routing, proxying, and distributed microservices.",
   "bullet_points": [
-    "2 dedicated x86_64 processor cores",
-    "15.0 GB RAM providing 7.5 GB memory per vCPU",
-    "Network Optimized instance family architecture",
-    "Zero integrated local storage and no GPU accelerators",
-    "Applicable for caching tiers, proxy routing, and in-memory services"
+    "2 dedicated x86_64 vCPUs on KVM virtualization",
+    "15.0 GB total system memory (7.5 GB RAM per vCPU)",
+    "No bundled local storage, requiring network-attached block volumes",
+    "Zero integrated GPUs and zero complimentary public IPv4 addresses",
+    "Architected for network proxies, API gateways, and light in-memory caches"
   ],
   "categories": [
     "Memory Optimized",

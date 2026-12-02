@@ -1,23 +1,24 @@
 {
   "page": [
-    "Microsoft Azure E96d_v5 is a memory-optimized virtual machine instance running on Microsoft Hyper-V. It is powered by a dedicated 2.8 GHz Intel Xeon 8370C processor built on x86_64 architecture, providing 48 physical cores and 96 vCPUs via two threads per core. The instance is configured with 672.0 GB of system memory, yielding 7.0 GB of RAM per vCPU. Hardware features include 48 MB of L3 cache, instruction set extensions such as AVX-512 with VNNI, and cryptographic acceleration via AES and SHA-NI. The instance contains zero GPUs.",
-    "The configuration includes 3,865 GB of integrated local SSD storage. In synthetic evaluations, the platform demonstrates strong multi-threaded execution across its 96 vCPUs, evidenced by top-quartile results in stress-ng multi-core testing, multi-threaded bzip3 decompression, and Geekbench multi-core workloads. Memory throughput is substantial, measuring 327.92 GB/sec for uncached large-block reads and 134.17 GB/sec for writes. PassMark database tests recorded 30,002.78 operations, complemented by Redis SET throughput reaching 88.48 million operations per second. Hardware encryption tests register in the top ten percent due to dedicated vector AES extensions.",
-    "Single-threaded metrics, including single-core stress-ng and Geekbench evaluations, remain in the middle fifty percent, reflecting the baseline 2.8 GHz clock speed rather than single-thread frequency optimization. Without discrete GPUs, large language model text generation throughput diminishes sharply, reaching weak performance levels on 70B parameter models. The bundled local storage and high memory footprint deliver operational efficiency for stateful, memory-heavy workloads without requiring external network storage for temporary files. The instance fits in-memory databases, large-scale Redis caching layers, relational database hosting, and high-throughput static web serving."
+    "Microsoft Azure E96d_v5 is a memory-optimized virtual machine built on the Hyper-V hypervisor. The instance is powered by dedicated Intel Xeon Platinum 8370C processors running at a base clock speed of 2.8 GHz on the x86_64 architecture. It provides 96 vCPUs distributed across 48 physical cores with simultaneous multithreading enabled. The system features 48 MB of L3 cache alongside standard cryptographic and vector instruction sets, including AVX-512, VAES, and SHA-NI.",
+    "Hardware provisioning pairs the 96 vCPUs with 672 GB of system memory, providing a high ratio of 7 GB of RAM per vCPU. Storage architecture includes a bundled 3,865 GB local NVMe-class solid-state drive dedicated to temporary, scratch, or caching use. The server operates without discrete GPU acceleration, relying entirely on the central processor array for computational throughput.",
+    "Benchmark results demonstrate strong parallel processing capabilities, evidenced by a multi-core Geekbench score of 17,679 and a stress-ng multi-core rating in the top 25% of evaluated cloud hardware. Memory subsystem measurements confirm high throughput, reaching 327.92 GB/sec for large un-cached reads and over 5,000 GB/sec for cached read operations. Micro-benchmarking also records top-tier cryptographic execution and 88.48 million operations per second on Redis SET tasks. However, single-threaded execution and large-parameter LLM generation (2.68 tokens/sec on 70B models) remain constrained by per-core clock bounds.",
+    "The qualitative hardware balance positions the E96d_v5 as a cost-effective consolidation target for high-density transactional databases, large-scale Redis in-memory caches, data analytics pipelines, and I/O-intensive enterprise applications requiring substantial RAM and local temporary disk space."
   ],
-  "description": "Microsoft Azure E96d_v5 is a memory-optimized virtual machine featuring 96 vCPUs and 48 physical cores powered by a dedicated 2.8 GHz Intel Xeon 8370C processor on the x86_64 architecture. The system provides 672.0 GB of RAM alongside 3,865 GB of attached local SSD storage. It incorporates AVX-512 and cryptographic accelerators, yielding top-tier encryption performance and top-quartile multi-core benchmark results in stress-ng and Geekbench. While single-thread benchmarks place in the median range and absence of a GPU restricts large-scale machine learning inference, memory subsystem benchmarks demonstrate strong throughput with 327.92 GB/sec read bandwidth. The included high-capacity local SSD offers efficient local caching and high IOPS without separate block storage overhead. The instance is suited for in-memory databases, Redis caching clusters, high-concurrency relational database workloads, and high-volume static data processing.",
-  "og_description": "Microsoft Azure E96d_v5 is a memory-optimized instance featuring 96 vCPUs, 672 GB RAM, and 3,865 GB local SSD storage on Intel Xeon 8370C hardware, tailored for large database and memory-bound workloads.",
-  "meta_description": "Microsoft Azure E96d_v5 is a memory-optimized server offering 96 vCPUs, 672 GB of RAM, and 3,865 GB of local SSD storage for demanding database workloads.",
-  "tagline": "A memory-optimized 96-vCPU platform pairing 672 GB RAM with 3.8 TB local SSD storage for high-concurrency data caching and database operations.",
+  "description": "Microsoft Azure E96d_v5 is a memory-optimized virtual machine powered by 96 vCPUs from dedicated Intel Xeon 8370C processors running at 2.8 GHz on the x86_64 architecture. It features 672 GB of system memory, offering 7 GB of RAM per vCPU, and integrates 3,865 GB of local SSD storage without discrete GPU hardware. Benchmark evaluations highlight strong multi-core and memory subsystem performance, including top-tier cryptographic rates, 88.48 million Redis operations per second, and sustained multi-core compute throughput, balanced against average single-thread results. The dense memory configuration and fast bundled local storage make this instance technically suited for enterprise relational databases, distributed in-memory data grids, ETL pipelines, and high-concurrency analytical workloads.",
+  "og_description": "Microsoft Azure E96d_v5 is a memory-optimized instance featuring 96 vCPUs on Intel Xeon 8370C processors, 672 GB RAM, and a bundled 3,865 GB local SSD designed for memory-intensive enterprise workloads.",
+  "meta_description": "Microsoft Azure E96d_v5 features 96 vCPUs, 672 GB RAM, and 3,865 GB local SSD storage, delivering high memory density for relational and in-memory databases.",
+  "tagline": "High-density memory-optimized architecture combining 96 vCPUs, 672 GB RAM, and 3.8 TB of bundled local SSD storage.",
   "bullet_points": [
-    "96 vCPUs and 48 physical cores via a dedicated 2.8 GHz Intel Xeon 8370C processor",
-    "672 GB system memory providing 7.0 GB RAM per virtual core",
-    "3,865 GB integrated local SSD storage for low-latency scratch data",
-    "Hardware-accelerated AVX-512 and AES encryption with top-tier cryptographic performance",
-    "High-throughput memory bus sustaining 327 GB/sec uncached sequential read speeds",
-    "Well-matched for large in-memory databases, Redis clusters, and relational data engines"
+    "96 vCPUs powered by dedicated Intel Xeon 8370C processors running at 2.8 GHz",
+    "672 GB system memory providing 7.0 GB of RAM per vCPU",
+    "Bundled 3,865 GB local solid-state storage for high-speed scratch and swap space",
+    "Top-tier cryptographic performance and strong multi-core compute metrics",
+    "Suited for enterprise relational databases, distributed in-memory caches, and analytics pipelines"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

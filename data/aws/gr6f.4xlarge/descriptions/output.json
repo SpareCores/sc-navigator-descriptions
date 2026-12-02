@@ -1,23 +1,23 @@
 {
   "page": [
-    "Amazon Web Services gr6f.4xlarge is an accelerated computing instance powered by the Nitro hypervisor and an AMD EPYC 7R13 processor clocked at 3.4 GHz. The instance provisions 16 virtual CPUs across 8 physical cores with simultaneous multithreading enabled. It features a memory-dense footprint of 128.0 GB of DDR4 system RAM operating at 3 GHz, establishing an 8 GB per vCPU allocation ratio. Acceleration is supplied by a partitioned NVIDIA Ada Lovelace L4 GPU delivering 11 GB of VRAM. Ephemeral high-speed storage is integrated directly via a dedicated 450 GB NVMe SSD, complemented by a 10 Gbps baseline network bandwidth profile.",
-    "Benchmark measurements indicate specialized strengths alongside specific architectural bottlenecks. The instance achieves top-tier results in small and medium large language model prompt processing, recording 4224.69 tokens per second on a 135M model and 1052.79 tokens per second on a 7B model. Single-core compute capability is strong, evidenced by a stress-ng score of 2988.59. Conversely, multi-core computational throughput and general compute benchmarks, including Geekbench and PassMark, fall into the middle 50% tier. Large-block uncached memory read and write bandwidths register in the bottom quartile, reflecting DDR4 architectural limits during sustained non-cached memory access cycles.",
-    "The qualitative cost-efficiency model favors scenarios requiring high system memory density coupled with entry-level GPU offloading, avoiding the overhead of full enterprise GPU configurations. However, workloads dependent on massive uncached memory bandwidth or full GPU resource isolation face measurable tradeoffs due to fractional GPU slicing and DDR4 throughput. Amazon Web Services gr6f.4xlarge is best suited for visual computing, graphics-intensive workloads, moderate-scale machine learning inference, real-time audio or video streaming pipelines, and memory-heavy database environments requiring local NVMe scratch space."
+    "Amazon Web Services gr6f.4xlarge is an accelerated computing instance hosted on the AWS Nitro hypervisor. The instance is powered by an AMD EPYC 7R13 processor operating at 3.4 GHz, delivering 16 dedicated vCPUs across 8 physical cores with simultaneous multithreading enabled. It features 128 GB of DDR4 memory clocked at 3 GHz, establishing a high 1:8 vCPU-to-memory ratio. Hardware acceleration is provided by a fractional 0.5 partition of an NVIDIA Ada Lovelace L4 GPU with 11 GB of VRAM. Built-in storage includes a 450 GB NVMe SSD, complemented by a 10 Gbps baseline network bandwidth.",
+    "Benchmark results show notable strengths in graphics and model ingestion tasks, led by top 10% prompt processing throughput across small (135M) and medium (7B) language models. Single-core processor throughput ranks in the top 25% under stress-ng testing, while overall multi-core and general compute metrics in Geekbench and PassMark maintain steady mid-range performance. A distinct tradeoff appears in uncached memory bandwidth tests, where large-block read and write transfers register in the bottom 25% category.",
+    "The resource balance makes the gr6f.4xlarge cost-efficient for workloads that need dedicated GPU acceleration and substantial system memory without the overhead of a full enterprise accelerator. It is well matched for mid-sized LLM inference pipelines, graphics virtualization, real-time video processing, and data-intensive caching systems."
   ],
-  "description": "Amazon Web Services gr6f.4xlarge is a memory-dense accelerated computing server configured with 16 vCPUs (8 physical cores) on an AMD EPYC 7R13 processor operating at 3.4 GHz. It pairs 128.0 GB of DDR4 system memory with a fractional NVIDIA Ada Lovelace L4 GPU providing 11 GB of VRAM, a 450 GB local NVMe SSD, and 10 Gbps baseline network throughput. Performance testing shows exceptional prompt processing rates for small and medium language models alongside strong single-core CPU execution. Multi-threaded processing and cached application benchmarks demonstrate consistent mid-tier behavior, though uncached large-block memory throughput remains constrained. The instance provides a cost-effective alternative to full GPU deployments by combining high RAM capacity with fractional accelerator hardware, making it well suited for graphics streaming, AI inference, and memory-intensive analytical workloads.",
-  "og_description": "Amazon Web Services gr6f.4xlarge features 16 vCPUs on an AMD EPYC 7R13 processor, 128 GB RAM, a 450 GB NVMe SSD, and a fractional NVIDIA L4 GPU with 11 GB VRAM for memory-intensive accelerated workloads.",
-  "meta_description": "Amazon Web Services gr6f.4xlarge provides 16 vCPUs, 128 GB RAM, an NVIDIA L4 GPU partition with 11 GB VRAM, and a 450 GB NVMe SSD on AWS Nitro.",
-  "tagline": "High-memory computing paired with fractional Ada Lovelace GPU acceleration and local NVMe storage for graphics and inference workloads.",
+  "description": "Amazon Web Services gr6f.4xlarge is an accelerated computing instance featuring an AMD EPYC 7R13 processor with 16 dedicated vCPUs, 128 GB of DDR4 memory, and a 0.5 partitioned NVIDIA Ada Lovelace L4 GPU with 11 GB of VRAM. Managed under the AWS Nitro hypervisor, the platform integrates 450 GB of local NVMe SSD storage and 10 Gbps baseline network bandwidth. Benchmark evaluations highlight top-tier prompt processing throughput in machine learning inference alongside upper-quartile single-core CPU execution. Conversely, uncached large-block memory read and write bandwidth reflects lower-tier results. Combining high memory capacity per core with targeted GPU acceleration and fast local NVMe storage, this configuration serves machine learning inference, graphics virtualization, media streaming, and memory-heavy application deployments.",
+  "og_description": "Amazon Web Services gr6f.4xlarge combines 16 vCPUs on an AMD EPYC 7R13 CPU, 128 GB DDR4 RAM, a fractional NVIDIA L4 GPU with 11 GB VRAM, and 450 GB NVMe SSD storage on Nitro hypervisor.",
+  "meta_description": "Amazon Web Services gr6f.4xlarge provides 16 vCPUs, 128 GB RAM, an NVIDIA L4 GPU with 11 GB VRAM, and 450 GB NVMe SSD storage for accelerated tasks.",
+  "tagline": "An accelerated memory-rich computing instance delivering partitioned GPU acceleration, fast local NVMe storage, and high-throughput prompt processing for intelligent workloads.",
   "bullet_points": [
-    "AMD EPYC 7R13 processor with 16 vCPUs (8 physical cores) at 3.4 GHz",
-    "128.0 GB DDR4 memory providing an 8 GB per vCPU allocation ratio",
-    "NVIDIA Ada Lovelace L4 accelerator partition with 11 GB VRAM",
-    "450 GB high-throughput local NVMe SSD storage and 10 Gbps networking",
-    "Best fit for AI prompt processing, graphics rendering, and memory-heavy workloads"
+    "16 dedicated vCPUs from an AMD EPYC 7R13 processor clocked at 3.4 GHz",
+    "128 GB DDR4 system memory supporting a 1:8 vCPU-to-RAM ratio",
+    "Partitioned 0.5 NVIDIA Ada Lovelace L4 GPU with 11 GB of VRAM",
+    "Bundled 450 GB local NVMe SSD and 10 Gbps baseline networking",
+    "Top-tier performance in small and medium model prompt processing",
+    "Suited for machine learning inference, graphics rendering, and caching databases"
   ],
   "categories": [
     "GPU Accelerated",
-    "Memory Optimized",
-    "Storage & Database"
+    "Memory Optimized"
   ]
 }

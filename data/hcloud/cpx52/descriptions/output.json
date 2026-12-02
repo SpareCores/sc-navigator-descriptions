@@ -1,23 +1,24 @@
 {
   "page": [
-    "Hetzner Cloud cpx52 is an x86_64 virtual instance hosted via the QEMU hypervisor, equipped with 12 shared AMD EPYC processor cores operating at a base frequency of 2.0 GHz. The CPU architecture provides 32 KB of L1 data cache per core, 1.0 MB of L2 cache per core, and 32 MB of shared L3 cache. It incorporates vector and cryptographic instruction sets including AVX-512 with VNNI and BF16, AES, VAES, and SHA-NI. The server is configured with 23.0 GB of system memory, yielding 1.95 GB per core, and includes 480 GB of local NVMe SSD storage without an integrated discrete GPU or complimentary IPv4 address.",
-    "Benchmark assessments highlight notable memory throughput and consistent compute capacity. Uncached memory bandwidth testing achieved read speeds of 220.50 GB/s and write speeds of 143.81 GB/s, corroborated by an upper-quartile PassMark memory score of 2,832.27. Processing capacity registered in the middle tier for multi-threaded loads, yielding a Geekbench multi-core score of 11,768.0 and a PassMark CPU score of 28,868.84. In lightweight inference evaluations, the configuration generated 304.2 tokens per second for a 135M model and 33.91 tokens per second for a 7B model. Web serving throughput reached 12.52 GB/s, while Redis SET operations achieved 32.74 million operations per second.",
-    "Because it relies on shared CPU scheduling, the instance carries the tradeoff of potential resource contention under dense neighbor multi-tenancy. Nonetheless, the high core density paired with high memory bandwidth and onboard NVMe storage provides qualitative cost efficiency for compute-bound tasks with a roughly 1:2 memory-to-core profile. The platform is functionally suited for software compilation pipelines, static web delivery, batch compression, caching databases, and small to medium CPU-based language model inference."
+    "Hetzner Cloud cpx52 is an x86_64 virtual server instance configured with 12 shared AMD EPYC virtual cores running at 2.0 GHz, 23.0 GB of memory (approximately 1.95 GB per core), and 480 GB of local NVMe SSD storage. The AMD processor features 32 MB of L3 cache alongside modern instruction sets, including AVX-512 (f, vnni, bf16) and cryptographic accelerations such as AES, VAES, and SHA-NI. It does not include dedicated GPU accelerators.",
+    "Benchmark results show balanced performance across compute and memory workloads. The instance registers top 25% results in single-core stress-ng tests (3041.68) and large-block memory bandwidth benchmarks, delivering 220.5 GB/sec read and 143.81 GB/sec write throughput. Multi-core performance metrics, such as a Geekbench multi-core score of 11768.0 and a multi-core stress-ng score of 36626.57, fall into the middle 50% tier, which is consistent with shared CPU core scheduling. It also exhibits strong throughput in lightweight CPU-driven inference tasks, processing 2446.6 tokens per second on small 135M language models.",
+    "With a roughly 1:2 vCPU-to-RAM ratio and 480 GB of attached NVMe storage, the cpx52 offers solid qualitative resource density for compute-centric multi-threaded workloads without memory overhead. However, the shared core topology means extreme sustained compute loads may experience contention compared to dedicated-core hardware classes.",
+    "The cpx52 is well suited for continuous integration pipelines, Clang software builds, web serving fleets, application backends, and lightweight CPU-based inference services requiring fast local disk I/O."
   ],
-  "description": "Hetzner Cloud cpx52 is a compute-focused x86_64 virtual instance powered by 12 shared AMD EPYC cores operating at 2.0 GHz, paired with 23.0 GB of memory and 480 GB of local NVMe SSD storage. Operating under QEMU, the processor features 32 MB of L3 cache along with AVX-512 and cryptographic hardware extensions. In benchmark assessments, the instance displays strong memory performance, attaining uncached large-block read speeds of 220.5 GB/s and write speeds of 143.81 GB/s. Computational metrics place it in the mid-range across multi-core workloads, delivering a Geekbench multi-core score of 11,768.0 and a PassMark CPU score of 28,868.84. Small and medium language model text generation achieves strong throughput, measuring 304.2 tokens per second for a 135M model and 33.91 tokens per second for a 7B model. With its 1:2 RAM-to-vCPU ratio and high I/O throughput, cpx52 is suitable for software compilation, caching, batch data processing, and lightweight inference.",
-  "og_description": "Hetzner Cloud cpx52 provides 12 shared AMD EPYC cores, 23.0 GB of RAM, and 480 GB of local NVMe SSD storage. It delivers high memory bandwidth and solid CPU throughput for multi-threaded compute workloads.",
-  "meta_description": "Hetzner Cloud cpx52 features 12 shared AMD EPYC cores, 23.0 GB RAM, and a 480 GB NVMe SSD, balanced for multi-threaded compute and caching workloads.",
-  "tagline": "Shared twelve-core AMD EPYC compute instance pairing 23 GB RAM and fast NVMe storage for memory-intensive multi-threaded applications.",
+  "description": "Hetzner Cloud cpx52 is an x86_64 cloud instance equipped with 12 shared AMD EPYC cores at 2.0 GHz, 23.0 GB of system memory, and 480 GB of local NVMe SSD storage, without dedicated GPU acceleration. Supporting AVX-512 and hardware cryptographic instructions, the server demonstrates strong single-core compute performance and upper-quartile uncached memory bandwidth exceeding 220 GB/sec for reads. Multi-core execution ranks in the middle 50% bracket across standard benchmarks like Geekbench (11768.0) and PassMark (28868.84), reflecting its shared CPU allocation model. The instance also delivers high efficiency in small LLM text generation and token processing. Given its balanced 1:2 core-to-memory configuration and ample NVMe disk space, the cpx52 is appropriate for multi-threaded build jobs, CI/CD runners, containerized backend services, and intermediate database workloads.",
+  "og_description": "Hetzner Cloud cpx52 provides 12 shared AMD EPYC vCPUs, 23 GB RAM, and 480 GB local NVMe storage. Benchmarks highlight strong single-core speed and memory bandwidth for multi-threaded tasks.",
+  "meta_description": "Hetzner Cloud cpx52 features 12 shared AMD EPYC vCPUs, 23 GB RAM, and 480 GB NVMe storage, delivering balanced multi-core compute and fast memory throughput.",
+  "tagline": "Twelve shared AMD EPYC cores, 23 GB RAM, and 480 GB NVMe SSD storage for compute-focused applications.",
   "bullet_points": [
     "12 shared AMD EPYC vCPUs clocked at 2.0 GHz with AVX-512 extensions",
-    "23.0 GB system RAM with strong uncached memory bandwidth",
-    "Integrated 480 GB local NVMe SSD storage",
-    "Solid mid-range CPU compute and small-model inference throughput",
-    "Suited for software compilation, caching layers, and web serving"
+    "23.0 GB of system RAM with high uncached memory throughput",
+    "480 GB bundled local NVMe SSD storage",
+    "Top-tier small model CPU inference and single-core stress-ng benchmarks",
+    "Well suited for CI/CD runners, compilation tasks, and web backends"
   ],
   "categories": [
     "Compute Optimized",
-    "General Purpose",
+    "Burstable & Budget",
     "Storage & Database"
   ]
 }

@@ -1,21 +1,22 @@
 {
   "page": [
-    "Microsoft Azure M128ms_v2 is a memory-optimized virtual machine instance belonging to the MSMediumMemoryv2 family, virtualized on Microsoft Hyper-V. Built upon 64-bit x86 Intel processor architecture, the instance provides 128 dedicated vCPUs coupled with 3892.0 GB of system memory. This yields a high memory density of approximately 30.41 GB per core, positioning the server for environments requiring large working sets to reside continuously in system memory. The instance does not include integrated graphics processing units.",
-    "Storage architecture relies entirely on external disks, as the M128ms_v2 features no bundled local instance storage. It supports Azure Premium Storage for external disk volumes to handle operating system and database persistence. Networking configurations do not provision complimentary public IPv4 addresses by default, relying instead on configured virtual networks, private addressing, or dedicated public IP resources.",
-    "Given its massive memory capacity and dedicated compute allocation, the instance is targeted toward extreme memory-bound enterprise applications. It is suited for in-memory databases such as SAP HANA, massive relational database management systems, in-memory data analytics engines, and enterprise resource planning platforms where high memory capacity minimizes disk fetch latency."
+    "Microsoft Azure M128ms_v2 is a dedicated memory-optimized virtual machine belonging to the MSMediumMemoryv2 family. Running on the Hyper-V hypervisor, the instance supplies 128 dedicated vCPUs built on the x86_64 architecture using Intel processors. With 3892.0 GB of total system RAM, the configuration provides approximately 30.41 GB of memory per core. It operates without bundled local storage and includes zero dedicated GPUs, relying instead on network-attached Premium Storage capabilities for persistence.",
+    "The core strength of the M128ms_v2 lies in its extreme memory-to-vCPU ratio of roughly 30:1, positioning it well above typical compute-oriented architectures. The dedicated vCPU assignment ensures isolated compute resources without multi-tenant cpu-stealing overhead. The primary hardware tradeoff is the total absence of internal, local NVMe or ephemeral SSD storage, necessitating adequate network storage provisioning to prevent I/O bottlenecks when writing data to disk.",
+    "From a cost efficiency standpoint, this server targets enterprise architectures that require consolidated, monolithic scale in RAM rather than distributed micro-instances. Running memory-intensive enterprise software on a single instance of this scale eliminates the overhead of managing distributed cluster synchronization across smaller nodes. Suitable workloads include massive in-memory databases such as SAP HANA, large-scale relational database engines, heavy enterprise resource planning systems, and complex in-memory analytics pipelines."
   ],
-  "description": "Microsoft Azure M128ms_v2 is a dedicated memory-optimized virtual machine within the MSMediumMemoryv2 family, managed via Microsoft Hyper-V. Built upon 64-bit x86 Intel architecture, it provides 128 dedicated vCPUs and 3892.0 GB of RAM, translating to roughly 30.41 GB of memory per core. The instance includes no bundled local storage, requiring attached remote disks such as Premium Storage for persistent file and operating system volumes, and it does not include discrete GPU accelerators or complimentary public IPv4 addresses. With its massive memory-to-vCPU allocation, the M128ms_v2 delivers high resource density for workloads requiring vast amounts of real-time in-memory data processing. It is engineered primarily for extreme enterprise database deployments, in-memory analytics systems, enterprise resource planning platforms such as SAP HANA, and large-scale transactional workloads that demand expansive RAM capacities.",
-  "og_description": "Microsoft Azure M128ms_v2 is a dedicated memory-optimized virtual machine powered by Intel x86_64 processors, delivering 128 vCPUs and 3892 GB of RAM for large enterprise in-memory database workloads.",
-  "meta_description": "Microsoft Azure M128ms_v2 is a memory-optimized instance featuring 128 dedicated x86_64 Intel vCPUs, 3892 GB of RAM, and support for Premium Storage.",
-  "tagline": "High-density memory-optimized architecture featuring 128 dedicated x86_64 cores and 3.8 terabytes of system memory for demanding enterprise in-memory database deployments.",
+  "description": "Microsoft Azure M128ms_v2 is an x86_64 memory-optimized virtual machine within the MSMediumMemoryv2 series, powered by Intel processors. Running under the Hyper-V hypervisor, the server provides 128 dedicated vCPUs and an expansive 3892.0 GB of memory, resulting in roughly 30.41 GB of RAM per vCPU. The instance is GPU-free and does not include bundled local disk storage, depending instead on Azure Premium Storage capabilities for non-volatile data requirements. Because it dedicates high core counts alongside exceptional memory density, it minimizes distributed overhead for monolithic systems. The M128ms_v2 is built specifically for ultra-large in-memory databases like SAP HANA, extensive relational database servers, real-time analytics platforms, and intensive enterprise business systems requiring massive memory capacity on a single node.",
+  "og_description": "Microsoft Azure M128ms_v2 is a memory-optimized VM featuring 128 dedicated Intel x86_64 vCPUs and 3892.0 GB of RAM. It lacks local storage and is engineered for large in-memory databases.",
+  "meta_description": "Microsoft Azure M128ms_v2 provides 128 dedicated x86_64 vCPUs and 3892.0 GB of RAM. Optimized for large enterprise in-memory databases without local disks.",
+  "tagline": "Ultra-high memory capacity instance with 128 dedicated cores and 3.9 TB of RAM for massive enterprise workloads.",
   "bullet_points": [
-    "128 dedicated x86_64 Intel vCPUs",
-    "3892.0 GB total system memory (30.41 GB per core)",
-    "Support for Premium Storage (no local storage bundled)",
-    "Zero integrated GPU hardware",
-    "Tailored for SAP HANA, in-memory databases, and high-capacity data analytics"
+    "128 dedicated x86_64 Intel vCPUs running on Hyper-V",
+    "3892.0 GB total RAM providing approximately 30.41 GB per vCPU",
+    "Zero bundled local disk storage; relies on Premium Storage capabilities",
+    "GPU-free configuration focused on memory density",
+    "Engineered for SAP HANA, large in-memory caching, and enterprise databases"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Storage & Database"
   ]
 }
