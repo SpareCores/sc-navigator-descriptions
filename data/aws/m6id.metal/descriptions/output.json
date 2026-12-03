@@ -1,26 +1,23 @@
 {
   "page": [
-    "Amazon Web Services m6id.metal is a bare-metal general-purpose server powered by dedicated 3rd Generation Intel Xeon Scalable 8375C processors. The system delivers 64 physical cores and 128 vCPUs running at 3.5 GHz on an x86_64 architecture, paired with 54 MB of L3 cache. It incorporates 512.0 GB of DDR4 system memory running at 3 GHz, maintaining a balanced 1:4 vCPU-to-memory ratio of 4.0 GB per vCPU. Hardware-level virtualization (VMX) is directly accessible without hypervisor overhead, alongside specialized vector extensions such as AVX-512 and AVX-512 VNNI.",
-    "Integrated local storage is provided via 7,600 GB of NVMe SSD instance store capacity, addressing high-throughput, low-latency requirements without routing data through network-attached storage. Networking capabilities feature a baseline bandwidth of 50 Gbps. The server operates without discrete GPU hardware accelerators, relying entirely on the host CPU for all compute workloads.",
-    "Benchmark results indicate strong multi-threaded and memory-intensive throughput. In stress-ng, multi-core CPU performance reached 125,020.56, placing it in the top 25% bracket, while single-core performance registered 1,909.88 in the middle 50%. The PassMark CPU test yielded 87,921.99, boosted by strong results in cryptographic routines (113,057.93) and extended instruction sets (108,757.11). Memory subsystem benchmarks demonstrated uncached large-block read bandwidth of 339.2 GB/sec and write bandwidth of 133.21 GB/sec.",
-    "Application-level performance tests reflect high concurrent execution capacity, with Redis SET throughput achieving 111.37 million operations per second and static web serving throughput hitting 73.53 GB/sec. Large-scale software builds via Clang registered 53,730.0 in Geekbench. CPU-driven LLM inference delivers strong prompt processing throughput across small and medium models, though token generation speeds remain moderate due to the lack of dedicated GPU hardware.",
-    "The hardware configuration provides high resource density by packing 128 dedicated compute threads, 512 GB of RAM, and fast local NVMe storage into a single bare-metal deployment. This design suits relational database clusters, large Redis caching tiers, continuous integration build farms, container hosts, and transactional enterprise workloads that need high NVMe IOPS and high network throughput without virtualization penalties."
+    "Amazon Web Services m6id.metal is a bare-metal general-purpose server powered by dual Intel Xeon 8375C processors. The system delivers 64 physical cores and 128 execution threads running on an x86_64 architecture with a clock speed of 3.5 GHz. It includes 54 MB of L3 cache, 512.0 GB of DDR4 system memory running at 3 GHz, and direct bare-metal access without hypervisor virtualization. For high-speed local I/O, the instance integrates 7600 GB of NVMe SSD storage and connects to network fabrics with a 50 Gbps baseline network bandwidth.",
+    "Benchmark results demonstrate strong parallel computing capabilities, highlighted by top-tier standings in PassMark CPU extended instructions and encryption workloads. Multi-threaded performance is high, scoring within the top 25 percent across stress-ng multi-core tests, Geekbench multi-core evaluations, and PassMark database operations. In high-concurrency storage and web serving benchmarks, the configuration achieves over 111 million Redis SET operations per second and 73.53 GB/sec in static web throughput. Single-core performance metrics in stress-ng and Geekbench place in the average tier, reflecting balanced per-core throughput designed for scalable multi-threaded density rather than peak single-threaded execution.",
+    "The hardware configuration provides high operational efficiency for environments requiring unvirtualized hardware access alongside large local NVMe storage and balanced memory density of 4.0 GB per core. The absence of hypervisor overhead optimizes resource utilization for large production databases, high-throughput in-memory caches, software compilation clusters, and low-latency enterprise container hosts."
   ],
-  "description": "Amazon Web Services m6id.metal is a bare-metal general-purpose server equipped with a 64-core, 128-thread Intel Xeon 8375C processor running at 3.5 GHz on x86_64 architecture. It provides 512.0 GB of DDR4 memory, maintaining a 4.0 GB per vCPU allocation, and bundles 7,600 GB of high-speed local NVMe SSD storage with 50 Gbps baseline networking. The instance contains no GPUs. Benchmark metrics demonstrate upper-tier multi-threaded compute, high cryptographic processing throughput via hardware instruction support, and strong memory bandwidth reaching 339.2 GB/sec uncached reads. Application benchmarks show 111.37 million Redis SET operations per second and 73.53 GB/sec in static web serving. The direct hardware access and extensive bundled storage make it an effective platform for I/O-intensive databases, large in-memory caches, high-throughput web serving, and continuous integration pipelines.",
-  "og_description": "Amazon Web Services m6id.metal is a bare-metal server featuring 128 vCPUs on Intel Xeon 8375C processors, 512 GB DDR4 RAM, 7,600 GB local NVMe SSD storage, and 50 Gbps baseline network bandwidth.",
-  "meta_description": "Amazon Web Services m6id.metal offers 128 vCPUs, 512 GB RAM, 7,600 GB NVMe SSD storage, and 50 Gbps networking on bare-metal Intel Xeon hardware.",
-  "tagline": "Bare-metal 128-vCPU Intel Xeon server featuring 512 GB DDR4 memory, 7.6 TB NVMe storage, and 50 Gbps networking.",
+  "description": "Amazon Web Services m6id.metal is a bare-metal general-purpose instance featuring 64 physical cores and 128 vCPUs on Intel Xeon 8375C processors clocked at 3.5 GHz. The architecture incorporates 512.0 GB of DDR4 memory, delivering 4.0 GB per vCPU, along with 7600 GB of local NVMe SSD storage and 50 Gbps baseline networking bandwidth. In benchmark testing, the platform exhibits strong multi-core processing, top-tier cryptographic execution, and high database transaction throughput, registering over 111 million Redis SET operations per second. While single-thread benchmarks remain in the mid-range tier, bare-metal hardware access eliminates hypervisor virtualization overhead, maximizing efficiency across high-throughput data pipelines. The server is well matched for high-concurrency databases, distributed caching, enterprise microservices, and continuous integration compilation workloads.",
+  "og_description": "Amazon Web Services m6id.metal is a bare-metal server with 128 vCPUs on Intel Xeon 8375C processors, 512 GB DDR4 RAM, 7600 GB NVMe SSD storage, and 50 Gbps networking for demanding database and compute tasks.",
+  "meta_description": "Amazon Web Services m6id.metal features 128 vCPUs, 512 GB DDR4 RAM, and 7600 GB local NVMe storage on bare-metal Intel Xeon hardware.",
+  "tagline": "Bare-metal 128-thread server configuration combining balanced memory density, high-speed local NVMe storage, and 50 Gbps network connectivity for multi-threaded enterprise workloads.",
   "bullet_points": [
-    "Bare-metal 64-core, 128-thread Intel Xeon 8375C processor at 3.5 GHz",
-    "512.0 GB DDR4 system memory (4.0 GB per vCPU ratio)",
-    "7,600 GB bundled local NVMe SSD instance storage",
-    "50 Gbps baseline network bandwidth",
-    "AVX-512, VNNI, and hardware encryption instruction support",
-    "Tailored for database clusters, large-scale caching, CI/CD, and web serving"
+    "Bare-metal 64-core, 128-thread Intel Xeon 8375C processor running at 3.5 GHz",
+    "512.0 GB DDR4 memory providing a balanced 4.0 GB per core allocation",
+    "Bundled 7600 GB high-speed local NVMe SSD storage",
+    "50 Gbps baseline network bandwidth for high-throughput data transfer",
+    "Strong multi-threaded, cryptographic, and Redis database throughput metrics",
+    "Suited for large databases, container platforms, and CI/CD build environments"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }

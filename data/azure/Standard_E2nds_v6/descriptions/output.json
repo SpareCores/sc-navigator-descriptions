@@ -1,19 +1,19 @@
 {
   "page": [
-    "Microsoft Azure E2nds_v6 is a memory-optimized virtual machine instance running on Microsoft Hyper-V. It is provisioned with 2 dedicated vCPUs based on x86_64 Intel processors and provides 16.0 GB of system memory, establishing an 8.0 GB per vCPU ratio. As part of the network-optimized Endv6 series, the instance is engineered for memory-intensive operations while maintaining direct access to dedicated compute resources without shared CPU contention.",
-    "The instance includes 118 GB of integrated local NVMe SSD storage and supports Azure Premium Storage. The local NVMe disk provides low-latency ephemeral scratch space, while external Premium Storage capability allows persistent block storage attachment. The platform features no integrated GPUs and includes zero complimentary public IPv4 addresses, operating within configured private virtual network topologies.",
-    "With its 1:8 compute-to-memory balance and dedicated local NVMe disk, the E2nds_v6 delivers cost-efficient resource density for workloads demanding high memory per core without requiring high thread parallelism. Primary workload fits include small-scale relational databases, in-memory caching tiers like Redis, intermediate ETL staging operations, and backend microservices that benefit from local high-speed temporary storage and high memory overhead."
+    "Microsoft Azure E2nds_v6 is a memory-optimized virtual machine instance running on the Hyper-V hypervisor. The instance features 2 dedicated x86_64 vCPUs powered by an Intel processor, paired with 16.0 GB of system memory, yielding an 8.0 GB per vCPU allocation. It includes 118 GB of integrated local NVMe SSD storage and supports Premium Storage configurations, but contains no discrete GPUs and allocates zero complimentary public IPv4 addresses.",
+    "The 1:8 core-to-memory ratio provides substantial memory density per execution thread, tailored for operations where working sets exceed standard memory profiles. The inclusion of high-speed local NVMe storage provides rapid temporary read and write capabilities without requiring attached remote block volumes for scratchpads and swap spaces. However, with only 2 dedicated vCPUs, overall compute throughput and multi-threaded scaling are constrained, making it less suitable for CPU-heavy compilation or high-concurrency request processing.",
+    "Given the combination of network optimization, high memory ratio, and rapid local NVMe storage, the E2nds_v6 instance is structured for small-to-medium relational database deployments, in-memory caching instances, data ETL tasks, and memory-intensive staging environments."
   ],
-  "description": "Microsoft Azure E2nds_v6 is a memory-optimized instance featuring 2 dedicated x86_64 Intel vCPUs and 16.0 GB of RAM, yielding an 8.0 GB memory-to-core allocation. Operating under Microsoft Hyper-V, this network-optimized virtual machine includes 118 GB of local NVMe SSD storage alongside support for Azure Premium Storage for persistent block data requirements. The instance operates without discrete GPU accelerators and allocates zero complimentary public IPv4 addresses. Its hardware topology prioritizes memory capacity and fast ephemeral storage access over massive thread parallelism, ensuring predictable compute execution through dedicated CPU provisioning. This configuration provides a cost-effective resource profile for memory-heavy deployments that do not warrant large core counts. The E2nds_v6 is well suited for in-memory caching services, small relational databases, staging ETL pipelines, and memory-constrained web and application runtimes requiring fast local scratch storage.",
-  "og_description": "Microsoft Azure E2nds_v6 is a memory-optimized instance with 2 dedicated Intel vCPUs, 16.0 GB RAM, and a 118 GB local NVMe SSD, designed for memory-intensive enterprise workloads on Hyper-V.",
-  "meta_description": "Microsoft Azure E2nds_v6 is a memory-optimized virtual machine featuring 2 dedicated Intel vCPUs, 16 GB RAM, and 118 GB of local NVMe SSD storage.",
-  "tagline": "Memory-dense architecture with dedicated x86 compute cores, fast local NVMe SSD storage, and balanced resources for data-heavy applications.",
+  "description": "Microsoft Azure E2nds_v6 is a memory-optimized virtual machine equipped with 2 dedicated x86_64 Intel vCPUs and 16.0 GB of RAM, offering a high memory-to-core allocation of 8.0 GB per vCPU. Operating on Microsoft Hyper-V, the instance includes 118 GB of high-speed local NVMe SSD storage and support for Premium Storage tiers, while omitting discrete graphics processors and complimentary public IPv4 addresses. The high memory ratio combined with direct-attached NVMe storage delivers low-latency local I/O and sufficient memory density for memory-sensitive tasks without incurring peripheral network storage overhead for transient caches. Although limited in parallel computing capacity by its 2 vCPU profile, the instance provides efficient resource alignment for workloads such as small database systems, Redis or Memcached instances, staging environments, and memory-bound ETL pipeline components.",
+  "og_description": "Microsoft Azure E2nds_v6 is a memory-optimized virtual machine featuring 2 dedicated Intel x86_64 vCPUs, 16.0 GB of system RAM, and 118 GB of local NVMe SSD storage on the Hyper-V hypervisor.",
+  "meta_description": "Microsoft Azure E2nds_v6 is a memory-optimized VM offering 2 dedicated Intel vCPUs, 16.0 GB RAM, and 118 GB local NVMe SSD storage on Hyper-V.",
+  "tagline": "Memory-optimized dual-core virtual machine with 16 GB RAM and 118 GB local NVMe SSD storage for low-latency in-memory data processing.",
   "bullet_points": [
-    "2 dedicated x86_64 Intel vCPUs",
-    "16.0 GB system memory (8.0 GB per vCPU)",
-    "118 GB local NVMe SSD ephemeral storage",
-    "Support for Azure Premium Storage",
-    "Targeted for in-memory caching, databases, and memory-heavy application tiers"
+    "2 dedicated Intel x86_64 vCPUs managed by Hyper-V",
+    "16.0 GB of system memory delivering 8.0 GB per vCPU",
+    "118 GB of integrated local NVMe SSD storage",
+    "Network-optimized architecture with Premium Storage compatibility",
+    "Tailored for small databases, in-memory caching, and ETL operations"
   ],
   "categories": [
     "Memory Optimized",

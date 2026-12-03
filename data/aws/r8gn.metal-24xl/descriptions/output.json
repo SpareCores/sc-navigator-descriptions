@@ -1,20 +1,20 @@
 {
   "page": [
-    "Amazon Web Services r8gn.metal-24xl is a bare-metal, memory-optimized instance powered by AWS Graviton arm64 processors. The server is configured with 96 dedicated physical cores running at 2.8 GHz without simultaneous multithreading, providing 96 total vCPUs. System memory reaches 768.0 GB of RAM, maintaining an 8.0 GB per core ratio tailored for memory-intensive operational footprints.",
-    "Hardware connectivity includes a baseline network throughput of 300 Gbps, enabling high-speed node-to-node communication and remote storage integration. The server includes no bundled local storage and features zero GPUs, directing all persistent storage input/output over the network. Direct bare-metal hardware access bypasses hypervisor layers, allowing workloads to use the underlying arm64 hardware without virtualization overhead.",
-    "The 8:1 memory-to-vCPU ratio combined with substantial network throughput makes this instance profile viable for high-capacity in-memory databases, distributed memory caching, real-time stream processing, and large data transformation pipelines. Because local disk volumes are omitted, resource efficiency relies on pairing compute and memory density with network-attached storage architectures."
+    "Amazon Web Services r8gn.metal-24xl is a bare-metal memory-optimized instance powered by AWS Graviton arm64 processors operating at a clock speed of 2.8 GHz. The server delivers 96 dedicated physical cores across 96 vCPUs with a single thread per core, removing hypervisor virtualization overhead and thread contention. System memory totals 768.0 GB, establishing an 8.0 GB per core allocation tailored for memory-intensive computations. The instance contains zero integrated graphics processing units.",
+    "Local storage is absent, meaning workloads must rely entirely on network-attached storage volumes for file systems and persistence. To support external volume operations and high-volume data ingest, the platform includes a baseline network bandwidth of 300 Gbps. A key architectural trade-off involves this lack of integrated NVMe drives paired with the arm64 instruction set, which necessitates software stacks compiled specifically for ARM architectures without relying on local scratch disks.",
+    "Qualitatively, the bare-metal Graviton hardware profile provides high resource density per footprint, offering efficient memory scaling compared to legacy x86 architectures, though storage cost and performance depend on network-attached configurations. Amazon Web Services r8gn.metal-24xl is structured for large in-memory databases, high-capacity caching grids, enterprise data processing, and large-scale ETL pipelines."
   ],
-  "description": "Amazon Web Services r8gn.metal-24xl is a bare-metal memory-optimized instance powered by 96 dedicated AWS Graviton arm64 cores clocked at 2.8 GHz. Designed without simultaneous multithreading, it delivers 96 vCPUs paired with 768.0 GB of system memory, establishing an 8.0 GB per core resource ratio. The instance includes no integrated GPUs and provides no local physical storage, directing all disk activity to external storage solutions. Networking capabilities feature a 300 Gbps baseline bandwidth, supporting high-throughput data exchange across distributed environments. Direct bare-metal allocation eliminates hypervisor overhead, offering predictable compute execution and full access to hardware resources. This resource profile suits large in-memory databases, distributed caching layers, enterprise application runtimes, and memory-intensive data processing workloads.",
-  "og_description": "Amazon Web Services r8gn.metal-24xl provides a bare-metal environment with 96 dedicated arm64 AWS Graviton cores, 768 GB RAM, no local storage, and 300 Gbps networking for memory-bound distributed workloads.",
-  "meta_description": "Amazon Web Services r8gn.metal-24xl is a bare-metal memory-optimized instance with 96 AWS Graviton arm64 cores, 768 GB RAM, and a 300 Gbps network baseline.",
-  "tagline": "A bare-metal arm64 architecture combining 96 dedicated cores, 768 GB memory, and 300 Gbps networking for intensive in-memory workloads.",
+  "description": "Amazon Web Services r8gn.metal-24xl is a bare-metal memory-optimized server powered by 96 dedicated AWS Graviton arm64 cores running at 2.8 GHz with one thread per core. The system provides 768.0 GB of system memory, delivering an 8.0 GB per core ratio without virtualization overhead. There is no integrated GPU acceleration and local instance storage is not included, requiring persistent data to be maintained via network-attached storage. Network throughput is provisioned with a 300 Gbps baseline bandwidth, facilitating intensive data transfer between nodes and external storage volumes. The architectural profile presents a trade-off between massive memory capacity alongside high networking bandwidth and the reliance on external storage arrays for input/output. This configuration fits memory-intensive workloads, such as distributed in-memory databases, caching clusters, and large-scale data processing pipelines requiring direct bare-metal hardware access.",
+  "og_description": "Amazon Web Services r8gn.metal-24xl is a bare-metal memory-optimized server featuring 96 Graviton arm64 cores at 2.8 GHz, 768 GB RAM, 300 Gbps networking, and no local disk storage.",
+  "meta_description": "Amazon Web Services r8gn.metal-24xl is a bare-metal arm64 server offering 96 dedicated Graviton cores, 768 GB memory, and 300 Gbps network bandwidth.",
+  "tagline": "Bare-metal 96-core arm64 memory-optimized platform featuring 768 GB of RAM and 300 Gbps network bandwidth for large-scale memory workloads.",
   "bullet_points": [
     "96 dedicated AWS Graviton arm64 physical cores at 2.8 GHz",
-    "768.0 GB system RAM yielding an 8.0 GB per core memory profile",
-    "Baseline network throughput of 300 Gbps",
-    "Bare-metal access without hypervisor virtualization overhead",
-    "Zero integrated GPUs and no bundled local storage",
-    "Targeted at in-memory databases, caching clusters, and large-scale data processing"
+    "768.0 GB of system memory yielding 8.0 GB per core",
+    "Bare-metal access eliminating hypervisor overhead",
+    "300 Gbps baseline networking throughput",
+    "Zero bundled local storage requiring network-attached storage",
+    "Suited for in-memory databases, caching, and data processing"
   ],
   "categories": [
     "Memory Optimized"

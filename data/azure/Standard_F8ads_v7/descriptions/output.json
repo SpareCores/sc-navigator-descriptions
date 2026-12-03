@@ -1,25 +1,25 @@
 {
   "page": [
-    "Microsoft Azure F8ads_v7 is an x86_64 compute-optimized virtual machine provisioned via the Microsoft Hyper-V hypervisor. The instance is powered by an AMD EPYC 9V45 processor clocked at up to 4.5 GHz, providing 8 dedicated physical cores mapped directly to 8 vCPUs with one thread per core. The processor features 48 KB of L1 data cache, 1.0 MB of L2 cache, 32 MB of L3 cache, and instruction support for AVX-512 (including VNNI and BF16) alongside SHA-NI and VAES acceleration.",
-    "System memory consists of 32.0 GB of RAM, offering a balanced 4.0 GB per core allocation. Storage is provided through an integrated 944 GB local NVMe SSD, avoiding external network storage latency for temporary I/O tasks. There are no discrete hardware GPUs included, and no complimentary public IPv4 addresses are assigned.",
-    "Benchmark results highlight notable single-thread execution efficiency. In stress-ng single-core tests, the F8ads_v7 reaches the top 10% tier with a score of 3623.48, supported by top-tier performance in single-threaded gzip compression (39.48 GB/sec) and bzip3 decompression (17.87 GB/sec). Multi-core throughput aligns with expectations for an 8-core machine, generating average-tier scores across multi-core stress-ng (29294.17), multi-threaded bzip3 decompression (126.54 GB/sec), and PassMark CPU ratings (24323.24). Small-model language inference (135M) also exhibits top-decile text generation speeds at 358.88 tokens per second.",
-    "This hardware profile delivers high computing efficiency for workloads demanding elevated per-core clock frequencies and fast local scratch storage. Well-suited workloads include CI/CD build environments, batch data transformation, compression pipelines, relational database operations, and web services requiring dedicated single-threaded performance without massive memory allocations."
+    "Microsoft Azure F8ads_v7 is an x86_64 compute-optimized instance powered by AMD EPYC 9V45 processors operating at up to 4.5 GHz. The instance delivers 8 dedicated physical cores with 8 vCPUs (1 thread per core), eliminating hyper-threading contention. Memory provisioning sits at 32.0 GB of RAM, yielding a balanced 4.0 GB per vCPU. Hardware features include 32 MB of L3 cache alongside instruction sets such as AVX-512, AVX-512 VNNI, and AVX-512 BF16. Local storage comprises an integrated 944 GB NVMe SSD, while no discrete GPUs are bundled.",
+    "Benchmark outcomes show distinct strength in single-core responsiveness. Stress-ng single-core computation reached top-tier status at 3,623.48, mirrored by single-threaded compression throughputs of 39.48 GB/sec in gzip and 17.87 GB/sec in bzip3 decompression. Small-model LLM generation (135M) also scored in the top tier at 358.88 tokens per second. In multi-threaded execution, stress-ng recorded 29,294.17 and PassMark CPU posted 24,323.24, both positioning firmly in the mid-range for an 8-core system. Large-block memory transfers measured 62.38 GB/sec read and 38.95 GB/sec write.",
+    "Resource allocation provides solid cost efficiency for CPU-bound tasks requiring rapid per-core clock rates without the expense of oversized memory footprints. The dedicated 1:1 core mapping ensures predictable execution loops. However, workloads demanding expansive multi-threaded scalability or heavy GPU acceleration will hit hardware ceilings.",
+    "This server type is well-fitted for CI/CD compilation pipelines, batch compression routines, computational modeling, and low-latency API or web-serving deployments requiring fast temporary local storage."
   ],
-  "description": "Microsoft Azure F8ads_v7 is a compute-optimized virtual machine operating on an AMD EPYC 9V45 processor with 8 dedicated physical cores running at up to 4.5 GHz with one thread per core. Equipped with 32.0 GB of system RAM (4.0 GB per core) and an integrated 944 GB local NVMe SSD, the instance delivers high I/O throughput and raw single-thread processing without discrete GPU hardware. Benchmark evaluations demonstrate top-tier single-core performance in stress-ng and data compression tests, while overall multi-core throughput and memory operations remain in the middle tier for its core class. The server is well configured for compute-bound tasks, CI/CD compilation, batch ETL pipelines, and high-frequency web serving requiring fast per-core execution and high-speed local disk scratch space.",
-  "og_description": "Microsoft Azure F8ads_v7 provides 8 dedicated AMD EPYC 9V45 physical cores at up to 4.5 GHz, 32 GB of memory, and 944 GB NVMe SSD storage, delivering top-tier single-threaded and compression performance.",
-  "meta_description": "Microsoft Azure F8ads_v7 is a compute-optimized instance with 8 AMD EPYC 9V45 cores at 4.5 GHz, 32 GB RAM, and a bundled 944 GB local NVMe SSD.",
-  "tagline": "Dedicated AMD EPYC compute cores paired with fast local NVMe storage for execution-focused single-thread and batch processing workloads.",
+  "description": "Microsoft Azure F8ads_v7 is a compute-optimized instance offering 8 dedicated x86_64 vCPUs mapped to 8 physical AMD EPYC 9V45 cores clocked at 4.5 GHz. It includes 32.0 GB of memory (4.0 GB per core) and a 944 GB local NVMe SSD without discrete GPU accelerators. Backed by AVX-512 extensions and 32 MB of L3 cache, the system demonstrates exceptional single-core capabilities, registering top-tier results in single-threaded stress-ng tests, gzip compression (39.48 GB/sec), and lightweight LLM text generation (358.88 tokens/sec). Multi-core operations, PassMark CPU tests (24,323.24), and large-block memory bandwidth fall into expected mid-range percentiles. The absence of SMT hyper-threading contention combined with direct local NVMe storage makes the F8ads_v7 particularly suitable for CPU-bound batch processing, build runners, compression jobs, and high-frequency web APIs.",
+  "og_description": "Microsoft Azure F8ads_v7 features 8 dedicated AMD EPYC 9V45 cores at 4.5 GHz, 32 GB RAM, and a 944 GB NVMe SSD. It delivers top-tier single-threaded compute for intensive batch processing.",
+  "meta_description": "Microsoft Azure F8ads_v7 features 8 dedicated AMD EPYC cores at 4.5 GHz, 32 GB RAM, and 944 GB NVMe SSD, delivering top-tier single-core performance.",
+  "tagline": "Dedicated AMD EPYC compute with top-tier single-core performance, AVX-512 execution, and high-speed local NVMe SSD storage.",
   "bullet_points": [
-    "8 dedicated physical cores (AMD EPYC 9V45 at up to 4.5 GHz)",
-    "32.0 GB memory (4.0 GB per vCPU)",
-    "Bundled 944 GB local NVMe SSD storage",
-    "Top-tier single-core CPU and compression benchmark results",
-    "Hardware vector extensions including AVX-512, VNNI, and BF16",
-    "Tailored for CI/CD, batch processing, and caching layers"
+    "8 dedicated physical AMD EPYC 9V45 cores clocked at 4.5 GHz without SMT contention",
+    "32.0 GB system memory providing 4.0 GB per vCPU",
+    "Integrated 944 GB local NVMe SSD storage for scratch data",
+    "Top-tier performance in single-core CPU benchmarks and gzip compression",
+    "Hardware support for advanced instructions including AVX-512, VNNI, and BF16",
+    "Optimized for CI/CD compilation, batch workloads, and low-latency API serving"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

@@ -1,19 +1,19 @@
 {
   "page": [
-    "Google Cloud Platform n4d-highmem-2 is a general-purpose virtual machine designed with an elevated memory profile relative to its core count. Powered by the x86_64 CPU architecture, the instance provides 2 dedicated vCPUs coupled with 16.0 GB of system memory, yielding an allocation of 8.0 GB of RAM per virtual core. The configuration does not include local disk storage, requiring external persistent disks for storage needs, and features no dedicated hardware accelerators or complimentary public IPv4 addresses.",
-    "The 1:8 vCPU-to-memory ratio delivers higher resource density for memory-bound tasks without requiring billing for additional compute threads. Dedicated CPU allocation ensures predictable processing throughput without shared-core interference. However, organizations relying on high local disk IOPS must factor in the performance and latency characteristics of network-attached block storage due to the lack of integrated local NVMe drives.",
-    "This instance configuration fits workloads requiring substantial memory footprints alongside modest compute demands. Typical applications include small in-memory key-value stores, intermediate caching layers, lightweight relational databases, and background ETL jobs that buffer modest data sets in RAM."
+    "Google Cloud Platform n4d-highmem-2 is an x86_64 virtual machine type managed via the KVM hypervisor. It is configured with 2 dedicated vCPUs and 16.0 GB of system memory, providing a high allocation of 8.0 GB of RAM per vCPU core. The server configuration includes no discrete graphics hardware, keeping GPU count at zero.",
+    "This instance type does not provide bundled local storage volumes, requiring persistent disks or networked storage options for the root filesystem and ongoing data storage. Additionally, the instance is provisioned with zero complimentary public IPv4 addresses, relying on external IP allocation or NAT configurations for outbound network transit.",
+    "The 1:8 core-to-memory ratio prioritizes memory capacity over compute parallelization, delivering cost efficiency for processes that consume substantial memory without saturating compute threads. This hardware balance makes the configuration appropriate for in-memory caching layers, moderate database deployments, backend runtimes with substantial heap allocations, and data extraction pipelines."
   ],
-  "description": "Google Cloud Platform n4d-highmem-2 is an x86_64 virtual instance delivering 2 dedicated vCPUs and 16.0 GB of system memory. Operating at a 1:8 compute-to-memory ratio with 8.0 GB of RAM per core, the machine provides substantial memory capacity for workloads that do not demand extensive thread counts. The instance includes no bundled local storage, operating purely with attached remote block storage, and does not provide hardware acceleration or complimentary public IPv4 addresses. Dedicated core allocation ensures consistent execution environments, avoiding CPU throttling or multi-tenant contention common in burstable tiers. The architectural balance makes it cost-efficient for memory-sensitive configurations where paying for unneeded vCPUs is suboptimal. Appropriate deployment profiles include small in-memory caches, lightweight database servers, microservices with medium heap requirements, and streaming data ingest nodes.",
-  "og_description": "Google Cloud Platform n4d-highmem-2 is an x86_64 instance offering 2 dedicated vCPUs, 16 GB RAM, and a high-memory 1:8 resource ratio, ideal for in-memory caches and lightweight databases.",
-  "meta_description": "Google Cloud Platform n4d-highmem-2 features 2 dedicated x86_64 vCPUs and 16 GB RAM, engineered for memory-heavy workloads requiring modest compute power.",
-  "tagline": "Two dedicated x86_64 cores paired with sixteen gigabytes of system memory for memory-centric operational workloads.",
+  "description": "Google Cloud Platform n4d-highmem-2 is an x86_64 virtual machine type running on KVM virtualization within Google Cloud's general purpose infrastructure family. It delivers 2 dedicated vCPUs and 16.0 GB of system memory, yielding a high memory density of 8.0 GB of RAM per vCPU. The hardware profile includes no discrete GPUs and features no bundled local storage, requiring external persistent disk volumes for root operating systems and persistent file storage. Network configurations do not include complimentary public IPv4 addresses by default. With an 8:1 memory-to-core ratio, this profile prioritizes memory capacity over raw thread density, providing cost efficiency for memory-heavy software that does not require heavy multi-threaded processing. Suitable workloads include in-memory key-value caches, intermediate database instances, data transformation buffers, memory-demanding microservices, and lightweight enterprise backend applications.",
+  "og_description": "Google Cloud Platform n4d-highmem-2 is an x86_64 KVM instance featuring 2 dedicated vCPUs, 16.0 GB of memory (8.0 GB per vCPU), zero local storage, and no discrete GPUs for memory-focused services.",
+  "meta_description": "Google Cloud Platform n4d-highmem-2 is an x86_64 KVM instance offering 2 dedicated vCPUs and 16 GB of memory, tailored for memory-centric cloud workloads.",
+  "tagline": "A dual-core x86_64 configuration delivering sixteen gigabytes of memory for memory-intensive services requiring modest compute footprint and high RAM density.",
   "bullet_points": [
-    "Dedicated x86_64 architecture with 2 dedicated vCPUs",
-    "16.0 GB total system memory (8.0 GB per vCPU)",
-    "No integrated local storage; requires network-attached storage volumes",
-    "Zero GPU accelerators and zero complimentary public IPv4 addresses",
-    "Suited for small in-memory caches, lightweight databases, and data processing"
+    "2 dedicated x86_64 vCPUs managed via KVM hypervisor",
+    "16.0 GB total system RAM providing 8.0 GB per vCPU",
+    "No bundled local storage; relies on persistent remote disk options",
+    "Hardware profile contains zero discrete GPU accelerators",
+    "Suited for in-memory caching, heap-heavy microservices, and lightweight database workloads"
   ],
   "categories": [
     "Memory Optimized",

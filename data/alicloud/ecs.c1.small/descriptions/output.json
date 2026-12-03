@@ -1,19 +1,19 @@
 {
   "page": [
-    "The Alibaba Cloud ecs.c1.small is an x86_64 instance running on the KVM hypervisor within the ecs.c1 family. The machine configuration provides 8 dedicated vCPUs accompanied by 8.0 GB of system memory, creating a tightly balanced 1.0 GB allocation per virtual core. Because the vCPUs are dedicated, execution pipelines avoid resource contention associated with shared-core or burstable configurations.",
-    "Storage and accelerator features are strictly externalized on this server type. There is no bundled local physical storage, requiring storage workloads to rely on remote network-attached volumes. In addition, the instance contains zero GPUs and does not come with complimentary public IPv4 addresses, functioning within isolated network configurations unless public addressing is assigned explicitly.",
-    "The 1:1 ratio of memory to processor cores delivers favorable cost efficiency for compute-heavy parallel applications that do not require extensive memory footprints. The primary tradeoff is the strict 8.0 GB memory ceiling, which limits applicability for in-memory databases or caching layers. Workloads best aligned with this configuration include multi-threaded batch processors, CPU-bound queue workers, parallel build pipelines, and non-memory-intensive compute tasks."
+    "Alibaba Cloud ecs.c1.small is a compute-oriented virtual server built on the KVM hypervisor using the x86_64 processor architecture. The instance delivers 8 dedicated vCPUs coupled with 8.0 GB of system memory, maintaining a compact 1.0 GB per vCPU ratio. Local instance storage is not included, requiring external block storage for system volumes and data persistence. Furthermore, the configuration does not provide integrated GPUs or complimentary public IPv4 addresses.",
+    "The CPU environment relies on dedicated physical compute resources rather than burstable or shared allocations, ensuring consistent CPU cycles across all 8 cores. The reported instruction flags reflect the absence of vector execution extensions such as AVX and AVX-512, as well as hardware-assisted cryptographic primitives like AES-NI and SHA-NI. Consequently, processing pipelines relying on specialized mathematical vectorization or accelerated cryptography will run strictly in software.",
+    "By constraining memory allocation to 1.0 GB per core, this instance profile eliminates expenditures associated with excess unused memory in compute-heavy deployments. It represents an efficient configuration for parallel processing tasks where memory demand is modest. Appropriate workloads include multi-threaded batch jobs, backend queue consumers, continuous integration build nodes, and general CPU-bound processing utilities."
   ],
-  "description": "Alibaba Cloud ecs.c1.small is a compute-focused virtual machine deployed on the KVM hypervisor. The instance features 8 dedicated x86_64 vCPUs and 8.0 GB of system memory, maintaining a 1.0 GB RAM allocation per core. It is configured with no local storage, requiring attached network volumes for persistent data, and includes zero GPU accelerators. With dedicated compute cores and no bundled public IPv4 addresses, the instance offers qualitative cost advantages for processing tasks requiring multi-thread parallelism without demanding substantial memory overhead. The distinct 1:1 memory-to-core ratio introduces a tradeoff for memory-dense routines, focusing the server toward compute-bound processing. Workload fits include multi-threaded processing jobs, distributed CI/CD build workers, compute-intensive queuing systems, and parallel batch routines.",
-  "og_description": "Alibaba Cloud ecs.c1.small features 8 dedicated x86_64 vCPUs and 8.0 GB RAM on KVM. With no local disk or GPU, it provides a 1:1 compute profile tailored for parallelized workloads.",
-  "meta_description": "Alibaba Cloud ecs.c1.small features 8 dedicated x86_64 vCPUs, 8.0 GB RAM, and KVM virtualization for parallel, compute-focused processing tasks.",
-  "tagline": "A dedicated eight-core processor profile with balanced per-core memory, built for concurrent and parallel CPU compute tasks.",
+  "description": "Alibaba Cloud ecs.c1.small is an x86_64 compute-oriented virtual instance managed by the KVM hypervisor. It is configured with 8 dedicated vCPUs and 8.0 GB of system memory, yielding an allocation of 1.0 GB per virtual core. The platform operates without onboard local storage, complimentary public IPv4 addresses, or GPU acceleration, relying on network-attached storage for persistence. The processor feature set does not report availability for advanced vector capabilities like AVX or cryptographic extensions such as AES-NI. By focusing resources entirely on dedicated execution cores with a low memory footprint, the instance avoids resource overhead in scenarios where processing volume outweighs data storage requirements. This setup is suited for CPU-focused batch processing, backend task execution, code compilation, and multi-core computational services.",
+  "og_description": "Alibaba Cloud ecs.c1.small is a compute-focused instance offering 8 dedicated x86_64 vCPUs and 8.0 GB RAM on KVM. With no bundled storage or GPU, it suits CPU-centric batch and worker tasks.",
+  "meta_description": "Alibaba Cloud ecs.c1.small features 8 dedicated x86_64 vCPUs, 8.0 GB of RAM, and no local storage, designed for compute-bound tasks on KVM hypervisors.",
+  "tagline": "Dedicated 8-core x86_64 compute configuration offering a 1:1 memory-to-core ratio for compute-intensive batch processing and distributed backend workers.",
   "bullet_points": [
-    "8 dedicated x86_64 vCPUs managed by KVM hypervisor",
-    "8.0 GB system memory with 1.0 GB per vCPU allocation",
-    "Zero local storage, utilizing external network storage volumes",
-    "No GPU accelerators provisioned",
-    "Suited for multi-threaded batch workloads and queue workers"
+    "8 dedicated x86_64 vCPUs on the KVM hypervisor",
+    "8.0 GB memory capacity (1.0 GB per vCPU ratio)",
+    "No local instance storage included (requires remote storage)",
+    "No integrated GPUs or complimentary public IPv4 addresses",
+    "Tailored for CPU-bound batch tasks, queue workers, and code build systems"
   ],
   "categories": [
     "Compute Optimized"

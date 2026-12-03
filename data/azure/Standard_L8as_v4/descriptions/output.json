@@ -1,23 +1,24 @@
 {
   "page": [
-    "Microsoft Azure L8as_v4 is a storage-optimized virtual machine running on the Microsoft Hyper-V hypervisor. The instance is powered by an AMD EPYC 9V74 x86_64 processor clocked at 3.7 GHz, delivering 8 dedicated vCPUs mapped to 4 physical cores with multithreading enabled. The CPU configuration features 32 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache, backed by instruction support for AVX-512 vector extensions, bfloat16, and hardware-accelerated cryptographic primitives including AES, VAES, and SHA-NI.",
-    "Hardware resource provisioning includes 64.0 GB of system memory, yielding an 8.0 GB per-vCPU ratio. Attached directly to the instance is a bundled 1920 GB local NVMe SSD for high-speed scratch space and low-latency disk operations. No hardware accelerators or GPUs are present in this profile, and no complimentary public IPv4 addresses are assigned.",
-    "Performance testing reflects strong single-core capabilities, registering a top-quartile Geekbench single-core score of 2080.0 and a stress-ng single-core rating of 3078.28. Multi-core performance aligns with expected mid-tier results for an 8-vCPU instance, achieving 8101.0 in Geekbench multi-core and 12313.93 in stress-ng. Memory bandwidth benchmarks demonstrate high throughput for cached 16 KB reads at 607.39 GB/sec, though larger uncached 256 MB reads settle in the lower quartile at 38.85 GB/sec. Application testing shows 11.75 million operations per second in Redis SET workloads and 11.61 GB/sec in static web throughput.",
-    "The qualitative cost profile favors IO-intensive operations where onboard NVMe storage eliminates external block storage latency and data transfer overheads. The balanced allocation of 64 GB RAM and local NVMe capacity positions this instance effectively for transactional databases, NoSQL data stores, caching layers, and search index nodes requiring rapid local disk access."
+    "Microsoft Azure L8as_v4 is a storage-optimized virtual machine operating on the Hyper-V hypervisor. The instance is powered by an AMD EPYC 9V74 processor based on the x86_64 architecture, configured with 4 physical cores and 8 vCPUs running at 3.7 GHz. Cache distribution comprises 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache. The CPU instruction set features AVX-512 extensions, including AVX-512 VNNI and BF16, alongside cryptographic acceleration via AES, VAES, and SHA-NI.",
+    "The hardware configuration pairs 64.0 GB of system memory, providing 8.0 GB per vCPU, with 1920 GB of directly attached NVMe SSD local storage. It does not include dedicated graphics processing units, relying entirely on the central processor for computational tasks. Complimentary public IPv4 addresses are not included.",
+    "Benchmark testing demonstrates strong single-threaded performance, with Geekbench single-core reaching 2080.0 points and stress-ng single-core scoring 3078.28, both placing in the top 25%. Multi-core execution remains in the middle tier, yielding a Geekbench multi-core score of 8101.0 and a PassMark CPU score of 14433.95. Uncached large-block read memory bandwidth falls into the lower quartile at 38.85 GB/sec, whereas cached small-block read speeds reach 607.39 GB/sec. Application testing shows 11.75 million operations per second for Redis SET commands and 11.61 GB/sec in static web serving throughput.",
+    "Combining high-capacity NVMe SSD storage with high single-thread clock rates and an 8:1 memory-to-vCPU ratio makes the L8as_v4 a resource-dense configuration for I/O-intensive duties. It is well matched for transactional databases, in-memory caching platforms, and data warehousing tasks requiring low-latency local disk access, though workloads bottlenecked on uncached large-block memory read bandwidth should consider the lower throughput envelope."
   ],
-  "description": "Microsoft Azure L8as_v4 is a storage-optimized instance equipped with 8 dedicated vCPUs and 4 physical cores from an AMD EPYC 9V74 processor running at 3.7 GHz. Built on the x86_64 architecture with Microsoft Hyper-V, it provides 64.0 GB of RAM alongside an integrated 1920 GB local NVMe SSD. It contains no GPU hardware. In benchmark tests, the instance demonstrates upper-quartile single-core CPU throughput, while multi-core compute and data-processing tasks fall within mid-tier expectations. Large uncached memory read bandwidth represents a relative bottleneck compared to cached operations. With its high memory-to-core allocation and fast local disk, the instance delivers solid resource density for transactional databases, distributed key-value caches, log indexing, and I/O-bound data pipelines.",
-  "og_description": "Microsoft Azure L8as_v4 offers 8 vCPUs from an AMD EPYC 9V74 processor at 3.7 GHz, 64 GB RAM, and a bundled 1920 GB NVMe SSD, engineered for I/O-intensive storage and database workloads.",
-  "meta_description": "Microsoft Azure L8as_v4 provides 8 vCPUs on AMD EPYC 9V74 hardware, 64 GB RAM, and a bundled 1920 GB local NVMe SSD for fast data processing.",
-  "tagline": "Storage-focused computing with dedicated AMD EPYC performance, substantial system memory, and direct NVMe solid-state drive integration.",
+  "description": "Microsoft Azure L8as_v4 is a storage-optimized virtual machine equipped with an AMD EPYC 9V74 x86_64 processor delivering 8 vCPUs across 4 physical cores clocked at 3.7 GHz. The system provides 64.0 GB of RAM alongside 1920 GB of bundled NVMe SSD local storage, with no integrated GPU accelerators. Benchmark results indicate strong single-core compute performance, highlighted by a Geekbench single-core score of 2080.0 and strong stress-ng single-core output, balanced by mid-tier multi-core and database processing scores. While uncached large-block read memory bandwidth is limited to 38.85 GB/sec, cached throughput reaches 607.39 GB/sec. Delivering 11.75 million Redis SET operations per second and substantial local NVMe capacity, this instance is suited for low-latency databases, transactional processing, and caching workloads.",
+  "og_description": "Microsoft Azure L8as_v4 is a storage-optimized VM featuring 8 vCPUs on an AMD EPYC 9V74 processor, 64 GB RAM, and a 1920 GB NVMe SSD, tailored for high-throughput database workloads.",
+  "meta_description": "Microsoft Azure L8as_v4 is an AMD EPYC-based VM offering 8 vCPUs, 64 GB of memory, and 1920 GB of local NVMe SSD storage for low-latency databases.",
+  "tagline": "Storage-optimized virtual machine combining 8 vCPUs, 64 GB RAM, and fast local NVMe SSD storage.",
   "bullet_points": [
-    "8 dedicated vCPUs (4 physical cores) via 3.7 GHz AMD EPYC 9V74",
-    "64.0 GB total system memory (8.0 GB per vCPU ratio)",
-    "Bundled 1920 GB local NVMe SSD for low-latency storage",
-    "AVX-512, bfloat16, and SHA-NI cryptographic hardware support",
-    "Suited for relational databases, NoSQL stores, and caching layers"
+    "AMD EPYC 9V74 processor with 8 vCPUs and 3.7 GHz clock speed",
+    "64.0 GB total system memory (8.0 GB per core ratio)",
+    "Bundled 1920 GB local NVMe SSD high-speed storage",
+    "Strong single-core compute performance in benchmark evaluations",
+    "Suited for transactional databases, caching layers, and local I/O intensive tasks"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }

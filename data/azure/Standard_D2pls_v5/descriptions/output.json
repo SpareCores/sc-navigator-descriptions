@@ -1,22 +1,22 @@
 {
   "page": [
-    "Microsoft Azure D2pls_v5 is an entry-level general purpose virtual machine powered by an Ampere Altra ARMv8 Neoverse-N1 processor. The instance provides 2 dedicated physical cores running at 3.0 GHz, configured with 1 thread per core. Memory capacity is 4.0 GB, yielding a 1:2 vCPU-to-RAM ratio of 2.0 GB per core. There is no bundled local storage, requiring external persistent disks for file storage, and no discrete GPUs or complimentary public IPv4 addresses are included.",
-    "Benchmark results reflect the compact, low-memory ARM profile of the instance. In stress-ng testing, single-core CPU performance falls in the average tier at 1822.08, while multi-core output reaches 3617.67, in the bottom 25% bracket. Memory bandwidth tests demonstrate 22.77 GB/sec for uncached read-only blocks and 14.05 GB/sec for write operations, placing memory bandwidth in the lower 10% bracket. Single-threaded gzip compression performs solidly at 24.13 GB/sec, whereas multi-core compilation and database operations register low throughput relative to larger cloud instances.",
-    "The hardware configuration provides high energy efficiency and predictable per-core performance via dedicated physical execution threads. However, the 4.0 GB memory footprint and lack of local scratch disks represent architectural tradeoffs, constraining performance under memory-intensive or heavy multi-threaded loads. The D2pls_v5 is primarily suited for lightweight web serving, low-traffic application backends, small Redis caching instances, and ARM development or CI/CD test runners."
+    "Microsoft Azure D2pls_v5 is an ARM-based virtual machine within the DPLSv5 series, configured with a low-memory allocation of 2 GB per core. It is powered by an Ampere Altra Neoverse-N1 processor operating at 3.0 GHz on the arm64 architecture. The instance provides 2 dedicated physical cores and 2 vCPUs with a single thread per core, accompanied by 64 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of shared L3 cache. System memory is sized at 4.0 GB total, and the instance does not feature onboard local disk storage or bundled public IPv4 addresses, necessitating remote Azure managed storage.",
+    "Benchmark evaluation shows modest throughput characterized by its entry-level two-core ARM configuration. In stress-ng, the processor achieved an average single-core score of 1822.08, but multi-core throughput dropped into the lower tier at 3617.67. Memory bandwidth tests indicate constrained throughput, registering 22.77 GB/sec on uncached large-block reads and 14.05 GB/sec on writes. Real-world execution tests follow this profile: Geekbench produced scores of 1072.0 single-core and 1903.0 multi-core, while PassMark yielded an overall CPU score of 1605.54 and a database operations score of 1424.95. Compression performance varied, reaching 24.13 GB/sec in single-threaded gzip but decreasing under multi-threaded bzip3 decompression.",
+    "With a 1:2 vCPU-to-memory ratio and dedicated physical execution threads, the instance delivers predictable, budget-conscious compute efficiency for lightweight scale-out architectures. The lack of hardware multithreading avoids noisy-neighbor contention across core threads, though the absence of local disks requires accounting for network storage latency. Microsoft Azure D2pls_v5 is appropriately deployed for microservices, lightweight web servers, edge API gateways, small dev/test environments, and simple background task processors that do not require heavy memory footprints."
   ],
-  "description": "Microsoft Azure D2pls_v5 is an entry-tier ARM-based general purpose virtual machine powered by an Ampere Neoverse-N1 processor running at 3.0 GHz. It features 2 dedicated physical cores, 4.0 GB of memory (2.0 GB per core), and operates without integrated local storage or hardware accelerators. Benchmark evaluations place its single-core compute performance in the average tier, with 1822.08 on stress-ng, while multi-core throughput and memory bandwidth fall into lower percentile tiers due to the dual-core, low-memory configuration. With no included local disk, workloads rely on remote storage solutions. The hardware profile offers steady per-core performance and strong power efficiency, making it cost-efficient for lightweight tasks. It is best suited for small-scale web servers, lightweight microservices, basic Redis caching, and ARM-native continuous integration and build pipelines.",
-  "og_description": "Microsoft Azure D2pls_v5 features 2 dedicated ARM Neoverse-N1 cores at 3.0 GHz and 4.0 GB RAM. A low-memory general purpose instance suited for lightweight web services and ARM builds.",
-  "meta_description": "Microsoft Azure D2pls_v5 is a 2 vCPU ARM64 virtual machine with 4.0 GB RAM based on Ampere Neoverse-N1, suited for light web servers and ARM development.",
-  "tagline": "Two dedicated Ampere ARM cores and 4 GB RAM tailored for lightweight services and low-memory cloud workloads.",
+  "description": "Microsoft Azure D2pls_v5 is an entry-level, low-memory virtual machine powered by an arm64 Ampere Neoverse-N1 processor running at 3.0 GHz. Designed with a 1:2 vCPU-to-RAM ratio, it features 2 dedicated physical cores, 2 vCPUs, and 4.0 GB of system memory, backed by 32 MB of L3 cache. The instance includes no bundled local storage or integrated GPU, relying instead on network-attached storage. Benchmark evaluations position the instance at an average level for single-core compute tasks such as gzip compression, while multi-core processing, memory bandwidth, and compilation throughput measure in the lower performance brackets due to its two-core ceiling. The dedicated core architecture offers predictable execution without simultaneous multithreading overhead. This makes the D2pls_v5 well matched for running lightweight containerized microservices, entry-tier web serving, basic background task processing, and test environments where minimal memory footprints are sufficient.",
+  "og_description": "Microsoft Azure D2pls_v5 features 2 dedicated Ampere Neoverse-N1 ARM cores, 4.0 GB RAM, and no local disk. It delivers consistent single-thread execution for microservices and light web serving.",
+  "meta_description": "Microsoft Azure D2pls_v5 is a 2-vCPU ARM instance featuring Ampere Neoverse-N1 cores and 4.0 GB of memory for lightweight services and dev environments.",
+  "tagline": "Cost-efficient dual-core ARM compute offering dedicated physical execution and low memory overhead for lightweight distributed services.",
   "bullet_points": [
-    "Ampere ARMv8 Neoverse-N1 processor clocked at 3.0 GHz",
-    "2 dedicated physical vCPUs with 1 thread per core",
-    "4.0 GB system memory (2.0 GB RAM per vCPU)",
-    "No bundled local storage, utilizing external network disks",
-    "Suited for microservices, lightweight web servers, and ARM CI/CD pipelines"
+    "Ampere Neoverse-N1 ARMv8 processor clocked at 3.0 GHz",
+    "2 dedicated vCPUs with 1 thread per physical core",
+    "4.0 GB total system memory (2.0 GB per vCPU)",
+    "No integrated local storage, requiring network-attached storage",
+    "Suited for containerized microservices, light web hosting, and dev/test workloads"
   ],
   "categories": [
-    "General Purpose",
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }

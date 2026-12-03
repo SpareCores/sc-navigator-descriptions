@@ -1,24 +1,25 @@
 {
   "page": [
-    "Google Cloud Platform c3d-highmem-180 is an x86_64 instance powered by AMD EPYC 9B14 processors. It is configured with 180 dedicated vCPUs across 90 physical cores with multithreading enabled. The system features 1440 GB of system memory, establishing an 8 GB per vCPU allocation. Local persistent storage is not included, meaning the instance relies on network-attached block storage. The configuration includes no discrete graphics processing units.",
-    "Benchmark results show top-tier multi-core computing capability, recording 277,249.17 on stress-ng multi-core tests and 21,472.0 on Geekbench multi-core evaluation. CPU instruction capabilities include AVX-512 with VNNI and BF16 extensions, AES, and SHA_NI. Memory throughput measurements show 177.32 GB/s for large uncached write operations and 13,485.99 GB/s for small cached reads. The platform recorded 210.86 million operations per second on Redis SET benchmarks, alongside strong database performance scores in synthetic testing suites.",
-    "The absence of integrated local storage shifts input/output operations entirely to attached storage volumes, which represents a key architectural tradeoff for disk-heavy tasks. The high core count and large memory footprint make the c3d-highmem-180 suitable for memory-resident databases, distributed caching tiers, in-memory analytics pipelines, extensive Clang software compilation, and CPU-driven language model inference."
+    "Google Cloud Platform c3d-highmem-180 is a memory-optimized compute instance designed for large-scale enterprise workloads that demand high memory capacity alongside massive parallel processing power. Powered by the AMD EPYC 9B14 processor utilizing the x86_64 architecture, this virtual machine provisions 180 dedicated vCPUs derived from 90 physical cores with symmetric multithreading enabled. The CPU subsystem features 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache per core cluster, along with hardware support for AVX-512 instructions including VNNI and BF16, AES cryptography, and BMI2.",
+    "System memory is configured at 1440.0 GB, establishing a high 8.0 GB per vCPU allocation ratio. This abundant memory footprint pairs with strong throughput metrics, achieving uncached read memory bandwidth of 349.44 GB/sec and uncached write bandwidth of 177.32 GB/sec. Synthetic benchmarks demonstrate exceptional parallel execution, with stress-ng multi-core scoring 277249.17 and PassMark CPU reaching 124350.65, both placing within the top tier. The instance also shows high performance in key-value caching, attaining 210.86 million operations per second in Redis SET benchmarks.",
+    "Hardware trade-offs center on storage and acceleration options. The instance does not include integrated local NVMe storage, meaning all persistent data operations require external cloud block storage attachments. Additionally, there are no discrete GPUs present, limiting native deep learning execution to CPU-based inference via AVX-512 extensions. Single-threaded operations, such as gzip compression at 29.64 GB/sec and bzip3 decompression at 13.83 GB/sec, fall into median performance bands compared to its leading multi-core figures.",
+    "From a cost-efficiency perspective, the c3d-highmem-180 offers high resource density by packing 1440 GB of RAM and 180 threads onto a single host footprint, minimizing the management overhead of multi-node clusters. The instance is suited for in-memory databases, large Redis or Memcached clusters, enterprise ERP platforms, heavy data extraction and transformation pipelines, and medium-to-large CPU-based LLM inference tasks."
   ],
-  "description": "Google Cloud Platform c3d-highmem-180 is an x86_64 high-memory virtual machine powered by AMD EPYC 9B14 processors. It features 180 dedicated vCPUs across 90 physical cores with multithreading, alongside 1440 GB of RAM, offering an 8 GB per vCPU memory profile. The instance omits bundled local storage and discrete GPUs, relying on network-attached storage solutions. Benchmark measurements exhibit top-tier multi-threaded processing capacity, yielding 277,249.17 on stress-ng multi-core and 21,472.0 on Geekbench multi-core. Memory bandwidth is substantial, reaching 177.32 GB/s uncached write speed and delivering 210.86 million operations per second on Redis SET benchmarks. CPU instruction sets include AVX-512 with VNNI and BF16 extensions, enabling efficient vector execution and CPU-based machine learning inference. The instance is suited for enterprise in-memory databases, large-scale data analytics pipelines, software compilation suites, and distributed memory-intensive computing tasks.",
-  "og_description": "Google Cloud Platform c3d-highmem-180 features 180 AMD EPYC vCPUs, 1440 GB of RAM, and top-tier multi-core performance for large in-memory databases, analytics pipelines, and memory-bound enterprise compute workloads.",
-  "meta_description": "Google Cloud Platform c3d-highmem-180 offers 180 AMD EPYC vCPUs and 1440 GB RAM, delivering top-tier performance for memory-intensive enterprise workloads.",
-  "tagline": "High-density compute instance with 180 AMD vCPUs and 1440 GB memory built for memory-heavy databases and scalable multithreaded processing.",
+  "description": "Google Cloud Platform c3d-highmem-180 is a high-density instance delivering 180 dedicated vCPUs and 1440.0 GB of memory across 90 physical AMD EPYC 9B14 cores on the x86_64 architecture. Featuring an 8:1 memory-to-vCPU ratio, the system is engineered for memory-bound and compute-heavy enterprise applications. Benchmark results confirm top-tier performance in multi-core execution, with a PassMark CPU score of 124350.65 and stress-ng multi-core score of 277249.17. High memory bandwidth, reaching 177.32 GB/sec in large-block writes, allows the platform to sustain over 210 million Redis operations per second. The instance does not include local disk storage or hardware accelerators, requiring network-attached block volumes for persistence. The instance provides a cost-effective consolidation option for organizations running large in-memory databases, distributed caches, data analytics, and CPU-driven machine learning inference models.",
+  "og_description": "Google Cloud Platform c3d-highmem-180 features 180 dedicated vCPUs from AMD EPYC 9B14 processors and 1440 GB RAM. It delivers top-tier multi-core computing and memory bandwidth for in-memory caches and enterprise databases.",
+  "meta_description": "Google Cloud Platform c3d-highmem-180 provides 180 vCPUs on AMD EPYC 9B14 processors with 1440 GB RAM, built for memory-intensive enterprise computing workloads.",
+  "tagline": "High-density compute instance with massive memory capacity and multi-core throughput engineered for memory-heavy enterprise databases, in-memory caching, and large batch processing.",
   "bullet_points": [
-    "180 dedicated vCPUs (90 physical cores) powered by AMD EPYC 9B14 processors",
-    "1440 GB total RAM providing an 8 GB per vCPU allocation ratio",
-    "Top-tier multi-core compute and in-memory Redis throughput",
-    "AVX-512 instruction set support including VNNI and BF16 vector extensions",
-    "No bundled local storage or discrete GPUs, utilizing network storage architectures",
-    "Engineered for in-memory databases, large data analytics, and compilation workloads"
+    "180 dedicated vCPUs powered by AMD EPYC 9B14 processors on x86_64 architecture",
+    "1440.0 GB system RAM providing an 8.0 GB per vCPU memory profile",
+    "Top-tier multi-core benchmark performance and memory write bandwidth",
+    "Over 210 million operations per second achieved in Redis SET benchmarks",
+    "Zero integrated local storage requires reliance on network block storage volumes",
+    "Optimal for in-memory databases, caching layers, and high-throughput data processing"
   ],
   "categories": [
     "Memory Optimized",
-    "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

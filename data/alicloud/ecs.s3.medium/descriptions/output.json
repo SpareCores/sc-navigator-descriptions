@@ -1,20 +1,22 @@
 {
   "page": [
-    "Alibaba Cloud ecs.s3.medium is an x86_64 architecture virtual server provisioned through KVM virtualization. The instance features 4 dedicated virtual CPUs alongside 4.0 GB of system memory, resulting in an exact 1:1 vCPU-to-RAM ratio of 1.0 GB per core. The instance configuration contains zero integrated graphics processing units and provides no onboard local disk storage, meaning boot environments and persistent filesystem data require external network-attached block storage volumes. Complimentary public IPv4 networking is also not included in the standard allocation.",
-    "The constrained memory footprint relative to its 4 dedicated execution cores creates a specific resource profile. Because total RAM is limited to 1.0 GB per vCPU, memory-intensive processes such as large relational databases or high-capacity in-memory caches are unsuitable. Instead, this resource density provides qualitative cost efficiency for multi-threaded tasks with modest working sets, preventing expenditure on unutilized RAM. Typical workloads matching this profile include distributed compute workers, lightweight continuous integration runners, stateless API processing, and batch jobs characterized by purely CPU-driven computational requirements."
+    "Alibaba Cloud ecs.s3.medium is an x86_64 compute-oriented virtual machine running on the KVM hypervisor. The instance is configured with 4 dedicated vCPUs and 4.0 GB of system memory, providing a tight 1:1 memory-to-vCPU ratio of 1.0 GB per core. The hardware profile does not include integrated local disk storage or hardware accelerators, leaving 0.0 GPUs and requiring network-attached storage volumes for system boot and persistent file operations.",
+    "Because the allocation pairs 4 dedicated processing threads with a modest 4.0 GB memory footprint, the instance is positioned toward CPU-focused workloads that maintain a low per-thread working memory set. The lack of onboard local storage emphasizes stateless execution patterns or workloads decoupled from disk IOPS. Dedicated CPU allocation ensures continuous compute availability without CPU credit throttles or noisy-neighbor issues common to shared-core burstable environments.",
+    "Cost efficiency is centered on maximizing compute throughput per unit of provisioned infrastructure. Environments that require multiple processing threads but minimal working memory avoid paying for excess RAM capacity that standard instances bundle. The ecs.s3.medium is suited for lightweight batch computation, CI/CD compilation runners with small memory profiles, CPU-bound API proxies, and worker nodes handling queue processing tasks."
   ],
-  "description": "Alibaba Cloud ecs.s3.medium is an x86_64 compute instance running under KVM virtualization. The configuration allocates 4 dedicated vCPUs alongside 4.0 GB of system memory, yielding a 1:1 vCPU-to-memory ratio of 1.0 GB per core. The server includes no integrated GPUs and provides no local physical storage, necessitating network-attached storage volumes for system disks and stateful application data. Without complimentary public IPv4 connectivity, external routing must be provisioned separately. Given its low memory footprint relative to its core count, ecs.s3.medium operates cost-efficiently for strictly compute-driven workloads that require multi-threaded processing while consuming negligible memory. It is suitable for batch execution, CPU-focused worker nodes, stateless microservices, and lightweight compilation tasks that do not demand extensive RAM pools or local NVMe storage.",
-  "og_description": "Alibaba Cloud ecs.s3.medium is a KVM-based x86_64 virtual server providing 4 dedicated vCPUs, 4.0 GB of RAM, zero integrated local storage, and no GPU hardware for compute-focused tasks.",
-  "meta_description": "Alibaba Cloud ecs.s3.medium is an x86_64 virtual machine featuring 4 dedicated vCPUs, 4.0 GB of RAM, and network-attached storage dependencies.",
-  "tagline": "A four-core x86_64 compute configuration providing a direct one-to-one core-to-memory ratio for distributed, low-memory parallelized processing.",
+  "description": "Alibaba Cloud ecs.s3.medium is a compute-focused x86_64 instance delivered via the KVM hypervisor. It is configured with 4 dedicated vCPUs and 4.0 GB of memory, yielding a 1.0 GB memory-per-core ratio. The server lacks local storage and GPU hardware, relying on external network-attached storage for operating system and data requirements. With its lean memory footprint and dedicated virtual CPU cores, ecs.s3.medium avoids resource waste in scenarios where multithreaded processing is prioritized over large resident memory sets. This makes it an efficient architecture for stateless CPU-bound utilities, light batch processing, microservice backends, and decoupled asynchronous job workers.",
+  "og_description": "Alibaba Cloud ecs.s3.medium provides 4 dedicated x86_64 vCPUs and 4.0 GB RAM on a KVM hypervisor. Designed for stateless, CPU-centric tasks with external storage requirements.",
+  "meta_description": "Alibaba Cloud ecs.s3.medium features 4 dedicated x86_64 vCPUs, 4.0 GB of RAM, KVM virtualization, and no bundled local storage for CPU-centric tasks.",
+  "tagline": "Dedicated four-core compute profile with a lean memory footprint designed for stateless, processing-focused tasks without excess memory allocation.",
   "bullet_points": [
-    "4 dedicated x86_64 processor cores under KVM virtualization",
-    "4.0 GB total system memory (1.0 GB allocated per core)",
-    "No integrated GPUs or hardware accelerators",
-    "Zero onboard local storage, requiring network-attached block volumes",
-    "Well suited for stateless worker nodes, batch queues, and low-memory tasks"
+    "4 dedicated x86_64 vCPUs running on KVM",
+    "4.0 GB total RAM (1.0 GB memory per vCPU ratio)",
+    "No bundled local storage; relies on remote block devices",
+    "Zero integrated graphics processors or accelerators",
+    "Tailored for lightweight batch processing, CI/CD workers, and stateless compute"
   ],
   "categories": [
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }
