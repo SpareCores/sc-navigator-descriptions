@@ -1,21 +1,23 @@
 {
   "page": [
-    "Amazon Web Services r8in.48xlarge is a memory-optimized instance powered by the AWS Nitro System. Its processing capacity is delivered by Intel x86_64 architecture running at 3.9 GHz, providing 192 dedicated virtual CPUs across 96 physical cores with two threads per core. System memory totals 1536.0 GB, establishing a high-density allocation of 8.0 GB of RAM per vCPU without hardware-based GPU acceleration.",
-    "Storage configuration on the r8in.48xlarge relies entirely on external network resources, as no local instance storage is present. Network performance is provisioned with a 300 Gbps baseline bandwidth, supporting high-throughput data transfers between instance memory, networked storage, and distributed cluster nodes. The instance does not include complimentary public IPv4 addresses.",
-    "The vast memory capacity paired with 300 Gbps baseline networking positions this server for memory-bound tasks requiring significant network input and output. The architectural tradeoff of omitting local disks requires workloads to leverage network-attached storage architectures. This resource profile is suited for enterprise in-memory databases, distributed caching layers, large-scale extract-transform-load (ETL) processing, and enterprise resource planning systems."
+    "Amazon Web Services r8in.48xlarge is a memory-optimized instance built on the AWS Nitro hypervisor architecture. It features 192 vCPUs derived from 96 physical cores of an Intel Xeon 6975P-C processor operating at 3.9 GHz, supporting simultaneous multithreading with two threads per core. The x86_64 CPU complex includes 480 MB of L3 cache alongside hardware acceleration extensions such as AVX-512 and Intel Advanced Matrix Extensions (AMX). Memory capacity totals 1536 GB of high-speed 7 GHz DDR5 RAM, maintaining an 8.0 GB per physical core density.",
+    "Benchmark results demonstrate exceptional multi-core and memory throughput. The instance achieves top-tier scores in multi-core stress testing (207,212.03 in stress-ng) and memory-intensive evaluations, reaching uncached large-block read bandwidth of 575.55 GB/sec and write bandwidth of 234.75 GB/sec. Application testing shows 277.79 million Redis SET operations per second and high-throughput static web serving at 258.24 GB/sec. Additionally, Intel AMX support facilitates high prompt processing rates in quantized CPU-based LLM inference workloads.",
+    "Hardware tradeoffs center around storage and single-threaded performance. The instance provides no bundled local NVMe storage, requiring full dependence on networked storage volumes over its 300 Gbps baseline network interface. Single-core compute throughput falls within the middle percentile across benchmarks. The platform provides strong resource consolidation and memory efficiency for large enterprise deployments, making it well matched for in-memory databases, large Redis clusters, high-throughput distributed data pipelines, and substantial in-memory analytics."
   ],
-  "description": "Amazon Web Services r8in.48xlarge is a memory-optimized instance engineered for data-intensive enterprise workloads. Driven by the AWS Nitro System, the instance features Intel x86_64 architecture with 96 physical cores and 192 dedicated vCPUs operating at 3.9 GHz. The host environment provides 1536.0 GB of system memory, yielding 8.0 GB of RAM per vCPU. Hardware accelerators are absent, and there is no bundled local instance storage, requiring workloads to depend on network-attached storage architectures. Network connectivity is configured with a high-capacity 300 Gbps baseline bandwidth, enabling substantial throughput for distributed inter-node communication and data ingestion. Given its extensive memory footprint and dense core count, the instance represents a high-density compute profile suitable for environments that need unified in-memory processing. The r8in.48xlarge fits workloads such as large-scale in-memory databases, real-time analytics engines, in-memory caching tiers, and enterprise resource planning systems.",
-  "og_description": "Amazon Web Services r8in.48xlarge is a memory-optimized Nitro instance offering 192 vCPUs, 1536 GB RAM, and 300 Gbps network bandwidth for large in-memory databases and analytics.",
-  "meta_description": "Amazon Web Services r8in.48xlarge is a memory-optimized Nitro instance featuring 192 Intel vCPUs, 1536 GB RAM, and 300 Gbps network bandwidth.",
-  "tagline": "High-density Intel compute with 1536 GB RAM and 300 Gbps network throughput for in-memory databases and analytics.",
+  "description": "Amazon Web Services r8in.48xlarge is a memory-optimized cloud server powered by the Nitro hypervisor and Intel Xeon 6975P-C processors. It delivers 192 vCPUs across 96 physical cores clocked at 3.9 GHz, equipped with 480 MB of L3 cache and hardware support for Intel AMX and AVX-512 extensions. The server is configured with 1536 GB of 7 GHz DDR5 memory, yielding an allocation of 8.0 GB per physical core, complemented by a 300 Gbps baseline network bandwidth. While it lacks bundled local disk storage and exhibits standard single-core execution speeds, its multi-threaded throughput and memory subsystems reach top-tier percentiles in benchmarks, achieving 277.79 million Redis SET operations per second. The instance represents an efficient high-density consolidation option for large in-memory databases, distributed caching layers, and high-throughput analytical workloads.",
+  "og_description": "Amazon Web Services r8in.48xlarge features 192 vCPUs, 1536 GB DDR5 RAM, and 300 Gbps network bandwidth, delivering top-tier multi-threaded and memory throughput for in-memory data processing.",
+  "meta_description": "Amazon Web Services r8in.48xlarge provides 192 vCPUs, 1536 GB DDR5 memory, and 300 Gbps networking designed for large in-memory caching and analytics.",
+  "tagline": "High-density 192 vCPU memory platform featuring 1.5 TB DDR5 RAM, advanced matrix acceleration, and 300 Gbps network connectivity.",
   "bullet_points": [
-    "192 dedicated Intel x86_64 vCPUs across 96 physical cores clocked at 3.9 GHz",
-    "1536.0 GB system memory providing an 8.0 GB per vCPU ratio",
-    "300 Gbps baseline network bandwidth without local disk storage",
-    "Built on the AWS Nitro System hypervisor",
-    "Suited for in-memory databases, large-scale caching, and distributed data analytics"
+    "192 dedicated vCPUs from 96 physical Intel Xeon cores at 3.9 GHz",
+    "1536 GB of high-speed 7 GHz DDR5 memory",
+    "High-throughput 300 Gbps baseline network interface",
+    "Hardware acceleration including Intel AMX and AVX-512 instruction sets",
+    "Zero bundled local instance storage, requiring remote network storage",
+    "Optimal for large-scale Redis clusters, in-memory databases, and heavy ETL"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

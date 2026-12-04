@@ -1,24 +1,25 @@
 {
   "page": [
-    "Amazon Web Services g6.16xlarge is an accelerated computing instance deployed on the AWS Nitro System. It is powered by a 3.4 GHz AMD EPYC 7R13 processor with 32 physical cores and 64 vCPUs on the x86_64 architecture. The platform includes 256 GB of DDR4 system memory clocked at 3 GHz, providing 4 GB per virtual core. Hardware acceleration is delivered by a single NVIDIA L4 GPU based on the Ada Lovelace architecture, equipped with 22 GB of video memory. Bundled local storage consists of a 1880 GB NVMe solid-state drive, accompanied by a 25 Gbps baseline network interface.",
-    "Benchmark results demonstrate strong parallel compute performance, with stress-ng multi-core testing reaching 95,679.04 and PassMark CPU scoring 60,669.57. Memory subsystem performance registers 3,980.77 GB/s in cached small-block reads, tapering to 118.74 GB/s for large uncached sequential reads. In machine learning benchmarks, the NVIDIA L4 accelerator achieves top-tier throughput for small and medium language models, delivering 2,270.07 tokens per second for 7B model prompt processing and 53.96 tokens per second for 7B text generation. Conversely, text generation throughput drops significantly to 2.71 tokens per second on 70B parameter models due to the memory footprint exceeding the 22 GB VRAM capacity of a single L4 accelerator.",
-    "From an infrastructure perspective, the configuration balances dense CPU capacity, large local NVMe storage, and a single energy-efficient enterprise GPU. This profile offers strong operational efficiency for medium-scale AI inference, video transcoding, and graphics rendering workloads without requiring multi-GPU power or cluster overhead. It is well suited for deploying small-to-medium language model serving, software build pipelines, high-throughput Redis caching layers, and real-time graphics applications."
+    "Amazon Web Services g6.16xlarge is an accelerated computing instance hosted on the AWS Nitro hypervisor. The hardware architecture incorporates a 64-vCPU AMD EPYC 7R13 processor with 32 physical cores and two threads per core operating at 3.4 GHz. Memory capacity totals 256.0 GB of DDR4 running at 3 GHz, delivering 4.0 GB per vCPU. Hardware acceleration is provided by a single NVIDIA L4 GPU from the Ada Lovelace family equipped with 22 GB of VRAM. Dedicated local storage consists of a 1,880 GB NVMe SSD, complemented by a baseline network throughput of 25 Gbps.",
+    "Benchmark results demonstrate strong parallel processing capabilities alongside dedicated inference throughput. The instance achieves top-decile performance in LLM prompt processing and text generation for small (135M) and medium (7B) parameter models. However, text generation performance falls into the lower 25th percentile when executing 70B parameter models, reflecting the memory constraints of a single 22 GB GPU. Standard compute testing shows upper-quartile scores across multi-core Geekbench, PassMark CPU, software compilation with Clang, ray tracing, and cryptographic hashing workloads. In contrast, single-core execution in Geekbench and text parsing scenarios settle within median ranges.",
+    "The bundled hardware configuration pairs a moderate single-GPU configuration with high CPU and system memory density. This design yields balanced resource efficiency for workloads requiring moderate machine learning inference alongside substantial concurrent CPU execution, rather than massive model training. The presence of fast local NVMe storage reduces external block storage overhead for temporary files and cache sets.",
+    "AWS g6.16xlarge fits small-to-medium large language model inference, AI-assisted image and video rendering, real-time graphics pipelines, distributed software compilation, and data transformation pipelines that pair CPU multithreading with GPU compute stages."
   ],
-  "description": "Amazon Web Services g6.16xlarge is an accelerated computing instance designed for graphics-intensive and machine learning workloads. Built on the AWS Nitro hypervisor, it features 64 vCPUs powered by AMD EPYC 7R13 processors running at 3.4 GHz, paired with 256 GB of DDR4 system memory. Hardware acceleration is provided by an NVIDIA L4 GPU with 22 GB of VRAM. The instance also includes a bundled 1880 GB NVMe SSD for fast local caching and a 25 Gbps baseline network bandwidth. Synthetic benchmarks indicate strong multi-core processing with a PassMark CPU score of 60,669.57 and top-tier inference speeds on models up to 7B parameters. Due to the 22 GB VRAM limit, generation throughput declines on large 70B parameter models. The g6.16xlarge is targeted at real-time AI inference, video processing, Clang compilation, and high-performance database workloads.",
-  "og_description": "Amazon Web Services g6.16xlarge is an accelerated instance featuring 64 AMD EPYC vCPUs, 256 GB RAM, an NVIDIA L4 GPU with 22 GB VRAM, 1880 GB local NVMe storage, and 25 Gbps networking for AI inference.",
-  "meta_description": "Amazon Web Services g6.16xlarge features 64 AMD vCPUs, 256 GB RAM, an NVIDIA L4 GPU, and 1880 GB NVMe SSD storage for AI inference and graphics.",
-  "tagline": "Accelerated computing instance pairing 64 dedicated AMD vCPUs with an NVIDIA L4 GPU and local NVMe storage for efficient AI inference.",
+  "description": "Amazon Web Services g6.16xlarge is an accelerated computing instance engineered for graphics and machine learning workloads. Powered by an x86_64 AMD EPYC 7R13 processor running on the AWS Nitro hypervisor, the instance provides 64 dedicated vCPUs, 32 physical cores at 3.4 GHz, and 256.0 GB of DDR4 memory. Hardware acceleration is provided by a single NVIDIA L4 GPU with 22 GB of VRAM, supported by 1,880 GB of local NVMe SSD storage and a 25 Gbps baseline network interface. Benchmark data highlights top-tier execution speeds for small and medium LLM inference, along with strong multi-threaded CPU, cryptographic, and ray tracing metrics. Conversely, large 70B parameter models reveal text generation bottlenecks due to the single-GPU memory footprint. The g6.16xlarge is well positioned for medium-scale AI inference, ray tracing, video processing, and combined compute-intensive pipelines.",
+  "og_description": "Amazon Web Services g6.16xlarge is an accelerated computing instance featuring 64 AMD EPYC 7R13 vCPUs, 256 GB DDR4 RAM, a 22 GB NVIDIA L4 GPU, 1,880 GB of NVMe SSD storage, and 25 Gbps network bandwidth.",
+  "meta_description": "Amazon Web Services g6.16xlarge is an accelerated computing instance featuring 64 AMD EPYC vCPUs, 256 GB RAM, an NVIDIA L4 GPU, and 1,880 GB NVMe SSD storage.",
+  "tagline": "An accelerated computing platform combining dedicated AMD EPYC cores, DDR4 memory, integrated NVMe storage, and NVIDIA Ada Lovelace graphics for AI inference.",
   "bullet_points": [
-    "64 vCPUs powered by AMD EPYC 7R13 processors and 256 GB DDR4 RAM",
-    "Hardware acceleration via single NVIDIA Ada Lovelace L4 GPU with 22 GB VRAM",
-    "Bundled 1880 GB high-speed local NVMe SSD storage",
-    "25 Gbps baseline network bandwidth running on AWS Nitro hypervisor",
-    "Top-tier inference performance on small and medium (7B) language models",
-    "Suitable for AI model serving, video transcoding, and database caching"
+    "64 dedicated AMD EPYC 7R13 vCPUs (32 cores) clocked at 3.4 GHz",
+    "Single NVIDIA Ada Lovelace L4 GPU with 22 GB dedicated VRAM",
+    "256 GB DDR4 system memory running at 3 GHz (4.0 GB per vCPU)",
+    "Bundled 1,880 GB local NVMe SSD storage and 25 Gbps baseline network bandwidth",
+    "Top-tier inference performance for 135M and 7B parameter models",
+    "Suited for mid-sized LLM serving, graphics rendering, and batch media pipelines"
   ],
   "categories": [
     "GPU Accelerated",
-    "Storage & Database",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

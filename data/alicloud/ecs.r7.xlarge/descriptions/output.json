@@ -1,23 +1,22 @@
 {
   "page": [
-    "Alibaba Cloud ecs.r7.xlarge is a memory-optimized virtual machine instance running on the KVM hypervisor. It is powered by a 2.7 GHz Intel Xeon 8369B processor based on the x86_64 architecture, providing 4 dedicated vCPUs mapped across 2 physical cores with 2 threads per core. The instance provides 32.0 GB of system memory, establishing a 1:8 vCPU-to-RAM allocation. No local storage is bundled with the instance, requiring network-attached storage for persistent volumes, and it includes no hardware accelerators or GPUs. Baseline network bandwidth is provisioned at 3 Gbps.",
-    "Benchmark results reflect the configuration balance between memory capacity and compute density. In compute testing, the instance achieved a stress-ng single-core score of 1858.18, falling into the middle 50% tier, while its multi-core score of 3853.92 sits in the lower quartile due to the 4-vCPU ceiling. PassMark metrics align with this profile, displaying a CPU score of 5887.68 and an encryption test result of 3618.05. Memory bandwidth reaches 30.29 GB/sec for uncached large reads and 25.91 GB/sec for writes, supporting 3.99 million Redis SET operations per second.",
-    "The primary tradeoff of the ecs.r7.xlarge is its conservative CPU core count alongside high memory allocation, meaning compute-intensive parallel tasks may encounter bottlenecks compared to balanced or compute-tuned offerings. However, it delivers qualitative cost efficiency for architectures that require higher RAM density per core without paying for unneeded CPU threads. It is suited for in-memory caching layers, Redis instances, intermediate database hosting, and memory-bound backend services."
+    "Alibaba Cloud ecs.r7.xlarge is a memory-optimized virtual server designed to accommodate workloads requiring generous RAM allocations relative to compute capacity. Built on the x86_64 architecture and running under the KVM hypervisor, the instance is powered by a 2.7 GHz Intel Xeon 8369B processor. It supplies 4 dedicated vCPUs derived from 2 physical cores with hyperthreading. The hardware includes 48 KB of L1 data cache per core, 1 MB of L2 cache, and a 48 MB L3 cache, alongside instruction support for AVX-512, AVX-512 VNNI, AES, and SHA-NI.",
+    "Memory density is the defining feature of this configuration, offering 32.0 GB of system memory for an 8.0 GB per vCPU ratio. The instance includes no bundled local storage, requiring attached cloud storage volumes for all persistent filesystems. Network performance is defined by a 3 Gbps baseline bandwidth, with no bundled public IPv4 addresses and zero hardware GPU accelerators.",
+    "Benchmark results highlight predictable single-thread behavior alongside clear multicore limits. Single-core stress-ng tests, cryptographic operations, and lightweight 135M-parameter LLM inference perform in the middle benchmark tier. Conversely, aggregate multi-threaded operations and uncached memory bandwidth (30.29 GB/s read, 25.91 GB/s write) reflect the physical constraints of a 2-core underlying topology. Redis operations benchmark at 3.99 million SET operations per second, demonstrating solid suitability for in-memory access patterns.",
+    "The ecs.r7.xlarge profile provides resource efficiency by allowing memory-heavy services to avoid overpaying for unneeded compute cores. Given the lack of local high-speed disks, it is not tailored for IOPS-intensive local storage architectures. The server is suited for distributed caching tiers, relational database replicas, ETL workers, and memory-intensive containerized backends."
   ],
-  "description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized instance featuring 4 dedicated vCPUs and 32.0 GB of RAM, configured with a 2.7 GHz Intel Xeon 8369B processor on the x86_64 architecture. The underlying hardware maps 4 vCPUs over 2 physical cores, delivering an 8.0 GB memory-per-core ratio. The instance operates on the KVM hypervisor with a 3 Gbps baseline network interface and includes no bundled local storage or GPUs. Performance testing indicates median single-thread execution, reaching 1858.18 in stress-ng single-core tests and 27.56 GB/sec in gzip compression, while multi-threaded capacity remains bounded by core count. Memory performance yields 25.91 GB/sec uncached write bandwidth and 3.99 million Redis SET operations per second. This profile fits memory-intensive applications, small in-memory caches, and enterprise data buffering tasks.",
-  "og_description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized virtual server with 4 vCPUs on an Intel Xeon 8369B processor, 32 GB RAM, 3 Gbps baseline networking, and dedicated KVM virtualization.",
-  "meta_description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized instance featuring 4 vCPUs, 32 GB RAM, 3 Gbps network bandwidth, and an Intel Xeon 8369B processor.",
-  "tagline": "Memory-focused compute platform delivering thirty-two gigabytes of memory across four dedicated virtual cores for memory-intensive workloads.",
+  "description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized virtual server designed for workloads that demand high RAM capacity per compute thread. Powered by an Intel Xeon 8369B processor running at 2.7 GHz on the x86_64 architecture, it delivers 4 dedicated vCPUs across 2 physical cores paired with 32.0 GB of memory, achieving an 8.0 GB per vCPU ratio. The configuration contains no local disk storage, relying on external network-attached storage, and provides a 3 Gbps baseline network bandwidth without GPU acceleration. In benchmark assessments, the instance displays steady single-core computing and standard memory operations, while multi-core computational throughput is bounded by its dual-core topology. Supported by AVX-512 and cryptographic hardware extensions, ecs.r7.xlarge is tailored for in-memory key-value databases, memory-centric caching nodes, enterprise application servers, and intermediate ETL staging tasks.",
+  "og_description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized virtual server equipped with 4 dedicated vCPUs from an Intel Xeon 8369B processor, 32 GB RAM, and 3 Gbps baseline network bandwidth.",
+  "meta_description": "Alibaba Cloud ecs.r7.xlarge is a memory-optimized instance featuring 4 vCPUs on an Intel Xeon 8369B processor, 32 GB RAM, and 3 Gbps baseline networking.",
+  "tagline": "A high-density memory instance pairing four dedicated virtual cores with thirty-two gigabytes of RAM for in-memory systems and caching.",
   "bullet_points": [
-    "Powered by Intel Xeon 8369B processor running at 2.7 GHz",
-    "4 dedicated vCPUs backed by 2 physical cores with hyperthreading",
-    "32.0 GB of system memory providing an 8 GB per core ratio",
-    "3 Gbps baseline networking throughput on KVM virtualization",
-    "Zero bundled local disk, relying entirely on remote block storage",
-    "Suited for Redis caching, in-memory processing, and mid-tier databases"
+    "4 dedicated vCPUs powered by an Intel Xeon 8369B processor at 2.7 GHz",
+    "32.0 GB system RAM providing an 8.0 GB per vCPU ratio",
+    "3 Gbps baseline network throughput with zero GPU acceleration",
+    "No bundled local storage, requiring network-attached volumes",
+    "Well suited for Redis caching, database replicas, and memory-heavy application backends"
   ],
   "categories": [
-    "Memory Optimized",
-    "General Purpose"
+    "Memory Optimized"
   ]
 }

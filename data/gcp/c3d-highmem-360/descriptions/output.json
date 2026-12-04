@@ -1,23 +1,24 @@
 {
   "page": [
-    "Google Cloud Platform c3d-highmem-360 is an x86_64 server instance powered by AMD EPYC 9B14 processors, managed via KVM virtualization. The instance provisions 360 dedicated vCPUs mapped across 180 physical cores with two threads per core. System memory is scaled to 2880 GB of RAM, yielding an allocation ratio of 8.0 GB per vCPU. Storage is not provided locally, requiring external network block volumes for persistent data. Hardware-level acceleration via GPUs is not included. The processor supports advanced instruction extensions, including AVX-512, AVX512_VNNI, AVX512_BF16, AES, and SHA-NI.",
-    "Benchmark outcomes show high-tier throughput for massively parallel and memory-bound tasks. The server achieved a multi-core stress-ng score of 554,400.26 and a PassMark CPU score of 156,943.64, placing both in the top tier. Memory bandwidth is substantial, registering 709.69 GB/sec read and 353.41 GB/sec write on 256MB blocks, alongside 412.12 million operations per second on Redis SET evaluations. Single-core performance sits in the upper quartile, marked by a Geekbench single-core score of 2016.0 and single-core stress-ng of 3070.25, while single-threaded gzip compression remains within the middle tier at 29.62 GB/sec.",
-    "Given the dense concentration of 360 threads and 2.88 TB of RAM, this server offers efficient compute and memory density for consolidation. While single-thread efficiency is standard for current-generation enterprise AMD cores, aggregate parallel compute achieves high hardware utilization per allocated host footprint. The absence of integrated local NVMe storage represents a tradeoff, requiring reliance on networked storage for I/O demands. The instance is suited for massive in-memory databases, large-scale Redis caching clusters, high-concurrency Clang compilation pipelines, and CPU-based LLM inference execution."
+    "Google Cloud Platform c3d-highmem-360 is an x86_64 virtual machine built on dedicated AMD EPYC 9B14 processors. The instance delivers 360 virtual CPUs across 180 physical cores with symmetric multithreading enabled. The CPU cache architecture comprises 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache per core cluster, with hardware support for vector and cryptographic instruction sets including AVX-512, AVX512-VNNI, AVX512-BF16, AES, and VAES. Memory capacity is provisioned at 2880 GB of RAM, corresponding to an 8.0 GB memory-to-vCPU ratio. The instance does not include local disk storage or bundled discrete GPUs, necessitating networked block storage for persistent data requirements.",
+    "Benchmark measurements reflect massive multi-threaded and memory-intensive throughput. In stress-ng, the multi-core CPU test reaches 554,400.26, placing in the top ten percent, alongside a single-core score of 3,070.25 in the top quartile. Large-block memory bandwidth sustains 709.69 GB/sec read and 353.41 GB/sec write throughput. High-throughput in-memory evaluations show Redis SET operations achieving 412.12 million operations per second, while static web serving throughput measures 141.12 GB/sec. Workloads dependent on single-threaded execution, such as single-threaded compression and decompression, register closer to the middle fifty percent of benchmark distributions.",
+    "Cost efficiency scales primarily with massive parallelization and vast memory consolidation rather than single-threaded task execution. Operating a virtual machine of this density trades off local storage flexibility for concentrated compute and memory resources. It is appropriately configured for massive in-memory databases, large-scale distributed caching layers, enterprise in-memory analytics, clang build farms, and memory-bound CPU inference for medium to large language models."
   ],
-  "description": "Google Cloud Platform c3d-highmem-360 is a memory-optimized instance featuring 360 dedicated vCPUs and 180 physical cores on AMD EPYC 9B14 x86_64 hardware. It supplies 2880 GB of RAM, establishing an 8.0 GB per vCPU ratio, with no attached local disk storage and zero GPUs. The underlying CPU supports AVX-512, AVX512_VNNI, and AVX512_BF16 extensions. In benchmark testing, the instance exhibits top-tier parallel execution, achieving a multi-core stress-ng score of 554,400.26 and 412.12 million operations per second in Redis SET evaluations. Large-block memory read bandwidth reaches 709.69 GB/sec, while single-core performance remains in the top 25%. Without local NVMe drives, storage I/O relies on network-attached options. The server fits in-memory databases, large Redis deployments, distributed software compilation, and CPU-driven language model inference.",
-  "og_description": "Google Cloud Platform c3d-highmem-360 features 360 vCPUs on AMD EPYC 9B14 processors and 2880 GB RAM. Built for in-memory databases and multi-threaded enterprise processing without local disks.",
-  "meta_description": "Google Cloud Platform c3d-highmem-360 offers 360 AMD EPYC vCPUs, 2880 GB RAM, and top-tier multi-core throughput for large in-memory workloads.",
-  "tagline": "High-density compute and memory scaling with 360 dedicated AMD vCPUs and 2880 GB RAM for memory-intensive workloads.",
+  "description": "Google Cloud Platform c3d-highmem-360 is a high-density instance powered by AMD EPYC 9B14 processors, offering 360 dedicated vCPUs across 180 physical cores and 2880 GB of system memory. Architected on an x86_64 platform with AVX-512 vector support, it exhibits top-tier multi-threaded compute and memory bandwidth, reaching 709.69 GB/sec uncached read throughput and 412.12 million Redis SET operations per second. The instance contains no bundled local disks or hardware accelerators, requiring external block storage for disk operations. While single-thread execution falls into moderate percentiles, its high aggregate throughput and 8 GB per vCPU ratio make it efficient for consolidated in-memory workloads, massive database caching, multi-threaded compilation, and parallel CPU-based language model inference.",
+  "og_description": "Google Cloud Platform c3d-highmem-360 features 360 dedicated vCPUs on AMD EPYC 9B14 processors, 2880 GB RAM, top-tier memory bandwidth, and high-throughput execution for massive in-memory database workloads.",
+  "meta_description": "Google Cloud Platform c3d-highmem-360 delivers 360 dedicated vCPUs on AMD EPYC 9B14 hardware with 2880 GB RAM for memory-intensive enterprise workloads.",
+  "tagline": "Dedicated AMD EPYC platform combining 360 vCPUs with 2880 GB memory for high-concurrency in-memory workloads and large-scale data processing.",
   "bullet_points": [
-    "360 dedicated vCPUs across 180 physical cores via AMD EPYC 9B14 processor",
-    "2880 GB system memory providing 8.0 GB of RAM per vCPU core",
-    "Hardware vector support including AVX-512, AVX512_VNNI, and AVX512_BF16",
-    "No bundled local storage or integrated GPUs",
-    "Top-tier memory bandwidth delivering 709.69 GB/sec uncached reads",
-    "Best suited for in-memory databases, Redis clusters, and CPU-based LLM inference"
+    "360 dedicated vCPUs across 180 AMD EPYC 9B14 physical cores with multithreading",
+    "2880 GB system memory providing an 8.0 GB RAM per vCPU allocation",
+    "Hardware vector acceleration supporting AVX-512, VNNI, and BF16 instruction sets",
+    "High-throughput memory bandwidth exceeding 700 GB/sec for uncached reads",
+    "Zero bundled local disk storage and zero discrete GPUs included",
+    "Optimized for enterprise in-memory databases, Redis caches, and compilation clusters"
   ],
   "categories": [
     "Memory Optimized",
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }

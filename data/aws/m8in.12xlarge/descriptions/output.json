@@ -1,22 +1,23 @@
 {
   "page": [
-    "Amazon Web Services m8in.12xlarge is an eighth-generation general-purpose instance powered by the AWS Nitro System and dedicated Intel x86_64 processors. Operating at a clock speed of 3.9 GHz, the system provides 48 virtual CPUs across 24 physical cores using simultaneous multithreading. Memory allocation is balanced at 192.0 GB of RAM, maintaining a standard 1:4 compute-to-memory ratio of 4.0 GB per vCPU.",
-    "This instance configuration features high networking throughput, delivering a baseline network bandwidth of 75 Gbps with EBS optimization. The instance does not include integrated local NVMe storage, requiring all persistent storage and high-throughput disk volumes to be attached remotely via network-backed Amazon EBS. In addition, no hardware accelerators or GPUs are provisioned on this server type, and complimentary public IPv4 addresses are not included.",
-    "The hardware configuration provides favorable resource efficiency for enterprise systems requiring significant sustained network capacity and balanced compute density without the physical overhead of attached local disks. Core workload fits include large enterprise application tiers, distributed databases using remote storage volumes, streaming analytics, microservice backends, and continuous integration pipelines."
+    "Amazon Web Services m8in.12xlarge is an eighth-generation general-purpose EC2 instance running on the Nitro hypervisor. The instance is powered by a 3.9 GHz Intel Xeon 6975P-C processor with x86_64 architecture, providing 48 dedicated vCPUs across 24 physical cores with two threads per core. The processor is backed by a substantial 480 MB L3 cache, 2 MB L2 cache, and 48 KB L1d cache, and supports advanced vector and matrix instruction extensions including AVX-512, AMX-TILE, and AMX-INT8. It is provisioned with 192 GB of high-speed DDR5 memory operating at 7 GHz, maintaining a balanced 1:4 vCPU-to-RAM ratio of 4.0 GB per vCPU.",
+    "Network performance is a focal feature of the m8in family, offering a 75 Gbps baseline network bandwidth. However, this server type does not feature bundled local NVMe storage, meaning all persistent disk operations rely on Amazon Elastic Block Store (EBS). It also does not bundle hardware GPUs, with all compute operations executing directly on the host Intel Xeon processor cores.",
+    "Benchmark measurements place memory and compression throughput in the top tiers. Read-only cached memory bandwidth reaches 3,831.22 GB/sec, while uncached large-block reads reach 195.9 GB/sec. Data compression tasks yield strong scores, with multi-threaded bzip3 decompression achieving 342.35 GB/sec and single-threaded gzip hitting 34.19 GB/sec. Redis SET benchmarks record 87.98 million operations per second, and static web serving throughput hits top-tier status at 122.51 GB/sec. CPU-bound matrix benchmarks and small-to-medium LLM inference processing also register strong throughput utilizing Intel AMX and AVX-512 vector pipelines.",
+    "The m8in.12xlarge represents a high-density compute and memory allocation suited for network-heavy data processing, in-memory caching layers such as Redis, enterprise web servers, high-throughput ETL pipelines, and CPU-based vector inference workloads that demand substantial network bandwidth and memory speed without local disk dependencies."
   ],
-  "description": "Amazon Web Services m8in.12xlarge is an eighth-generation general-purpose instance built on the AWS Nitro System and Intel x86_64 architecture. It provides 48 dedicated virtual CPUs across 24 physical cores running at a 3.9 GHz clock frequency, paired with 192.0 GB of system memory to maintain a balanced 4.0 GB per core ratio. Networking performance is a primary differentiator, offering a baseline throughput of 75 Gbps alongside dedicated EBS optimization. The server does not bundle local disk storage or hardware GPU acceleration, necessitating reliance on network-attached storage volumes for data persistence. This profile delivers strong qualitative cost efficiency for scaled computing tasks that prioritize network throughput and memory capacity over direct-attached storage. Typical deployment scenarios include distributed backend systems, multi-tier enterprise applications, high-throughput network services, and container orchestration clusters requiring balanced CPU and memory resources.",
-  "og_description": "Amazon Web Services m8in.12xlarge is a Nitro-based general-purpose instance featuring 48 dedicated Intel vCPUs at 3.9 GHz, 192.0 GB of RAM, 75 Gbps baseline networking, and EBS-only storage.",
-  "meta_description": "Amazon Web Services m8in.12xlarge offers 48 Intel vCPUs, 192.0 GB RAM, and 75 Gbps baseline networking for balanced general-purpose enterprise computing workloads.",
-  "tagline": "Dedicated Intel x86_64 general-purpose architecture delivering forty-eight vCPUs, balanced system memory, and seventy-five gigabits per second baseline networking throughput.",
+  "description": "Amazon Web Services m8in.12xlarge is a general-purpose, network-optimized instance built on the Nitro hypervisor. It is configured with a 3.9 GHz Intel Xeon 6975P-C processor offering 48 dedicated vCPUs across 24 physical cores, 480 MB of L3 cache, and support for AVX-512 and AMX instructions. The instance incorporates 192 GB of DDR5 memory at 7 GHz, providing a consistent 1:4 vCPU-to-memory allocation. High-throughput connectivity is supported with a 75 Gbps baseline network interface. The instance does not bundle local disk storage or discrete GPUs, relying on remote EBS volumes. Benchmark evaluations demonstrate top-tier static web serving throughput alongside strong memory read bandwidth, decompression rates, and Redis operation speeds. These hardware characteristics align the m8in.12xlarge with network-intensive microservices, distributed in-memory data stores, CPU inference, and scalable web serving workloads.",
+  "og_description": "Amazon Web Services m8in.12xlarge features 48 vCPUs from an Intel Xeon 6975P-C processor, 192 GB DDR5 RAM, and 75 Gbps baseline networking, designed for web serving and memory workloads.",
+  "meta_description": "Amazon Web Services m8in.12xlarge provides 48 vCPUs on Intel Xeon 6975P-C hardware, 192 GB DDR5 RAM, and 75 Gbps networking for general workloads.",
+  "tagline": "High-throughput 48 vCPU general-purpose compute with DDR5 memory, advanced matrix instructions, and 75 Gbps baseline networking.",
   "bullet_points": [
-    "48 dedicated x86_64 virtual CPUs across 24 physical cores clocked at 3.9 GHz",
-    "192.0 GB of system memory maintaining a balanced 1:4 compute-to-RAM ratio",
-    "High-throughput 75 Gbps baseline network bandwidth with Nitro hypervisor management",
-    "No integrated local storage, requiring network-attached storage architectures",
-    "Zero hardware GPU accelerators for standard compute and memory operations",
-    "Designed for multi-tier enterprise workloads, network data streams, and distributed backends"
+    "48 dedicated vCPUs on 24 physical cores via Intel Xeon 6975P-C at 3.9 GHz",
+    "192 GB high-speed DDR5 memory with a 4:1 memory-to-vCPU ratio",
+    "75 Gbps baseline network bandwidth without local disk storage or GPUs",
+    "Hardware support for AVX-512 and Intel AMX matrix extensions",
+    "Suited for Redis data stores, static web serving, ETL, and CPU-based inference"
   ],
   "categories": [
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

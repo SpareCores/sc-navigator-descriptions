@@ -1,23 +1,24 @@
 {
   "page": [
-    "Amazon Web Services m8gd.48xlarge is a general purpose instance powered by custom AWS ARMv9 Neoverse-V2 processors. Operating at a clock speed of 2.7 GHz, the server provides 192 dedicated physical cores and 192 vCPUs without simultaneous multithreading. It is equipped with 768.0 GB of system memory, maintaining a standard 1:4 vCPU-to-memory ratio of 4.0 GB per core, along with 11400 GB of high-speed local NVMe SSD instance storage and 50 Gbps of baseline network bandwidth.",
-    "Benchmark results demonstrate exceptional multi-threaded performance and high I/O throughput. The instance ranks in the top tier for multi-core stress-ng tests, multi-threaded bzip3 decompression, PassMark database operations, and Redis SET throughput reaching 364.75 million operations per second. Memory bandwidth is equally high, reaching 895.14 GB/sec on large read blocks and 425.78 GB/sec on writes. Single-core performance remains average across Geekbench and stress-ng tests, reflecting the architectural emphasis on high-density parallelism rather than maximum single-thread boost speeds.",
-    "With 11.4 TB of bundled NVMe SSD capacity and high core counts, the m8gd.48xlarge provides dense hardware resource allocation on the Nitro hypervisor. The architecture eliminates hyperthreading contention by assigning one execution thread per physical core. This profile makes the instance well suited for large-scale key-value data stores, distributed database clusters, high-throughput static web serving, Clang software compilation pipelines, and multi-threaded data processing tasks."
+    "Amazon Web Services m8gd.48xlarge is a general-purpose instance powered by AWS Graviton ARMv9 Neoverse-V2 processors running on the Nitro hypervisor. The instance provides 192 dedicated physical arm64 cores running at 2.7 GHz with a single thread per core, accompanied by 64 KB L1 data cache, 2 MB L2 cache, and 36 MB L3 cache. It incorporates 768 GB of system memory, maintaining a standard 1:4 vCPU-to-RAM ratio of 4.0 GB per core. In addition to 50 Gbps baseline network bandwidth, the configuration bundles 11,400 GB of local NVMe SSD instance storage.",
+    "Benchmark measurements reveal high multi-threaded compute and throughput density, counterbalanced by modest single-threaded metrics. The instance achieved top-tier rankings in stress-ng multi-core testing, multi-threaded bzip3 decompression at 1,371.74 GB/sec, software compilation via Clang, and static web serving throughput at 179.58 GB/sec. Uncached large-block read memory bandwidth reached 895.14 GB/sec, and write bandwidth reached 425.78 GB/sec. Conversely, single-core evaluations, including Geekbench and stress-ng single-core tests, recorded average tier performance. Small LLM prompt processing benchmarks also exhibited weak to average output rates.",
+    "With its combination of 192 non-hyperthreaded cores, 11.4 TB of high-speed local NVMe storage, and top-tier memory bandwidth, the instance offers strong resource efficiency for highly concurrent workloads. Key database tests reflect this capability, with Redis achieving 364.75 million SET operations per second and PassMark database operations ranking in the top tier. The instance is suited for high-throughput in-memory caches, distributed databases, large-scale build farms, and parallel batch data processing, though workloads dependent on single-thread clock speed or GPU acceleration require different hardware profiles."
   ],
-  "description": "Amazon Web Services m8gd.48xlarge is a general purpose instance powered by 192-core AWS Graviton ARMv9 Neoverse-V2 processors running at 2.7 GHz with dedicated single-threaded execution per core. It integrates 768.0 GB of RAM, 11400 GB of high-speed local NVMe SSD storage, and 50 Gbps baseline network bandwidth managed by the Nitro hypervisor. Benchmark data highlights top-tier multi-threaded scalability, yielding 364.75 million Redis SET operations per second, top-tier memory bandwidth, and high throughput in software compilation and database tests. While single-core speeds are moderate, the dedicated physical core layout avoids thread contention. The instance provides high resource density for database clusters, in-memory caches, high-throughput web serving, and continuous integration compilation pipelines requiring high local storage and parallel computing capability.",
-  "og_description": "Amazon Web Services m8gd.48xlarge features 192 ARMv9 cores, 768 GB RAM, 11.4 TB NVMe SSD storage, and 50 Gbps networking, delivering top-tier multi-core computing and database throughput.",
-  "meta_description": "Amazon Web Services m8gd.48xlarge delivers 192 ARMv9 cores, 768 GB RAM, 11.4 TB NVMe SSD storage, and 50 Gbps bandwidth for demanding data workloads.",
-  "tagline": "High-density ARMv9 general purpose computing with 192 dedicated physical cores, 768 GB memory, and 11.4 TB local NVMe storage.",
+  "description": "Amazon Web Services m8gd.48xlarge is a general-purpose instance featuring 192 dedicated arm64 cores powered by AWS Graviton ARMv9 Neoverse-V2 processors clocked at 2.7 GHz. Configured with 768 GB of RAM at a 1:4 core-to-memory ratio, the system integrates 11,400 GB of local NVMe SSD instance storage and delivers 50 Gbps baseline networking on the Nitro hypervisor. Benchmark evaluations show top-tier multi-threaded processing, software build throughput, memory bandwidth exceeding 895 GB/sec on uncached reads, and exceptional database performance, registering 364.75 million Redis SET operations per second. However, single-core execution and prompt processing speeds remain within average percentiles, and no GPU hardware is included. The instance provides efficient resource density for concurrent web serving, continuous integration builds, distributed caching, and I/O-intensive database systems requiring extensive ephemeral NVMe storage.",
+  "og_description": "Amazon Web Services m8gd.48xlarge features 192 arm64 cores, 768 GB RAM, 11,400 GB NVMe SSD storage, and 50 Gbps network bandwidth, delivering top-tier multi-threaded and database benchmark throughput.",
+  "meta_description": "Amazon Web Services m8gd.48xlarge is an arm64 instance offering 192 cores, 768 GB RAM, 11,400 GB NVMe storage, and 50 Gbps networking on AWS Graviton.",
+  "tagline": "High-density 192-core arm64 architecture combining 768 GB RAM and 11.4 TB NVMe storage for parallel computing and database workloads.",
   "bullet_points": [
-    "192 dedicated ARMv9 Neoverse-V2 physical cores at 2.7 GHz",
-    "768.0 GB system RAM providing 4.0 GB per core",
-    "11400 GB high-speed integrated local NVMe SSD storage",
-    "50 Gbps baseline networking on the AWS Nitro System",
-    "Top-tier multi-threaded processing, database, and Redis throughput",
-    "Suited for distributed databases, caching, and parallel build pipelines"
+    "192 dedicated physical arm64 cores (AWS Graviton Neoverse-V2) at 2.7 GHz",
+    "768 GB system memory with over 895 GB/sec uncached read bandwidth",
+    "11,400 GB integrated local NVMe SSD instance storage",
+    "50 Gbps baseline network bandwidth via AWS Nitro System",
+    "Top-tier performance in Clang compilation, Redis operations, and multi-core processing",
+    "Optimized for high-concurrency databases, large build farms, and parallel data pipelines"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

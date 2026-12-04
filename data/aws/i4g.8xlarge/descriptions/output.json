@@ -1,23 +1,24 @@
 {
   "page": [
-    "Amazon Web Services i4g.8xlarge is a storage-optimized instance built on the AWS Nitro System and powered by the arm64 AWS Graviton2 processor architecture with Neoverse-N1 cores. The configuration provides 32 dedicated physical cores and 32 vCPUs running at 2.5 GHz with a 1:1 core-to-thread ratio. Memory capacity totals 256.0 GB of RAM, offering 8.0 GB per core. For I/O-intensive operations, it bundles 7,500 GB of local NVMe SSD storage alongside a baseline network bandwidth of 19 Gbps. Acceleration hardware is omitted, with zero dedicated GPUs provided.",
-    "Benchmark outcomes demonstrate balanced multi-core throughput alongside modest single-threaded metrics. The instance achieves a PassMark CPU score of 17,397.85 and a multi-core Geekbench score of 11,678.0, placing it in the middle tier of comparable cloud hardware. In contrast, Geekbench single-core performance registers at 962.0 and single-threaded gzip compression at 20.27 GB/sec, reflecting the lower clock speed typical of high-density Arm architectures. In-memory operations show solid stability, sustaining 36.96 million operations per second in Redis SET tests, backed by 151.6 GB/sec large-block read memory bandwidth.",
-    "The primary operational tradeoff centers on specialized high-density Arm execution against lower single-thread compute capabilities and the absence of x86 vector instruction sets like AVX. The 7,500 GB NVMe SSD array and 256 GB RAM profile offer high density for disk-bound services, making the i4g.8xlarge well suited for NoSQL engines, distributed transactional databases, real-time analytics, search indexing, and large-scale data ingestion pipelines that rely on predictable multi-core throughput and fast local scratch storage."
+    "Amazon Web Services i4g.8xlarge is a storage-optimized instance running on the AWS Nitro System and powered by the arm64 AWS Graviton processor family. Built on ARMv8 Neoverse-N1 cores operating at 2.5 GHz, the configuration delivers 32 dedicated physical cores and 32 vCPUs with a 1:1 thread-to-core mapping. It is equipped with 64 KB L1 data cache per core, 1.0 MB L2 cache, 32 MB L3 cache, and integrated hardware AES cryptographic support. System memory totals 256.0 GB, allocating 8.0 GB of RAM per core, backed by a baseline network bandwidth of 19 Gbps.",
+    "Local physical storage is a prominent feature of the i4g.8xlarge, bundling 7,500 GB of high-speed local NVMe SSD storage. There are no GPUs present. Memory subsystem benchmarks show uncached large-block read-only bandwidth at 151.6 GB/sec and uncached write bandwidth at 75.04 GB/sec, with cached small-block reads achieving 1,893.65 GB/sec. Network capabilities provide 33.89 GB/sec of static web serving throughput.",
+    "Benchmark results demonstrate steady multi-threaded capacity alongside moderate single-core throughput. The instance achieves a PassMark CPU score of 17,397.85 and a multi-core Geekbench score of 11,678.0, while single-core Geekbench settles at 962.0. Single-threaded tasks such as gzip compression (20.27 GB/sec) and bzip3 decompression (7.7 GB/sec) place in lower performance quartiles. However, high-concurrency scaling yields 48,581.53 on stress-ng multi-core tests, 36.96 million operations per second on Redis SET benchmarks, and 20,435.28 on PassMark database operation tests.",
+    "The dense hardware architecture provides qualitative operational cost efficiency for storage-heavy services by combining dedicated ARM cores with substantial high-speed NVMe volume and 256 GB of RAM on a single footprint. Tradeoffs emerge in single-threaded compute and instruction set limitations, as the ARM platform omits x86 extensions such as AVX-512 or AMX. The instance is suited for distributed NoSQL databases, transactional data stores, search indexing clusters, and high-throughput cache nodes."
   ],
-  "description": "Amazon Web Services i4g.8xlarge is a storage-optimized instance powered by the arm64 AWS Graviton2 architecture using Neoverse-N1 cores on the AWS Nitro hypervisor. It provides 32 dedicated physical cores and 32 vCPUs at 2.5 GHz, paired with 256.0 GB of RAM (8.0 GB per core) and 7,500 GB of integrated local NVMe SSD storage. The network baseline delivers 19 Gbps, while graphics acceleration is not included. In performance testing, the instance exhibits competitive multi-threaded throughput, posting a Geekbench multi-core score of 11,678.0 and handling 36.96 million operations per second in Redis SET evaluations, though single-core metrics remain modest. This hardware profile provides resource density for transactional databases, search clusters, NoSQL datastores, and large-scale data processing workloads that require low-latency local storage and consistent core allocation.",
-  "og_description": "Amazon Web Services i4g.8xlarge provides 32 dedicated arm64 cores, 256 GB RAM, 7,500 GB NVMe SSD storage, and 19 Gbps networking on the AWS Nitro System for I/O-heavy workloads.",
-  "meta_description": "Amazon Web Services i4g.8xlarge features 32 arm64 cores, 256 GB RAM, 7,500 GB local NVMe SSD storage, and 19 Gbps networking for database engines.",
-  "tagline": "Storage-focused 32-core Arm instance featuring 256 GB memory and 7,500 GB local NVMe SSD storage.",
+  "description": "Amazon Web Services i4g.8xlarge is a storage-optimized, arm64 instance powered by AWS Graviton Neoverse-N1 processors running on the Nitro System. It integrates 32 dedicated physical cores at 2.5 GHz, 256.0 GB of memory (8.0 GB per core), 19 Gbps baseline network bandwidth, and 7,500 GB of bundled local NVMe SSD storage without discrete GPUs. While single-threaded tasks show lower relative performance with a Geekbench single-core score of 962.0, multi-threaded efficiency is balanced, delivering 36.96 million Redis SET operations per second and a stress-ng multi-core score of 48,581.53. Memory throughput reaches 151.6 GB/sec on uncached reads. The high density of fast local NVMe storage and balanced core allocation provide strong qualitative resource efficiency for high-throughput, I/O-intensive workloads, including transactional databases, caching layers, distributed search nodes, and real-time data processing engines.",
+  "og_description": "Amazon Web Services i4g.8xlarge features 32 Graviton arm64 cores, 256 GB RAM, 19 Gbps network speed, and 7,500 GB NVMe SSD storage, optimized for transactional databases and high-I/O workloads.",
+  "meta_description": "Amazon Web Services i4g.8xlarge offers 32 dedicated arm64 cores, 256 GB RAM, 19 Gbps networking, and 7,500 GB local NVMe SSD storage for heavy I/O databases.",
+  "tagline": "Dedicated 32-core Graviton processing with 256 GB RAM and 7,500 GB high-throughput local NVMe SSD storage.",
   "bullet_points": [
-    "32 dedicated arm64 AWS Graviton2 cores (Neoverse-N1 at 2.5 GHz)",
-    "256.0 GB total system memory (8.0 GB per physical core)",
-    "7,500 GB local NVMe SSD bundled storage",
-    "19 Gbps baseline network bandwidth without GPU hardware",
-    "Optimized for NoSQL engines, search indexing, and transactional databases"
+    "32 dedicated ARMv8 Neoverse-N1 cores at 2.5 GHz with a 1:1 thread-to-core mapping",
+    "256.0 GB of system memory providing an 8.0 GB per-core allocation",
+    "7,500 GB of bundled high-speed local NVMe SSD storage",
+    "19 Gbps baseline network bandwidth supporting 33.89 GB/sec static web throughput",
+    "High multi-core throughput achieving 36.96 million Redis SET operations per second",
+    "Optimized for distributed NoSQL databases, search indexing, and real-time caching"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized",
-    "General Purpose"
+    "Memory Optimized"
   ]
 }

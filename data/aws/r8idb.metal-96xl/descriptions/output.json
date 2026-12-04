@@ -1,22 +1,25 @@
 {
   "page": [
-    "Amazon Web Services r8idb.metal-96xl is a bare-metal memory-optimized instance featuring 192 physical cores and 384 dedicated vCPUs on the x86_64 architecture. Powered by Intel processors operating at a clock speed of 3.9 GHz with two threads per core, this bare-metal configuration eliminates hypervisor virtualization overhead to provide direct access to the underlying hardware for latency-sensitive applications.",
-    "The instance delivers high capacity across memory, storage, and interconnect subsystems. It is configured with 3072 GB of system RAM, maintaining an 8.0 GB per vCPU ratio. Local storage consists of 22,800 GB of bundled NVMe SSD capacity, providing direct instance storage for high-IOPS operations. Network performance is provisioned with a baseline bandwidth of 400 Gbps, and no complimentary public IPv4 addresses are assigned.",
-    "By consolidating significant core density, high-speed interconnects, and local NVMe storage without discrete GPU accelerators, the resource profile emphasizes high memory capacity and physical I/O efficiency over graphics computing. This hardware profile is appropriate for enterprise in-memory databases, large-scale transactional processing, real-time analytics pipelines, and distributed memory-resident caching architectures."
+    "Amazon Web Services r8idb.metal-96xl is a bare-metal memory-optimized instance built on the x86_64 architecture. It features dual-threaded Intel Xeon 6975P-C processors delivering 192 physical cores and 384 dedicated vCPUs with a clock speed of 3.9 GHz. The system includes 480 MB of L3 cache alongside support for instruction extensions such as AVX-512 and AMX (tile and int8). Memory capacity totals 3072.0 GB of DDR5 RAM operating at 7 GHz, providing an 8:1 memory-to-vCPU ratio. Local storage consists of 22,800 GB of NVMe SSD instance storage, paired with a baseline network bandwidth of 400 Gbps. It contains no hardware graphics processing units.",
+    "Benchmark data reflects exceptional parallel throughput and memory bandwidth. The instance delivers top-tier results in stress-ng multi-core CPU performance (415,862.51), multi-threaded bzip3 decompression (2,338.85 GB/sec), and static web serving throughput (144.5 GB/sec). Large-block read memory bandwidth achieves 1,149.24 GB/sec, while write operations reach 448.14 GB/sec. In database evaluations, it handles 429.15 million Redis SET operations per second, ranking in the top 10%. Conversely, single-threaded metrics show moderate performance, with stress-ng single-core compute and bzip3 decompression falling into the middle 50% tier.",
+    "The instance delivers high resource density for organizations requiring extensive bare-metal hardware. Consolidating 384 vCPUs, 3 TB of DDR5 memory, fast local NVMe storage, and 400 Gbps networking allows infrastructure consolidation into a single non-virtualized footprint. However, text generation on smaller LLMs is limited by CPU architecture bottlenecks compared to accelerators, as demonstrated by text generation on a 135M model ranking in the bottom 10%.",
+    "Amazon Web Services r8idb.metal-96xl is suited for large in-memory databases such as Redis, enterprise-scale transactional databases, high-throughput caching systems, batch decompression, and heavy multi-threaded data processing workloads requiring massive low-latency NVMe scratch space."
   ],
-  "description": "Amazon Web Services r8idb.metal-96xl is a bare-metal memory-optimized instance powered by dedicated x86_64 Intel processors running at 3.9 GHz. It features 192 physical cores, 384 vCPUs, and 3072 GB of system memory, establishing a memory density of 8.0 GB of RAM per vCPU. Storage demands are supported by 22,800 GB of bundled local NVMe SSD instance store volume capacity, paired with 400 Gbps of baseline network bandwidth. The system contains no discrete GPUs and provides zero complimentary public IPv4 addresses. Because it is delivered as a bare-metal deployment, applications bypass hypervisor virtualization overhead, accessing the CPU, memory subsystem, and fast local NVMe storage directly. This profile is engineered for memory-heavy and I/O-intensive workloads, including enterprise in-memory databases, real-time data streaming engines, distributed memory caches, and large-scale transactional platforms.",
-  "og_description": "Amazon Web Services r8idb.metal-96xl is a bare-metal memory-optimized server with 384 vCPUs, 3072 GB RAM, 22,800 GB local NVMe storage, and 400 Gbps network bandwidth for memory-heavy enterprise databases.",
-  "meta_description": "Amazon Web Services r8idb.metal-96xl is a bare-metal instance with 384 vCPUs, 3072 GB RAM, 22,800 GB NVMe storage, and 400 Gbps baseline networking.",
-  "tagline": "Bare-metal memory-optimized infrastructure pairing 384 dedicated cores with 3072 GB memory, high-speed 400 Gbps networking, and 22,800 GB local NVMe storage.",
+  "description": "Amazon Web Services r8idb.metal-96xl is a bare-metal memory-optimized instance featuring 192 physical cores and 384 vCPUs across Intel Xeon 6975P-C processors running at 3.9 GHz. It is equipped with 3072.0 GB of DDR5 memory at 7 GHz, 22,800 GB of local NVMe SSD storage, and 400 Gbps of baseline network bandwidth, operating without dedicated GPUs. Multi-core and bandwidth benchmarks place this platform in the top tier, demonstrating 415,862.51 on stress-ng multi-core testing, 1,149.24 GB/sec uncached read bandwidth, and 429.15 million Redis SET operations per second. Single-threaded performance remains within the middle range, and generative LLM text processing is constrained relative to dedicated accelerator hardware. The server is configured for memory-bound workloads, massive distributed caching layers, and high-performance in-memory databases requiring significant local storage and network capacity.",
+  "og_description": "Amazon Web Services r8idb.metal-96xl is a bare-metal server with 384 vCPUs on Intel Xeon 6975P-C processors, 3 TB of DDR5 RAM, 22.8 TB NVMe SSD storage, and 400 Gbps networking for memory-bound workloads.",
+  "meta_description": "Amazon Web Services r8idb.metal-96xl is a bare-metal server with 384 vCPUs, 3072 GB DDR5 RAM, 22.8 TB NVMe SSD storage, and 400 Gbps network bandwidth.",
+  "tagline": "Bare-metal memory architecture with 384 vCPUs, 3 TB DDR5 RAM, high-capacity NVMe storage, and 400 Gbps network throughput.",
   "bullet_points": [
-    "384 dedicated vCPUs (192 physical cores) on Intel x86_64 architecture at 3.9 GHz",
-    "3072 GB system memory providing an 8.0 GB RAM per vCPU ratio",
-    "22,800 GB of bundled local NVMe SSD instance storage",
-    "400 Gbps baseline network bandwidth with direct bare-metal hardware access",
-    "Tailored for enterprise in-memory databases, real-time analytics, and caching clusters"
+    "Bare-metal 192-core, 384-vCPU Intel Xeon 6975P-C CPU with AVX-512 and AMX",
+    "3072.0 GB of high-speed DDR5 memory operating at 7 GHz",
+    "22,800 GB bundled local NVMe SSD storage",
+    "400 Gbps baseline network throughput",
+    "Top-tier multi-threaded processing and 429.15M Redis SET operations per second",
+    "Suited for large in-memory databases, caching grids, and high-throughput data processing"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

@@ -1,22 +1,25 @@
 {
   "page": [
-    "Vultr vhp-2c-4gb-amd is an entry-tier virtual server within the High Performance lineup, deployed using KVM hypervisor technology. The configuration is provisioned with 2 shared vCPUs derived from 1 physical core and 2 execution threads on an AMD EPYC processor operating at 2.0 GHz. System memory totals 4.0 GB, yielding a 1:2 vCPU-to-RAM ratio of 2.0 GB per vCPU. Hardware features include 100 GB of bundled NVMe SSD local storage, an x86_64 architecture with 16 MB L3 cache, and instruction support for AVX, AES, and SHA-NI. The instance includes one complimentary public IPv4 address and operates without dedicated GPU acceleration.",
-    "Benchmark results highlight baseline compute performance suited for modest execution threads. The single-core stress-ng metric reached 2263.16, positioning the server within the median bracket, whereas the multi-core score of 4483.12 registers in the lower quartile due to the single physical core allocation. In Geekbench testing, the server attained 1116.0 in single-core and 2013.0 in multi-core evaluation. Memory tests show an uncached 256 MB read bandwidth of 20.06 GB/sec and write bandwidth of 20.37 GB/sec. Application testing yielded 1.85 million Redis SET operations per second and 1.3 GB/sec in static web serving throughput.",
-    "The primary tradeoff of this instance centers on the shared CPU topology and constrained memory bandwidth under continuous utilization. However, having 100 GB of NVMe SSD included directly in the configuration provides qualitative storage efficiency without requiring external block devices. The server fits well for lightweight web servers, staging and test environments, minor continuous integration tasks, and internal utility services that do not demand persistent high-concurrency throughput."
+    "Vultr vhp-2c-4gb-amd is a cloud compute instance in the High Performance family, utilizing KVM virtualization. The instance provides 2 shared vCPUs mapped from 1 physical core on an x86_64 AMD EPYC processor running at a base clock speed of 2.0 GHz. The processor features 32 KB of L1d cache, 0.5 MB of L2 cache, and 16 MB of L3 cache, with instruction set support for AVX, AES, SHA-NI, and BMI2, while lacking AVX-512 extensions. Memory is provisioned at 4.0 GB of RAM, equating to 2.0 GB per vCPU. The server bundles 100 GB of local NVMe SSD storage and includes 1 complimentary public IPv4 address without discrete GPU acceleration.",
+    "Benchmark results demonstrate modest computational throughput constrained by the 2 shared vCPUs. Stress-ng measured single-core compute performance at 2263.16, placing it in the average range, whereas multi-core stress-ng reached 4483.12, reflecting lower-tier performance. Geekbench recorded a single-core score of 1116.0 and a multi-core score of 2013.0, showing low performance in software compilation (2024.0) and image processing (1688.0). Memory bandwidth registered 20.06 GB/sec for uncached large-block reads and 20.37 GB/sec for writes, resulting in a low PassMark memory score of 1016.88.",
+    "Workload testing highlights tradeoffs in I/O and operational throughput. The server achieved 1.85 million operations per second on Redis SET benchmarks, static web serving throughput of 1.3 GB/sec, and 566.4 operations on PassMark database testing. For small-scale machine learning execution using a 135M parameter model, LLM inference registered 124.48 tokens per second for prompt processing and 53.35 tokens per second for generation.",
+    "Given its balanced 1:2 vCPU-to-RAM ratio, bundled 100 GB NVMe storage, and shared AMD EPYC cores, Vultr vhp-2c-4gb-amd represents a budget-conscious entry point for light workloads. It is appropriate for small-scale web serving, light utility services, development environments, and basic microservices that do not require continuous heavy multi-threaded compute or high memory bandwidth."
   ],
-  "description": "Vultr vhp-2c-4gb-amd is a virtual instance featuring 2 shared vCPUs on an AMD EPYC processor clocked at 2.0 GHz, 4.0 GB of system memory, and a bundled 100 GB NVMe SSD. Operating on KVM virtualization, the x86_64 system supports AVX, AES, and SHA-NI instruction sets. Benchmark evaluations show balanced single-core execution with a stress-ng score of 2263.16, alongside an entry-tier Geekbench multi-core score of 2013.0 and memory write bandwidth of 20.37 GB/sec. Network capabilities feature one included public IPv4 address, with static web serving measured at 1.3 GB/sec and Redis operations reaching 1.85 million SET operations per second. Lacking AVX-512 and GPU capabilities, the server is suitable for lightweight web serving, development pipelines, staging environments, and basic background tasks.",
-  "og_description": "Vultr vhp-2c-4gb-amd is a High Performance virtual instance featuring 2 shared AMD EPYC vCPUs, 4.0 GB RAM, and a bundled 100 GB NVMe SSD, built for entry-level workloads and light web applications.",
-  "meta_description": "Vultr vhp-2c-4gb-amd offers 2 shared AMD EPYC vCPUs, 4.0 GB of RAM, and 100 GB NVMe storage for dev environments, light web servers, and background utilities.",
-  "tagline": "An entry-level virtual server combining shared AMD EPYC processing and bundled NVMe storage for lightweight development, staging, and web utilities.",
+  "description": "Vultr vhp-2c-4gb-amd is an entry-tier virtual server within the High Performance product line, powered by an AMD EPYC x86_64 processor clocked at 2.0 GHz. Operating under KVM virtualization, it provides 2 shared vCPUs derived from 1 physical core, 4.0 GB of RAM, and 100 GB of bundled local NVMe SSD storage, along with 1 complimentary IPv4 address. Benchmarks position the instance in the lower tier for multi-core and memory-heavy operations, with Geekbench multi-core scoring 2013.0 and uncached memory bandwidth hovering around 20 GB/sec. Redis SET throughput measures 1.85 million ops/sec, while static web serving reaches 1.3 GB/sec. With its shared resource model and modest compute envelope, this instance is suited for lightweight web serving, development servers, background microservices, and small auxiliary applications.",
+  "og_description": "Vultr vhp-2c-4gb-amd features 2 shared AMD EPYC vCPUs, 4.0 GB RAM, and 100 GB NVMe storage. It offers an entry-level platform for light web serving, testing, and small microservices.",
+  "meta_description": "Vultr vhp-2c-4gb-amd offers 2 shared AMD EPYC vCPUs, 4.0 GB RAM, and 100 GB NVMe SSD storage for low-overhead web serving and development tasks.",
+  "tagline": "Shared AMD EPYC compute paired with 4 GB RAM and 100 GB NVMe storage for entry-level workloads.",
   "bullet_points": [
-    "2 shared vCPUs on an AMD EPYC processor running at 2.0 GHz",
-    "4.0 GB system memory with 2.0 GB allocation per vCPU",
-    "Bundled 100 GB NVMe SSD high-speed local storage",
-    "Hardware cryptography acceleration via AES and SHA-NI flags",
-    "Suited for lightweight web serving, staging environments, and CI/CD pipelines"
+    "2 shared vCPUs powered by an AMD EPYC processor at 2.0 GHz",
+    "4.0 GB system memory (2.0 GB per core)",
+    "Bundled 100 GB local NVMe SSD storage",
+    "1 complimentary public IPv4 address",
+    "Single-core stress-ng score of 2263.16 and multi-core score of 4483.12",
+    "Best suited for small web services, dev environments, and lightweight utilities"
   ],
   "categories": [
     "Burstable & Budget",
-    "Compute Optimized"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

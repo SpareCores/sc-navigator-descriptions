@@ -1,23 +1,22 @@
 {
   "page": [
-    "Microsoft Azure B4ls_v2 is a burstable general-purpose virtual machine designed for workloads with intermittent computational requirements. Powered by an Intel Xeon 8370C processor operating at 2.8 GHz on the x86_64 architecture, this instance exposes 4 vCPUs across 2 physical cores utilizing hyper-threading. The system includes 48 MB of L3 cache, 1 MB of L2 cache per core, and support for AVX-512 and cryptographic acceleration flags such as AES, VAES, and SHA-NI. The instance allocates 8.0 GB of system memory, yielding a 1:2 vCPU-to-memory ratio of 2.0 GB per vCPU. Hardware acceleration via GPUs is not included, and the instance provides no bundled local ephemeral storage.",
-    "Benchmark results demonstrate moderate single-core capabilities coupled with lower multi-core output under sustained loads. The single-core stress-ng score of 1896.79 and Geekbench single-core score of 1635.0 place in the middle 50% band. In contrast, multi-core benchmarks show weak relative performance, reflected in a multi-core stress-ng result of 3872.77 and a Geekbench multi-core score of 3495.0. Memory throughput presents a significant bottleneck, with PassMark memory scoring in the bottom 10% and read-only bandwidth reaching 30.2 GB/sec on uncached 256MB blocks. Write bandwidth remains modest at 25.93 GB/sec, while static web serving throughput measures 6.53 GB/sec.",
-    "Because of the burstable CPU credit architecture, the B4ls_v2 provides a cost-effective operational model for intermittent execution profiles. However, sustained saturation degrades performance once CPU credits are depleted. Combined with the absence of integrated local storage, this profile is best suited for lightweight web serving, development and staging environments, low-traffic microservices, and intermittent data processing tasks that do not require heavy memory throughput or sustained compute cycles."
+    "Microsoft Azure B4ls_v2 is an x86_64 burstable virtual machine instance configured within the Bsv2 family. It utilizes an Intel Xeon Platinum 8370C processor running at a base clock speed of 2.8 GHz, supplying 4 vCPUs derived from 2 physical execution cores via simultaneous multithreading. Memory provisioning is set at 8.0 GB, establishing a lean allocation of 2.0 GB of RAM per vCPU. The server contains no integrated GPUs and includes no local ephemeral storage, requiring network-attached storage solutions for all persistent and temporary file systems.",
+    "Benchmark evaluation shows balanced single-core execution contrasted with constrained multi-core and memory subsystem throughput. In single-threaded workloads, the instance achieves average ratings, with a Geekbench single-core score of 1635.0 and stress-ng single-core performance of 1896.79. Static web serving throughput demonstrates capable baseline performance at 6.53 GB/sec. Conversely, multi-threaded metrics reveal capacity boundaries, registering weak ratings in Geekbench multi-core at 3495.0, stress-ng multi-core at 3872.77, and PassMark overall CPU at 5896.33. Memory bandwidth tests yield weak uncached throughput of 30.2 GB/sec read and 25.93 GB/sec write.",
+    "The burstable processor architecture delivers cost efficiency for workloads characterized by low baseline utilization and brief activity peaks. The primary tradeoff lies in the restrictive memory capacity and burst-credit constraints, which penalize extended CPU saturation. Microsoft Azure B4ls_v2 is optimal for development environments, code compilation nodes, low-traffic web hosting, microservices, and asynchronous batch workers."
   ],
-  "description": "Microsoft Azure B4ls_v2 is a burstable virtual machine configured with 4 vCPUs across 2 physical cores on an Intel Xeon 8370C processor clocked at 2.8 GHz. Featuring 8.0 GB of system RAM, it maintains a lean 1:2 vCPU-to-memory ratio without bundled GPU hardware or local instance storage. Benchmark tests reflect intermediate single-core throughput alongside weaker multi-core execution and constrained memory bandwidth, as indicated by a PassMark memory score in the bottom 10%. The burstable credit-based compute model offers high cost efficiency for variable or intermittent usage patterns, though sustained compute and data-intensive tasks will face resource bottlenecks. The instance is suited for low-traffic web applications, non-continuous batch operations, microservices, and staging environments.",
-  "og_description": "Microsoft Azure B4ls_v2 is a burstable virtual machine equipped with 4 vCPUs on an Intel Xeon 8370C processor and 8 GB of RAM, designed for intermittent, low-to-moderate throughput enterprise workloads.",
-  "meta_description": "Microsoft Azure B4ls_v2 is a burstable virtual machine offering 4 Intel Xeon vCPUs and 8 GB RAM for low-density workloads with variable CPU demands.",
-  "tagline": "Burstable four-core compute profile with lean memory provisioning suited for non-continuous processing, lightweight services, and intermittent background utilities.",
+  "description": "Microsoft Azure B4ls_v2 is a burstable virtual machine featuring 4 vCPUs across 2 physical cores on an Intel Xeon Platinum 8370C processor clocked at 2.8 GHz. Equipped with 8.0 GB of RAM, it provides a compact 2.0 GB memory-to-core ratio, with zero dedicated GPUs and no local disk storage. Synthetic testing reveals stable single-threaded throughput, evidenced by an average single-core Geekbench score of 1635.0 and static web serving speeds of 6.53 GB/sec, while multi-core metrics and memory bandwidth rank in lower percentiles under full load. The burstable CPU allocation offers economical provisioning for irregular compute cycles rather than sustained heavy parallel processing. It is engineered primarily for lightweight web services, staging environments, periodic automation scripts, and low-concurrency backend services.",
+  "og_description": "Microsoft Azure B4ls_v2 is a burstable virtual machine providing 4 vCPUs on an Intel Xeon 8370C processor, 8.0 GB of RAM, and no local disk, engineered for variable, low-density workloads.",
+  "meta_description": "Microsoft Azure B4ls_v2 features 4 burstable vCPUs on an Intel Xeon 8370C processor with 8.0 GB RAM for lightweight, variable compute workloads.",
+  "tagline": "Burstable four-core compute profile with low-density memory allocation tailored for variable web workloads and development environments.",
   "bullet_points": [
-    "4 burstable vCPUs driven by an Intel Xeon 8370C processor at 2.8 GHz",
-    "8.0 GB total system RAM with a 1:2 compute-to-memory distribution",
-    "Zero integrated local disk storage and no GPU accelerator hardware",
-    "Mid-tier single-thread throughput with weaker multi-core sustained processing",
-    "Targeted for dev/test environments, lightweight web servers, and variable microservices"
+    "4 burstable vCPUs driven by an Intel Xeon Platinum 8370C processor at 2.8 GHz",
+    "8.0 GB system memory providing a compact 1:2 vCPU-to-RAM ratio",
+    "Zero bundled local ephemeral storage and no GPU acceleration",
+    "Stable single-core benchmarks balanced against constrained multi-core throughput",
+    "Best suited for small web services, dev/test setups, and intermittent tasks"
   ],
   "categories": [
     "Burstable & Budget",
-    "Compute Optimized",
-    "General Purpose"
+    "Compute Optimized"
   ]
 }
