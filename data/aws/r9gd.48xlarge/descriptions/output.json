@@ -1,22 +1,25 @@
 {
   "page": [
-    "Amazon Web Services r9gd.48xlarge is a memory-optimized instance powered by AWS Graviton arm64 processors running on the Nitro hypervisor architecture. The platform provisions 192 dedicated physical cores and 192 vCPUs operating at a nominal clock frequency of 3.3 GHz. With a single thread assigned per physical core, the architecture removes hyperthreading contention. The system provides 1536.0 GB of total RAM, sustaining an 8.0 GB per core allocation that meets memory-intensive computing requirements.",
-    "The hardware configuration incorporates 11400 GB of local NVMe SSD instance storage, enabling high-throughput and low-latency disk operations directly on the physical host. Network connectivity is delivered at a baseline bandwidth of 100 Gbps, ensuring fast data transport for distributed clusters. Dedicated host resources and the absence of GPU accelerators keep system bandwidth dedicated to CPU execution and storage I/O.",
-    "From an infrastructure efficiency perspective, the Graviton arm64 architecture provides high compute and memory density without the resource oversubscription risks associated with virtualized hyperthreads. Workloads require arm64 binary compatibility to function on this platform. The balance of 1.5 TB of memory, 11.4 TB of high-speed local NVMe storage, and 100 Gbps networking fits large in-memory databases, distributed caching layers, big data analytics, and high-performance transactional data pipelines."
+    "Amazon Web Services r9gd.48xlarge is a memory-optimized instance built on the AWS Nitro System and powered by the ARMv9 architecture. The system provides 192 dedicated physical cores and 192 vCPUs utilizing the AWS Neoverse-V3 processor operating at 3.3 GHz, configured with a 1:1 thread-to-core ratio. The memory subsystem contains 1536.0 GB of RAM, establishing an 8.0 GB per-core allocation. Storage includes 11400 GB of local NVMe SSD instance store capacity, complemented by a 100 Gbps baseline network bandwidth. The instance features no discrete GPU hardware.",
+    "Benchmark results highlight exceptional parallel execution capabilities, with stress-ng multi-core CPU performance reaching 378,753.04 and placement in the top 10%. Memory throughput is similarly extensive, registering 27,523.12 GB/sec for small cached blocks and 718.91 GB/sec uncached read bandwidth. Multithreaded decompression through bzip3 yields 1424.72 GB/sec, placing it within the top tier. Key-value operations demonstrate high throughput, achieving 520.03 million operations per second in redis SET tests alongside 301.26 GB/sec in static web serving benchmarks.",
+    "While parallel throughput and caching metrics rank within the highest tiers, single-threaded performance remains moderate. Single-core stress-ng tests place within the middle 50% at 2005.29. LLM inference capabilities on CPU illustrate this contrast: prompt processing speeds scale into top-tier categories across small and medium models (up to 2432.41 tokens/sec), but sequential token generation ranges from average to poor across parameter sizes due to the lack of hardware accelerators and single-thread constraints.",
+    "The combination of massive memory density, dedicated physical cores, ultra-high-speed local NVMe storage, and 100 Gbps network bandwidth makes the r9gd.48xlarge well suited for in-memory databases, large-scale Redis clusters, distributed caching, data transformation pipelines, and high-throughput web architectures."
   ],
-  "description": "Amazon Web Services r9gd.48xlarge is a memory-optimized instance built on the AWS Nitro hypervisor with 64-bit arm64 Graviton processors. It features 192 dedicated physical cores and 192 vCPUs running at 3.3 GHz without simultaneous multithreading, eliminating thread contention across execution units. The server is configured with 1536.0 GB of memory, yielding 8.0 GB per core. Storage requirements are met by 11400 GB of direct-attached NVMe SSD instance storage, complemented by a 100 Gbps baseline networking interface. The instance includes no GPU acceleration, prioritizing raw core density, system memory, and localized disk bandwidth. The combination of dense arm64 compute, substantial RAM, massive local solid-state storage, and wide network pipes makes the r9gd.48xlarge suitable for distributed in-memory databases, large-scale caching engines, real-time analytics platforms, and intensive extract-transform-load data pipelines.",
-  "og_description": "Amazon Web Services r9gd.48xlarge is a memory-optimized instance featuring 192 dedicated Graviton arm64 cores, 1,536 GB of RAM, 11,400 GB of local NVMe SSD storage, and a 100 Gbps baseline network interface.",
-  "meta_description": "Amazon Web Services r9gd.48xlarge features 192 arm64 Graviton cores, 1,536 GB RAM, 11,400 GB NVMe SSD storage, and 100 Gbps networking for memory-heavy workloads.",
-  "tagline": "Arm-based memory-optimized instance with 192 dedicated physical cores, 1.5 TB memory, 11.4 TB NVMe SSD storage, and 100 Gbps networking.",
+  "description": "Amazon Web Services r9gd.48xlarge is a memory-optimized Nitro hypervisor instance powered by 192 dedicated physical ARMv9 Neoverse-V3 cores running at 3.3 GHz. Configured with a 1:1 thread-to-core ratio, it pairs 1536.0 GB of RAM (8.0 GB per core) with 11400 GB of high-speed local NVMe SSD storage and 100 Gbps baseline networking, without discrete GPUs. In benchmark evaluations, the instance demonstrates top-tier multi-core execution (378,753.04 in stress-ng) and exceptional memory bandwidth reaching 718.91 GB/sec uncached. In-memory caching benchmarks also score in the top 10%, achieving 520.03 million operations per second on Redis SET workloads. Although single-core metrics and LLM generation remain average due to sequential architecture limitations, the dense memory profile, vast NVMe capacity, and high parallel compute deliver superior resource concentration for large-scale in-memory databases, real-time analytics, and high-concurrency data processing systems.",
+  "og_description": "Amazon Web Services r9gd.48xlarge delivers 192 dedicated ARMv9 Neoverse-V3 cores, 1536 GB RAM, 11400 GB local NVMe SSD storage, and 100 Gbps networking for demanding in-memory workloads.",
+  "meta_description": "Amazon Web Services r9gd.48xlarge features 192 ARMv9 cores, 1536 GB RAM, 11400 GB NVMe SSD storage, and 100 Gbps bandwidth for memory-intensive workloads.",
+  "tagline": "High-density ARMv9 memory-optimized instance with 192 physical cores, 1536 GB RAM, and 11.4 TB local NVMe storage.",
   "bullet_points": [
-    "192 dedicated arm64 physical cores at 3.3 GHz with 1:1 vCPU mapping",
-    "1,536 GB total RAM with an 8 GB per vCPU allocation",
-    "11,400 GB direct-attached NVMe SSD local instance storage",
-    "100 Gbps baseline network bandwidth powered by the AWS Nitro hypervisor",
-    "Designed for in-memory databases, distributed caches, and large data processing pipelines"
+    "192 dedicated ARMv9 Neoverse-V3 physical cores at 3.3 GHz with no hyperthreading",
+    "1536.0 GB memory providing an 8:1 RAM-to-core ratio",
+    "11400 GB of bundled high-speed local NVMe SSD storage",
+    "100 Gbps baseline network bandwidth via AWS Nitro System",
+    "Top-tier multi-threaded processing, memory bandwidth, and Redis SET throughput",
+    "Targeted for large in-memory databases, distributed caching, and heavy data pipelines"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

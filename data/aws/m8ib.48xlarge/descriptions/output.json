@@ -1,21 +1,23 @@
 {
   "page": [
-    "Amazon Web Services m8ib.48xlarge is a general-purpose cloud instance built on the AWS Nitro hypervisor architecture. It features Intel x86_64 processors operating at a clock speed of 3.9 GHz. The system provides 192 virtual CPUs across 96 physical cores with dedicated CPU allocation and simultaneous multithreading enabled at two threads per core. System memory totals 768.0 GB, sustaining a balanced 1:4 allocation ratio of 4.0 GB of RAM per vCPU.",
-    "Network connectivity is a significant hardware feature of the m8ib.48xlarge, providing a baseline bandwidth of 200 Gbps. The instance contains zero discrete GPUs and does not include bundled local instance storage, requiring persistent storage and file systems to be attached remotely over the network via Amazon EBS or network-attached storage services. Public IPv4 addresses are not included complimentary.",
-    "The 1:4 vCPU-to-memory configuration and massive 200 Gbps network pipe provide strong qualitative efficiency for scaled horizontally distributed environments and network-bound processing pipelines. Operating at 192 vCPUs without local disks shifts storage considerations entirely to network I/O, making the platform best matched for large-scale enterprise application servers, distributed data processing, high-traffic web serving tiers, and microservices clusters requiring extensive network throughput."
+    "Amazon Web Services m8ib.48xlarge is a general-purpose, Nitro-virtualized cloud instance powered by the x86_64 Intel Xeon 6975P-C processor. The system delivers 192 dedicated vCPUs mapped across 96 physical cores clocked at up to 3.9 GHz, supported by 480 MB of L3 cache. Memory configuration includes 768.0 GB of high-frequency DDR5 RAM at 7 GHz, providing a standardized 4:1 memory-to-core ratio of 4.0 GB per vCPU. Instruction set capabilities include AVX-512, AMX Tile, and AMX INT8, enabling enhanced vector and integer matrix operations.",
+    "Benchmark results for stress-ng reflect substantial multi-threaded throughput, reaching 207,229.34 to place the instance in the top 10% tier of multi-core compute. In contrast, stress-ng single-core performance registers at 2,117.2, positioning it in the middle 50% average range. Networking capabilities are high with a 200 Gbps baseline bandwidth, though the server includes no local NVMe storage or dedicated GPUs, relying entirely on network-attached storage for persistence.",
+    "Given its massive core density and 200 Gbps network pipeline, the m8ib.48xlarge presents strong resource efficiency for horizontally parallelized enterprise workloads that require high inter-node throughput. Architectural tradeoffs include the complete absence of local ephemeral disks and baseline single-thread execution rates. As a result, the instance is suited for distributed data processing, enterprise microservices, large-scale CI/CD build farms, and memory-balanced network-heavy applications."
   ],
-  "description": "Amazon Web Services m8ib.48xlarge is a general-purpose Nitro-based virtual server powered by Intel x86_64 processors running at 3.9 GHz. It features 192 dedicated vCPUs mapped across 96 physical cores alongside 768.0 GB of system memory, matching the standard 1:4 compute-to-memory ratio with 4.0 GB per vCPU. The instance is equipped with a high-capacity 200 Gbps baseline network interface. It includes no integrated local storage or hardware accelerators, requiring external network-attached volumes for persistent data needs. With its high vCPU density, balanced RAM capacity, and extensive network bandwidth, the m8ib.48xlarge is built for large enterprise deployments, high-concurrency web serving, distributed analytics, and large microservice container platforms.",
-  "og_description": "Amazon Web Services m8ib.48xlarge is a general-purpose server delivering 192 vCPUs via 3.9 GHz Intel processors, 768.0 GB of memory, and 200 Gbps network bandwidth on the AWS Nitro System.",
-  "meta_description": "Amazon Web Services m8ib.48xlarge provides 192 vCPUs, 768.0 GB RAM, and 200 Gbps network bandwidth powered by 3.9 GHz Intel x86_64 processors on AWS Nitro.",
-  "tagline": "Large-scale general-purpose compute instance offering 192 virtual cores, 768 GB memory, and high-throughput 200 Gbps networking.",
+  "description": "Amazon Web Services m8ib.48xlarge is a general-purpose instance featuring 192 dedicated vCPUs (96 physical cores) based on the Intel Xeon 6975P-C x86_64 processor clocked at up to 3.9 GHz. Accompanied by 768.0 GB of DDR5 memory running at 7 GHz, the instance maintains a balanced 4:1 RAM-to-vCPU ratio. It incorporates modern instruction extensions including AVX-512 and AMX, alongside a massive 480 MB L3 cache. While stress-ng single-core testing yields an average score of 2,117.2, its multi-core benchmark reaches 207,229.34, achieving top-tier status. Network bandwidth is substantial with a 200 Gbps baseline. There are zero GPUs and no bundled local storage, requiring network-attached storage solutions. This profile makes it appropriate for distributed microservices, parallel build systems, and large-scale data workflows requiring high network throughput.",
+  "og_description": "Amazon Web Services m8ib.48xlarge is an x86_64 Nitro instance offering 192 vCPUs on Intel Xeon 6975P-C, 768 GB DDR5 RAM, 200 Gbps network bandwidth, and top-tier multi-core compute performance.",
+  "meta_description": "Amazon Web Services m8ib.48xlarge provides 192 vCPUs on Intel Xeon 6975P-C, 768 GB DDR5 RAM, and 200 Gbps networking for demanding enterprise workloads.",
+  "tagline": "Scalable 192-vCPU architecture with 768 GB DDR5 memory and 200 Gbps networking for high-concurrency enterprise workloads.",
   "bullet_points": [
-    "192 dedicated vCPUs (96 physical Intel cores) running at 3.9 GHz",
-    "768.0 GB system RAM with a balanced 1:4 vCPU-to-memory ratio",
+    "192 dedicated vCPUs across 96 physical Intel Xeon 6975P-C cores at 3.9 GHz",
+    "768.0 GB of high-speed DDR5 memory (4.0 GB per core ratio)",
+    "Top-tier stress-ng multi-core compute score of 207,229.34",
     "High-speed 200 Gbps baseline network bandwidth",
-    "No integrated local storage; utilizes remote network storage",
-    "Suited for large-scale enterprise services, distributed computing, and high-concurrency web workloads"
+    "No integrated local storage or GPU hardware",
+    "Suited for distributed data processing, CI/CD clusters, and microservices"
   ],
   "categories": [
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

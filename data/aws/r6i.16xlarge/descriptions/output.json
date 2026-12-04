@@ -1,24 +1,22 @@
 {
   "page": [
-    "Amazon Web Services r6i.16xlarge is a memory-optimized instance designed for enterprise applications that require high memory allocations alongside multi-threaded processing power. Powered by the Nitro hypervisor, the platform operates on an x86_64 architecture utilizing Intel Xeon 8375C processors. The instance delivers 32 dedicated physical cores and 64 vCPUs clocked at 3.5 GHz. Its cache architecture incorporates 48 KB of L1 data cache, 1 MB of L2 cache, and a 54 MB shared L3 cache, backed by instruction sets including AVX-512, VAES, and SHA extensions.",
-    "System memory consists of 512 GB of DDR4 RAM clocked at 3 GHz, establishing an 8 GB per vCPU ratio. The r6i.16xlarge provides a baseline network bandwidth of 25 Gbps. No local storage is bundled with the instance, and it does not contain discrete GPU hardware, necessitating the use of remote network storage for all file system persistence and data logging.",
-    "Benchmark results demonstrate strong multi-core execution, with top-tier ratings in stress-ng multi-core testing, PassMark CPU evaluations, and Clang software compilation. PassMark database tests and static web serving throughput also register in the top 25 percent. In contrast, single-core benchmarks, including Geekbench and stress-ng single-core tests, rank in the middle 50 percent. Memory bandwidth delivers 167.36 GB/sec for uncached large-block reads and 67.73 GB/sec for uncached writes. The architectural tradeoff centers on the absence of integrated NVMe storage, meaning disk I/O depends entirely on network storage channels.",
-    "Given its high RAM density and parallel computing capabilities, the r6i.16xlarge offers qualitative cost efficiency for organizations consolidating memory-intensive applications onto single nodes. It is suited for in-memory data caches, enterprise relational databases, large-scale ETL data transformation pipelines, and parallel batch workloads."
+    "Amazon Web Services r6i.16xlarge is a memory-optimized instance built on the AWS Nitro hypervisor architecture. It is powered by 3rd Generation Intel Xeon Scalable 8375C processors (x86_64) running at 3.5 GHz, delivering 64 dedicated vCPUs across 32 physical cores with 2 threads per core. The configuration includes 54 MB of L3 cache, 1 MB L2 cache per core, and 48 KB L1d cache. It supplies 512.0 GB of DDR4 memory clocked at 3 GHz, maintaining an 8:1 memory-to-core ratio of 8.0 GB per vCPU. Network throughput provides a baseline bandwidth of 25 Gbps. The instance does not include integrated GPUs or local instance storage, requiring remote storage solutions such as Amazon EBS.",
+    "Benchmark measurements indicate competitive performance across parallel compute and data processing tasks. The instance logged a PassMark CPU score of 57,729.17 and a multi-core stress-ng rating of 61,949.73. Thanks to vector and cryptographic extensions like AVX-512, AVX-512 VNNI, VAES, and SHA-NI, it achieves strong results in PassMark encryption (55,792.76), PassMark extended instructions (53,737.86), and PassMark database operations (26,616.49). Compilation via Clang reached 40,752.0 in Geekbench tests. Memory-intensive throughput reaches 167.36 GB/sec for uncached 256 MB read blocks and 67.73 GB/sec for writes, enabling 55.03 million Redis SET operations per second.",
+    "The 512 GB memory footprint paired with 64 vCPUs makes the r6i.16xlarge resource-dense for large in-memory footprints. However, workloads requiring fast scratch disks must account for the lack of local NVMe storage, meaning I/O throughput is coupled to EBS network allocations. The instance fits high-capacity in-memory databases such as Redis and Memcached, relational databases like MySQL and PostgreSQL, large-scale enterprise resource planning (ERP) systems, and memory-bound data analysis pipelines."
   ],
-  "description": "Amazon Web Services r6i.16xlarge is a memory-optimized instance powered by the Nitro hypervisor and Intel Xeon 8375C processors running on the x86_64 architecture. It provides 64 vCPUs across 32 physical cores at 3.5 GHz, coupled with 512 GB of DDR4 memory running at 3 GHz, delivering an 8 GB per vCPU ratio. Networking provides a 25 Gbps baseline, with no local storage or discrete GPU accelerators included in the hardware profile. Benchmark data demonstrates strong multi-core CPU capacity, high database operational throughput, and fast static web serving, contrasted with average single-thread performance and standard DDR4 bandwidth. This instance achieves resource efficiency for memory-bound deployments, making it well fitted for enterprise databases, in-memory data structures, distributed analytics, and large batch processing tasks.",
-  "og_description": "Amazon Web Services r6i.16xlarge delivers 64 vCPUs powered by Intel Xeon 8375C processors and 512 GB DDR4 RAM. It includes 25 Gbps baseline networking and targets enterprise database systems.",
-  "meta_description": "Amazon Web Services r6i.16xlarge features 64 vCPUs, 512 GB DDR4 memory, and 25 Gbps networking for memory-intensive enterprise workloads.",
-  "tagline": "High-memory x86 compute instance delivering 512 GB DDR4 RAM and 64 vCPUs for large enterprise databases and multi-threaded processing.",
+  "description": "Amazon Web Services r6i.16xlarge is a memory-optimized instance featuring 64 vCPUs (32 physical cores) powered by an Intel Xeon 8375C processor at 3.5 GHz on the AWS Nitro System. Configured with 512.0 GB of DDR4 RAM, it delivers an 8:1 memory-to-vCPU ratio suited for memory-intensive operations. The instance provides 25 Gbps baseline network bandwidth, contains no onboard GPUs, and includes no local instance storage. Benchmark evaluations highlight strong execution in database operations, CPU encryption, and software compilation, alongside an uncached read memory bandwidth of 167.36 GB/sec and 55.03 million Redis SET operations per second. While lacking local NVMe storage, its extensive RAM density and robust AVX-512 hardware instruction support make it well suited for large in-memory caches, enterprise relational databases, and high-throughput data processing workloads.",
+  "og_description": "Amazon Web Services r6i.16xlarge is a memory-optimized instance featuring 64 vCPUs on Intel Xeon 8375C processors, 512 GB DDR4 RAM, 25 Gbps network bandwidth, and dedicated Nitro virtualization.",
+  "meta_description": "Amazon Web Services r6i.16xlarge features 64 vCPUs, 512 GB DDR4 RAM, 25 Gbps network speed, and Intel Xeon 8375C processors for memory-intensive tasks.",
+  "tagline": "A high-capacity memory-optimized server with 64 vCPUs and 512 GB RAM engineered for memory-bound and enterprise database workloads.",
   "bullet_points": [
-    "64 vCPUs across 32 dedicated Intel Xeon 8375C physical cores at 3.5 GHz",
-    "512 GB DDR4 system memory running at 3 GHz",
-    "25 Gbps baseline network bandwidth with Nitro hypervisor management",
-    "No bundled local storage or discrete graphics accelerators",
-    "Strong multi-core execution, static web throughput, and database benchmark scores",
-    "Well fitted for in-memory caching tiers, large databases, and ETL workloads"
+    "32 physical cores / 64 dedicated vCPUs via Intel Xeon 8375C at 3.5 GHz",
+    "512.0 GB DDR4 memory providing an 8:1 GB-per-vCPU allocation",
+    "25 Gbps baseline networking on the AWS Nitro hypervisor",
+    "Zero integrated GPUs and no bundled local instance storage",
+    "AVX-512 and cryptographic hardware extensions for accelerated compute",
+    "Suited for in-memory databases, distributed caches, and large enterprise applications"
   ],
   "categories": [
-    "Memory Optimized",
-    "Compute Optimized"
+    "Memory Optimized"
   ]
 }

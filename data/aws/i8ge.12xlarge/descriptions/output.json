@@ -1,24 +1,23 @@
 {
   "page": [
-    "Amazon Web Services i8ge.12xlarge is an arm64 storage-optimized instance running on the AWS Nitro hypervisor. It is powered by an AWS ARMv9 Neoverse-V2 processor clocked at 2.8 GHz, delivering 48 dedicated physical cores with 48 vCPUs (1 thread per core). Cache resources include 64 KB L1d, 2 MB L2, and 36 MB L3 cache. Memory capacity stands at 384.0 GB of RAM, offering an 8.0 GB-per-core ratio. For local data, it includes 30,000 GB of bundled NVMe SSD storage. Network performance is anchored by a baseline bandwidth of 75 Gbps, and no GPU hardware is present.",
-    "Benchmark evaluations highlight strong parallel execution and memory subsystem throughput. In multi-core tests, the instance records top-tier results in Geekbench multi-core (23,554.0) and Clang software compilation (67,152.0), supported by strong multi-core stress-ng performance (81,861.57). Read and write memory bandwidth benchmarks for large 256MB blocks reach 389.45 GB/sec and 192.74 GB/sec respectively, placing in the top 10%. Conversely, single-threaded processing presents average results, with Geekbench single-core reaching 1,819.0 and single-core stress-ng at 1,706.49.",
-    "The platform is particularly optimized for high-throughput data operations. Synthetic database benchmarks reach the top tier with a PassMark database score of 47,318.64, complemented by 96.25 million Redis SET operations per second and 96.06 GB/sec in static web serving throughput. CPU-based LLM inference yields mixed outputs: medium 7B model text generation reaches strong levels at 27.9 tokens/sec, but small model generation falls within the bottom 25% at 63.35 tokens/sec.",
-    "Given its 30 TB NVMe storage, 384 GB memory footprint, 8:1 memory-to-core allocation, and 75 Gbps network interface, the i8ge.12xlarge delivers dense local resource capacity. It provides high cost efficiency for storage-heavy, multi-threaded workloads that run natively on arm64 architectures, such as distributed databases, high-scale NoSQL stores, real-time analytics, and data-intensive ETL pipelines, rather than single-threaded or x86-vector-accelerated workloads."
+    "The Amazon Web Services i8ge.12xlarge is a storage-optimized virtual instance built on the Nitro hypervisor and driven by the ARMv9 architecture. It features an AWS Neoverse-V2 processor with 48 dedicated physical cores and 48 vCPUs operating at a base clock speed of 2.8 GHz with one thread per core. The hardware configuration includes 384.0 GB of memory (8.0 GB per core), 30,000 GB of direct-attached NVMe SSD storage, and 75 Gbps of baseline networking capacity. It contains no discrete GPU accelerators.",
+    "Performance benchmarks show notable strength in parallel processing and data handling. The instance achieves top-tier scores in multi-core metrics, including Geekbench multi-core (23,554.0), PassMark database operations (47,318.64), PassMark memory score, and large-block memory write bandwidth (192.74 GB/sec). Clang compilation and multi-threaded decompression tests also place in upper performance tiers. Single-core performance remains in the median range across Geekbench and stress-ng tests, indicating that computation is optimized for aggregate multi-threaded throughput.",
+    "With 30 TB of local NVMe SSD storage integrated into the profile, the i8ge.12xlarge offers high local storage density and memory bandwidth per core. The absence of hardware multithreading ensures predictable per-core execution, though software stacks must be compiled for arm64. It is designed for I/O-intensive workloads, including transactional and analytical databases, large Redis deployments, distributed data lakes, and high-throughput data processing."
   ],
-  "description": "Amazon Web Services i8ge.12xlarge is an arm64 storage-optimized instance powered by a 48-core AWS ARMv9 Neoverse-V2 processor running at 2.8 GHz on the Nitro hypervisor. Configured without simultaneous multithreading, it supplies 48 dedicated vCPUs alongside 384.0 GB of memory (8.0 GB per core) and 30,000 GB of bundled NVMe SSD local storage, accompanied by 75 Gbps baseline network bandwidth. Synthetic benchmarks indicate top-tier multi-core execution (Geekbench multi-core score of 23,554.0 and software compilation at 67,152.0) and top-tier large-block memory bandwidth (389.45 GB/sec read and 192.74 GB/sec write), while single-threaded scores remain average. The system demonstrates excellent capability in PassMark database operations (47,318.64) and high Redis throughput (96.25 million SET operations/sec). Lacking GPU acceleration, the i8ge.12xlarge is structurally fitted for large-scale distributed databases, NoSQL engines, search indexing, and real-time data streaming architectures.",
-  "og_description": "Amazon Web Services i8ge.12xlarge is an arm64 instance with 48 Neoverse-V2 cores, 384 GB RAM, 30 TB NVMe SSD storage, and 75 Gbps networking, suited for distributed databases and data-heavy analytics.",
-  "meta_description": "Amazon Web Services i8ge.12xlarge features 48 arm64 cores, 384 GB RAM, 30 TB NVMe SSD local storage, and 75 Gbps networking for large database workloads.",
-  "tagline": "48 ARM Neoverse-V2 cores with 384 GB RAM, 30 TB high-speed NVMe storage, and 75 Gbps network bandwidth.",
+  "description": "The Amazon Web Services i8ge.12xlarge is a storage-optimized instance running on the AWS Nitro hypervisor and powered by a 48-core ARMv9 AWS Neoverse-V2 processor clocked at 2.8 GHz. The server pairs 48 dedicated physical cores with 384.0 GB of RAM, yielding an 8:1 memory-to-core ratio, and integrates 30,000 GB of high-speed local NVMe SSD storage alongside 75 Gbps baseline network bandwidth. Discrete GPUs are not included. Benchmark testing highlights top-tier performance in database operations, memory write throughput, and multi-threaded software compilation, while single-thread results sit near industry medians. The substantial local storage pool and strong memory bandwidth provide efficient per-node density for large-scale data storage layers, high-volume transactional databases, distributed file systems, and real-time caching deployments requiring sustained local I/O performance.",
+  "og_description": "Amazon Web Services i8ge.12xlarge is an arm64 storage-optimized instance with 48 Neoverse-V2 cores, 384 GB RAM, 30,000 GB NVMe SSD storage, and 75 Gbps networking for high-throughput database workloads.",
+  "meta_description": "Amazon Web Services i8ge.12xlarge offers 48 arm64 cores, 384 GB RAM, 30 TB NVMe SSD storage, and 75 Gbps bandwidth for storage-heavy databases.",
+  "tagline": "An arm64 storage-optimized server featuring 48 dedicated cores, 384 GB RAM, and 30 TB NVMe SSD storage for intensive database workloads.",
   "bullet_points": [
-    "48 dedicated arm64 cores (AWS ARMv9 Neoverse-V2) at 2.8 GHz without SMT",
-    "384.0 GB total system memory with high-throughput memory bandwidth",
-    "30,000 GB local NVMe SSD storage bundled directly onto the instance",
-    "75 Gbps baseline network throughput driven by the AWS Nitro hypervisor",
-    "Optimized for distributed NoSQL databases, transactional stores, and ETL pipelines"
+    "48 dedicated AWS Neoverse-V2 arm64 physical cores clocked at 2.8 GHz",
+    "384.0 GB of system memory providing an 8:1 memory-to-core ratio",
+    "30,000 GB of high-speed local NVMe SSD storage",
+    "75 Gbps baseline network bandwidth via AWS Nitro hypervisor",
+    "Top-tier multi-core database throughput and memory write bandwidth",
+    "Optimized for transactional databases, Redis caching, and big data ETL"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized",
-    "Compute Optimized"
+    "Memory Optimized"
   ]
 }

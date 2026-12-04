@@ -1,24 +1,23 @@
 {
   "page": [
-    "Microsoft Azure E2ads_v5 is a memory-optimized virtual machine instance powered by an AMD EPYC 7763 processor operating at up to 3.525 GHz. Delivered via the Hyper-V hypervisor, the instance allocates 2 dedicated vCPUs derived from 1 physical core with multithreading enabled. The CPU cache architecture includes 32 KB of L1 data cache, 0.5 MB of L2 cache, and 32 MB of shared L3 cache, complemented by standard x86_64 instruction extensions including AVX, AES, VAES, SHA-NI, and BMI2.",
-    "Resource allocation emphasizes memory capacity, providing 16.0 GB of system memory, which establishes an 8.0 GB per vCPU ratio. Storage provisioning includes a bundled 81 GB local solid-state drive (SSD) suitable for scratch data, ephemeral caching, and swap files. No dedicated GPU hardware is attached, and the configuration does not provide complimentary public IPv4 addresses by default.",
-    "Benchmark evaluations reveal strong single-thread compute capabilities, demonstrated by a top-quartile stress-ng single-core score of 2701.48 and mid-range performance in single-threaded gzip compression (28.37 GB/s) and bzip3 decompression (12.32 GB/s). Geekbench single-core performance registers in the middle tier at 1430.0. However, because aggregate compute relies on a single dual-threaded physical core, multi-core metrics sit in the lowest brackets, such as a multi-core Geekbench score of 1739.0 and a multi-threaded stress-ng score of 2701.48. Memory bandwidth benchmarks also position in the lower quartiles, yielding 34.27 GB/s on large uncached reads and 22.50 GB/s on large writes.",
-    "Given its hardware profile and benchmark characteristics, the E2ads_v5 offers favorable cost efficiency when hosting memory-demanding applications that require minimal parallel processing power. It is well suited for light database instances, small Redis or in-memory key-value stores, staging environments, background task workers, and memory-heavy microservices."
+    "Microsoft Azure E2ads_v5 is an entry-level memory-optimized virtual machine built on the x86_64 architecture. Powered by an AMD EPYC 7763 processor clocked at 3.525 GHz, the instance delivers 2 dedicated vCPUs mapped to 1 physical core via multithreading. Memory allocation stands at 16.0 GB of RAM, yielding an 8 GB per vCPU ratio. A bundled 81 GB local solid-state drive is provided for temporary scratch space, complemented by support for remote premium storage volumes.",
+    "Performance benchmarks reflect the constrained physical core count alongside capable single-core compute. The server achieves a strong single-core stress-ng result of 2,701.48, while multi-core metrics like the Geekbench multi-core score of 1,739.0 and overall PassMark CPU score of 3,131.42 rank in lower tiers. Memory benchmarks show an average PassMark memory score of 2,023.56, with uncached read throughput measuring 34.27 GB/sec and write throughput at 22.5 GB/sec. Data manipulation tasks demonstrate moderate capability, registering 28.37 GB/sec on gzip compression.",
+    "Hardware vectorization is limited to standard AVX, lacking AVX-512 and AMX extensions, which constraints specialized compute workflows. Redis throughput reaches 2.27 million SET operations per second, and PassMark database operations record 947.79. Because total aggregate compute throughput is bounded by the single underlying physical core, high-throughput parallel compute is constrained.",
+    "Cost efficiency is driven by the high memory density relative to the low vCPU allocation, reducing compute spend for footprint-sensitive environments. The instance is suited for intermediate caching layers, lightweight relational databases, small in-memory stores, and staging environments that demand substantial memory headroom without requiring intensive multi-core processing."
   ],
-  "description": "Microsoft Azure E2ads_v5 is a memory-optimized instance powered by a dedicated AMD EPYC 7763 processor operating at 3.525 GHz across 2 vCPUs on a single physical core. Configured with 16.0 GB of RAM, it maintains an elevated 8.0 GB per vCPU ratio and includes an integrated 81 GB local SSD for fast scratch and temporary data handling. In synthetic testing, the instance exhibits strong single-core CPU throughput, while multi-threaded benchmarks, memory bandwidth, and static web throughput reflect the constraints of its two-thread limit. Hardware encryption extensions like AES and SHA-NI complement general processing. Because cost corresponds to its low core count while offering generous memory density, the E2ads_v5 is well tailored for small database engines, low-volume Redis caching nodes, microservices with high memory requirements, and moderate background processing tasks.",
-  "og_description": "Microsoft Azure E2ads_v5 is a memory-optimized instance providing 2 AMD EPYC 7763 vCPUs, 16 GB of RAM, and 81 GB of local SSD storage, suited for small in-memory caches, light databases, and memory-heavy tasks.",
-  "meta_description": "Microsoft Azure E2ads_v5 is a memory-optimized virtual machine featuring 2 AMD EPYC 7763 vCPUs, 16 GB RAM, and an 81 GB local SSD for memory-centric small workloads.",
-  "tagline": "A compact memory-optimized instance pairing a high RAM-to-vCPU ratio with dedicated AMD EPYC processing and integrated local solid-state storage.",
+  "description": "Microsoft Azure E2ads_v5 is a memory-optimized virtual machine powered by an AMD EPYC 7763 processor operating at 3.525 GHz. It provisions 2 dedicated vCPUs derived from a single physical core with multithreading, paired with 16.0 GB of system memory and an integrated 81 GB local SSD for temporary storage. While single-thread execution is capable, overall parallel capacity is constrained by the two-thread topology, as indicated by modest Geekbench and PassMark multi-core results. Memory bandwidth yields 34.27 GB/sec for uncached reads and 22.5 GB/sec for writes. Lacking AVX-512 extensions and dedicated GPU hardware, compute efficiency centers on memory density rather than raw parallel throughput. This configuration is aligned with light database instances, caching tiers, test platforms, and services requiring elevated RAM-to-core ratios.",
+  "og_description": "Microsoft Azure E2ads_v5 is a memory-optimized VM providing 2 vCPUs from an AMD EPYC 7763 processor, 16 GB RAM, and an 81 GB local SSD for caching tiers and small database workloads.",
+  "meta_description": "Microsoft Azure E2ads_v5 features 2 vCPUs on an AMD EPYC 7763 processor, 16 GB of memory, and an 81 GB local SSD for memory-centric cloud workloads.",
+  "tagline": "An entry memory-optimized virtual machine featuring dedicated AMD EPYC execution, high memory density, and bundled local solid-state storage.",
   "bullet_points": [
-    "Powered by an AMD EPYC 7763 processor clocked up to 3.525 GHz",
-    "2 dedicated vCPUs mapped to 1 physical multithreaded core",
-    "16.0 GB system RAM providing an 8.0 GB per core memory footprint",
-    "Bundled 81 GB local SSD for low-latency temporary storage",
-    "Strong single-core compute performance balanced against low multi-threaded scaling",
-    "Fit for lightweight in-memory databases, Redis caches, and low-concurrency microservices"
+    "2 dedicated vCPUs powered by an AMD EPYC 7763 processor at 3.525 GHz",
+    "16.0 GB of system RAM offering an 8 GB per vCPU allocation",
+    "Direct-attached 81 GB local SSD for temporary caching and scratch data",
+    "Standard AVX support with dedicated AES and SHA cryptographic extensions",
+    "Well-suited for lightweight databases, in-memory caches, and staging services"
   ],
   "categories": [
     "Memory Optimized",
-    "General Purpose"
+    "Storage & Database"
   ]
 }

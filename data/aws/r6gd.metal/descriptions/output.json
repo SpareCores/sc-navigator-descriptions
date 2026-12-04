@@ -1,22 +1,24 @@
 {
   "page": [
-    "Amazon Web Services r6gd.metal is a bare-metal, memory-optimized instance powered by custom 64-bit ARM architecture. The server delivers 64 physical cores and 64 dedicated vCPUs operating at 2.5 GHz via AWS Graviton2 Neoverse-N1 silicon, running one thread per core without simultaneous multithreading. It provides 512.0 GB of DDR4 system memory, yielding an 8.0 GB per core ratio. Hardware features include 3,800 GB of direct-attached NVMe SSD instance storage and a 25 Gbps baseline network interface. Hardware graphics acceleration is absent, with zero GPUs installed.",
-    "Benchmark results highlight significant multi-core throughput alongside modest single-threaded performance. The server achieves top-quartile results in multi-core stress-ng tests (97,227.26) and cached memory bandwidth reads at 3,792.89 GB/sec. Application benchmarks indicate high throughput in Clang software compilation, static web serving (47.45 GB/sec), and in-memory key-value caching, where Redis SET operations reach 74.12 million operations per second. Conversely, single-threaded processing reflects architectural tradeoffs, demonstrating weak performance in single-core Geekbench tests (985.0) and serial compression routines. Large language model text generation also remains weak across all evaluated parameter sizes.",
-    "The absence of a virtualization hypervisor eliminates virtualization overhead, delivering predictable access to physical memory channels, non-volatile storage, and physical compute cores. Qualitative cost efficiency is driven by the density of the Graviton2 core layout, the large 1:8 core-to-memory ratio, and integrated high-capacity NVMe storage. Amazon Web Services r6gd.metal is suited for memory-intensive enterprise workloads, distributed in-memory data grids, Redis and Memcached deployments, relational databases with high IOPS requirements, and large-scale continuous integration compilation pipelines."
+    "Amazon Web Services r6gd.metal is a bare-metal, memory-optimized instance powered by 64 physical cores of AWS ARMv8 Neoverse-N1 (Graviton2) silicon running at 2.5 GHz with a 1:1 physical-to-vCPU ratio. The configuration pairs 512.0 GB of DDR4 RAM (8.0 GB per core) with 3800 GB of high-speed local NVMe SSD storage and 25 Gbps baseline network bandwidth. Operating without a hypervisor layer, the server provides full, uncontended access to memory, compute resources, and the hardware cryptography engine.",
+    "Benchmark results demonstrate significant multi-core throughput and memory access efficiency, led by 74.12 million operations per second in Redis SET operations and a strong stress-ng multi-core CPU score of 97227.26. Software compilation with Clang reached a strong score of 43447.0, and static web serving generated 47.45 GB/sec throughput. In contrast, single-threaded metrics reflect the architectural trade-offs of the 2.5 GHz Neoverse-N1 core, characterized by a Geekbench single-core score of 985.0 and weak performance in gzip compression and single-threaded bzip3 decompression.",
+    "With 0 GPUs, the server is ill-suited for heavy AI text generation tasks, as indicated by bottom-tier LLM generation benchmarks across small and large parameter models. However, its qualitative cost efficiency is pronounced in high-concurrency environments: the 64 dedicated physical cores, 8:1 memory-to-vCPU ratio, and bundled 3.8 TB NVMe storage eliminate hypervisor latency while avoiding external block-storage bottlenecks. This configuration fits in-memory caching platforms such as Redis, large-scale relational databases, real-time analytics, and heavy multi-threaded build systems."
   ],
-  "description": "Amazon Web Services r6gd.metal is a bare-metal memory-optimized server powered by 64-core AWS Graviton2 Neoverse-N1 processors running at 2.5 GHz on arm64 architecture. Equipped with 512.0 GB of DDR4 memory, it offers an 8.0 GB per core ratio along with 3,800 GB of high-speed local NVMe SSD storage and 25 Gbps baseline networking. Without hypervisor contention or GPU accelerators, the instance delivers dedicated physical execution with strong multi-threaded scaling, high cached memory bandwidth, and 74.12 million Redis SET operations per second. While single-thread execution and AI generation benchmarks remain modest, its extensive memory array and integrated high-speed local storage provide balanced performance for in-memory databases, key-value stores, relational database engines, and software compilation clusters.",
-  "og_description": "Amazon Web Services r6gd.metal is a bare-metal server featuring 64 ARMv8 cores, 512 GB DDR4 memory, 3,800 GB NVMe SSD storage, and 25 Gbps networking for demanding database workloads.",
-  "meta_description": "Amazon Web Services r6gd.metal features 64 ARM cores, 512 GB DDR4 memory, 3,800 GB NVMe SSD local storage, and 25 Gbps baseline network throughput.",
-  "tagline": "Bare-metal 64-core ARM architecture paired with 512 GB memory and integrated high-speed NVMe storage for enterprise in-memory workloads.",
+  "description": "Amazon Web Services r6gd.metal is a bare-metal, memory-optimized server powered by 64 dedicated AWS Neoverse-N1 arm64 cores running at 2.5 GHz. Built without hypervisor overhead, it features 512.0 GB of DDR4 memory (8.0 GB per core), 3800 GB of integrated local NVMe SSD storage, and 25 Gbps baseline networking. While single-threaded processing and GPU-less LLM inference remain comparatively weak, the instance delivers exceptional multi-core and memory performance, evidenced by a multi-core stress-ng score of 97227.26 and 74.12 million Redis SET operations per second. The balanced combination of high-density memory, bare-metal hardware access, and local NVMe storage makes r6gd.metal well suited for large in-memory key-value databases, multi-threaded code compilation, static web delivery, and high-concurrency transactional database workloads.",
+  "og_description": "Amazon Web Services r6gd.metal is a bare-metal server with 64 AWS Graviton Neoverse-N1 cores, 512 GB DDR4 RAM, 3.8 TB local NVMe SSD, and 25 Gbps networking for memory-intensive workloads.",
+  "meta_description": "Amazon Web Services r6gd.metal features 64 arm64 cores, 512 GB RAM, and 3.8 TB NVMe SSD storage, delivering strong multi-core performance on bare metal.",
+  "tagline": "Bare-metal 64-core Arm architecture equipped with 512 GB of RAM and high-speed local NVMe storage for memory-intensive enterprise tasks.",
   "bullet_points": [
-    "Bare-metal 64-core dedicated AWS Graviton2 ARMv8 processor at 2.5 GHz",
-    "512.0 GB DDR4 memory configured at 8.0 GB per physical core",
-    "3,800 GB high-speed integrated local NVMe SSD instance storage",
-    "High-throughput caching performance supporting 74.12 million Redis SET operations per second",
-    "Suited for in-memory databases, distributed caches, heavy compilation, and I/O-intensive storage engines"
+    "Bare-metal 64-core AWS Neoverse-N1 arm64 processor with dedicated single-threaded execution",
+    "512.0 GB DDR4 system memory offering an 8.0 GB per-core allocation",
+    "3800 GB direct-attached local NVMe SSD storage",
+    "25 Gbps baseline network bandwidth",
+    "Exceptional multi-core throughput, generating 74.12 million Redis SET operations per second",
+    "Tailored for in-memory databases, large-scale caching tiers, and multi-threaded compilation"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

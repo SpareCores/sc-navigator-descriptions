@@ -1,24 +1,23 @@
 {
   "page": [
-    "Amazon Web Services hpc7a.12xlarge is a dedicated high-performance computing instance built on the AWS Nitro hypervisor, utilizing the x86_64 architecture. It is powered by a 3.7 GHz AMD EPYC 9R14 processor provisioned with 24 dedicated physical cores and 24 vCPUs, running one thread per core without simultaneous multithreading. The processor incorporates 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache, alongside support for advanced instruction sets including AVX-512, AVX-512 VNNI, and AVX-512 BF16. System memory is provisioned at 768 GB of DDR5 RAM operating at 5 GHz, providing a dense allocation of 32 GB of memory per core.",
-    "The instance relies on external storage, as no local instance storage is bundled. Hardware acceleration is not present, with zero GPUs allocated. For inter-node communication and data ingestion, the server provides a 300 Gbps baseline network bandwidth, accommodating large data transfers and tightly coupled clustered computing nodes.",
-    "Synthetic and application benchmarks place the system in the top tier for uncached memory bandwidth, delivering 635.15 GB/sec on large 256 MB reads and 377.27 GB/sec on large writes, both ranking within the top 10 percent of tested instances. Multi-core and single-core computational metrics in stress-ng, Geekbench, and PassMark consistently fall in the top 25 percent. The system also registers strong results in PassMark database operations and multi-threaded decompression tests.",
-    "Because of its high memory-to-core ratio of 32 GB per core and 300 Gbps network fabric, the hpc7a.12xlarge provides high resource density for workloads constrained by memory throughput rather than disk I/O. Best-fit use cases include computational fluid dynamics, weather modeling, structural analysis, distributed in-memory databases, and scientific research simulations."
+    "Amazon Web Services hpc7a.12xlarge is a high performance computing instance built on the Nitro hypervisor. The instance features 24 dedicated physical cores without simultaneous multithreading, running an AMD EPYC 9R14 processor at 3.7 GHz on the x86_64 architecture. Vector processing capabilities include AVX-512 with support for VNNI and BF16 instructions. It is configured with 768 GB of 5 GHz DDR5 memory, yielding an allocation of 32 GB per core. The server includes no GPUs and no local storage, while offering 300 Gbps of baseline network bandwidth.",
+    "Benchmark results highlight substantial memory throughput and solid compute execution. Large-block uncached memory operations reach 635.15 GB/sec for reads and 377.27 GB/sec for writes, both ranking in the top 10 percent of evaluated instances. The dedicated core model delivers strong CPU throughput, placing in the top 25 percent for stress-ng multi-core (73603.42), PassMark CPU (50953.52), and Geekbench multi-core (16049.0). In AI inference testing, prompt processing for small 135M parameter models reaches 2622.16 tokens per second, while text generation for medium 7B models achieves 36.8 tokens per second.",
+    "Resource allocation delivers high efficiency for memory-bound and communication-heavy computational tasks by pairing dedicated cores with high memory density and elevated interconnect throughput. A notable operational tradeoff is the complete absence of local storage, necessitating high-speed networked storage solutions to support input and output pipelines. Amazon Web Services hpc7a.12xlarge is primarily suited for tightly coupled high performance computing, computational fluid dynamics, weather modeling, molecular dynamics, and large memory-bound scientific simulations."
   ],
-  "description": "Amazon Web Services hpc7a.12xlarge is a dedicated high-performance computing server powered by a 3.7 GHz AMD EPYC 9R14 processor on the Nitro hypervisor. The system provides 24 physical cores (24 vCPUs) with single-threaded execution and 32 MB of L3 cache, paired with an expansive 768 GB of DDR5 memory running at 5 GHz, translating to 32 GB of RAM per core. Networking capability is set to a 300 Gbps baseline, facilitating high-speed node-to-node communication. The instance includes no bundled local storage and no GPU accelerators. Benchmarks highlight top-tier uncached memory bandwidth exceeding 635 GB/sec on reads and 377 GB/sec on writes, alongside upper-quartile scores across stress-ng, Geekbench, and PassMark tests. With AVX-512 vector support and high memory density per core, the hpc7a.12xlarge is well positioned for memory-intensive scientific modeling, computational engineering, and distributed analytics.",
-  "og_description": "Amazon Web Services hpc7a.12xlarge is a dedicated HPC instance featuring 24 AMD EPYC cores at 3.7 GHz, 768 GB of DDR5 memory, 300 Gbps network bandwidth, and top-tier memory throughput.",
-  "meta_description": "Amazon Web Services hpc7a.12xlarge delivers 24 dedicated AMD EPYC cores, 768 GB of DDR5 RAM, and 300 Gbps networking for memory-intensive HPC workloads.",
-  "tagline": "A dedicated high-performance computing instance pairing twenty-four high-clock AMD cores with massive DDR5 memory bandwidth and three-hundred gigabit networking.",
+  "description": "Amazon Web Services hpc7a.12xlarge is a dedicated high performance computing instance driven by a 24-core AMD EPYC 9R14 processor running at 3.7 GHz on the x86_64 architecture. Equipped with 768 GB of DDR5 memory at 5 GHz, it provides 32 GB of RAM per core alongside 300 Gbps baseline network bandwidth. The system contains no discrete GPUs and features no onboard local storage, requiring network-attached storage architectures for persistent data. Synthetic benchmarks place its uncached memory bandwidth in the top tier, exceeding 635 GB/sec for reads and 377 GB/sec for writes, while CPU testing demonstrates top-quartile performance across stress-ng, Geekbench, and PassMark suites. The 1-thread-per-core topology avoids virtualization resource contention, making this server well-aligned with tightly coupled parallel algorithms, memory-intensive computational simulations, and distributed engineering analysis workloads.",
+  "og_description": "Amazon Web Services hpc7a.12xlarge is an HPC instance offering 24 dedicated AMD EPYC 9R14 cores, 768 GB DDR5 RAM, and 300 Gbps networking, tailored for compute-heavy, memory-intensive scientific modeling and simulations.",
+  "meta_description": "Amazon Web Services hpc7a.12xlarge is an HPC instance featuring 24 dedicated AMD EPYC cores, 768 GB DDR5 memory, and 300 Gbps networking without local storage.",
+  "tagline": "High-throughput compute instance with dedicated AMD cores, massive DDR5 memory bandwidth, and 300 Gbps networking designed for memory-intensive simulations.",
   "bullet_points": [
-    "24 dedicated AMD EPYC 9R14 cores operating at 3.7 GHz with single-threaded execution",
-    "768 GB of 5 GHz DDR5 memory delivering 32 GB of RAM per core",
-    "High-speed 300 Gbps baseline networking for clustered distributed workloads",
-    "Top-tier uncached memory read bandwidth exceeding 635 GB per second",
-    "Zero local disk storage and no hardware GPU accelerators included",
-    "Fit for computational fluid dynamics, in-memory databases, and scientific modeling"
+    "24 dedicated AMD EPYC 9R14 physical cores running at 3.7 GHz (single thread per core)",
+    "768 GB of 5 GHz DDR5 system memory (32 GB per core ratio)",
+    "High-speed 300 Gbps baseline network interface via Nitro hypervisor",
+    "Zero integrated GPUs and no local disk storage",
+    "Hardware support for AVX-512 VNNI and BF16 instruction sets",
+    "Best suited for computational fluid dynamics, scientific computing, and tightly coupled HPC clusters"
   ],
   "categories": [
-    "Memory Optimized",
-    "Compute Optimized"
+    "Compute Optimized",
+    "Memory Optimized"
   ]
 }

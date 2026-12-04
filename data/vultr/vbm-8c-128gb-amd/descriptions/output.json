@@ -1,24 +1,24 @@
 {
   "page": [
-    "Vultr vbm-8c-128gb-amd is a dedicated bare-metal server powered by an eight-core, sixteen-thread AMD EPYC 4345P processor operating at a 3.9 GHz base frequency. Built on the x86_64 architecture, this instance features 123.0 GB of high-speed DDR5 memory clocked at 6 GHz, offering roughly 7.71 GB of RAM per virtual thread. Storage is provided through an integrated 3890 GB NVMe SSD array, while hardware accelerators such as GPUs are absent. Network connectivity includes one complimentary public IPv4 address, and hardware-level virtualization is supported via AMD SVM.",
-    "Benchmark results highlight exceptional single-thread processing capabilities, with both stress-ng single-core execution and Geekbench single-core scoring inside the top decile. In compression tasks, single-threaded gzip and bzip3 decompression both register top-tier throughput. In contrast, aggregate parallel scaling aligns with median values; multi-core stress-ng, Geekbench multi-core, and PassMark CPU metrics place in the middle 50% percentile due to the eight physical core count. Memory performance shows top-tier scores in PassMark memory testing and solid cached read throughput, though sustained large-block uncached write bandwidth settles into the lower quartile at 21.89 GB/sec.",
-    "From an architectural standpoint, the server delivers high resource density by combining top-tier per-core clock rates with ample DDR5 memory and nearly 3.9 TB of direct-attached NVMe storage. Because computing resources are fully dedicated without hypervisor overhead, it minimizes latency variance and noisy-neighbor interference. The hardware configuration makes this server suited for database workloads, in-memory caching systems such as Redis, build automation, data transformation pipelines, and lightweight CPU-bound inference for small language models."
+    "Vultr vbm-8c-128gb-amd is a dedicated bare metal server configured within the Bare Metal NVMe family. It is equipped with an AMD EPYC 4345P processor offering 8 physical cores and 16 vCPUs running at a base clock speed of 3.9 GHz. Operating directly on bare metal hardware without hypervisor overhead, the server provides direct hardware access supported by 123.0 GB of high-speed DDR5 memory clocked at 6 GHz, along with 3,890 GB of local NVMe SSD storage. The x86_64 architecture incorporates modern instruction set extensions including AVX-512, AVX-VNNI, and cryptographic acceleration with AES and VAES.",
+    "Benchmark results highlight exceptional single-threaded performance alongside balanced multi-core execution. The single-core Geekbench score reached 3400.0 and stress-ng single-core achieved 4638.98, both ranking in the top tier. These results are mirrored in single-threaded gzip compression at 50.05 GB/sec and bzip3 decompression at 22.26 GB/sec. Multi-core performance lands in the middle tier, yielding a Geekbench multi-core score of 15781.0 and a PassMark CPU score of 38156.62 across its 16 execution threads. Text processing and image processing also exhibit top-tier throughput.",
+    "Memory and I/O profiles reflect strong DDR5 latency characteristics, evidenced by a top-tier PassMark memory score of 3301.4. However, memory bandwidth reveals a tradeoff: while small-block cached read throughput reaches 2130.13 GB/sec, uncached large-block write bandwidth drops to 21.89 GB/sec, representing a lower-tier performance tier. Small model LLM inference demonstrates top-tier text generation speeds at 414.79 tokens per second on a 135M model, dropping to moderate levels for 7B models. Database operations and Redis operations (33.37 million SET operations per second) operate solidly in the middle tier.",
+    "The hardware configuration provides substantial compute and memory density without GPU acceleration. The combination of dedicated high-frequency CPU cores, over 120 GB of DDR5 memory, and high-capacity bundled NVMe storage makes this server well configured for transactional databases, static web serving infrastructure, compilation pipelines, and single-thread intensive backend applications."
   ],
-  "description": "Vultr vbm-8c-128gb-amd is a dedicated bare-metal server configured with an 8-core, 16-thread AMD EPYC 4345P processor running at 3.9 GHz. Accompanied by 123.0 GB of DDR5-6000 RAM and a fast 3890 GB local NVMe SSD, it operates on the x86_64 architecture without hardware GPU acceleration. In synthetic benchmarks, the machine achieves top-tier single-core performance across Geekbench and compression utilities, while multi-core metrics sit comfortably within median distributions due to its dedicated 8-core count. The combination of high single-thread clock speeds, robust memory capacity of approximately 7.71 GB per thread, and multi-terabyte direct-attached NVMe storage makes this server well balanced for intensive database operations, memory-resident caches, CI/CD compilation, and standalone web serving environments requiring consistent dedicated throughput.",
-  "og_description": "Vultr vbm-8c-128gb-amd is a bare-metal server with an AMD EPYC 4345P processor, 16 vCPUs at 3.9 GHz, 123 GB DDR5 RAM, and a 3890 GB NVMe SSD, delivering top-tier single-core CPU throughput.",
-  "meta_description": "Vultr vbm-8c-128gb-amd bare-metal server features an AMD EPYC 4345P CPU, 16 vCPUs, 123 GB DDR5 RAM, and 3890 GB NVMe storage for database tasks.",
-  "tagline": "Dedicated AMD EPYC compute featuring top-tier single-core clock frequencies, 123 GB DDR5 memory, and high-capacity NVMe storage for data-intensive processing.",
+  "description": "Vultr vbm-8c-128gb-amd is a dedicated bare metal server driven by an AMD EPYC 4345P processor featuring 8 physical cores, 16 vCPUs at 3.9 GHz, and 123.0 GB of 6 GHz DDR5 memory. Storage is bundled with a 3,890 GB local NVMe SSD array, operating without virtualization overhead. Benchmark metrics show top-tier single-core performance, achieving a Geekbench single-core score of 3400.0, top-tier compression throughput, and high memory marks on PassMark. Multi-core tasks, compile workloads, and database operations execute at consistent middle-tier levels, while large-block uncached write bandwidth remains comparatively limited. With dedicated hardware access and expansive local NVMe capacity, this configuration delivers reliable compute density for relational databases, continuous integration build nodes, web serving fleets, and high-frequency single-thread workloads.",
+  "og_description": "Vultr vbm-8c-128gb-amd is a bare metal server featuring an 8-core AMD EPYC 4345P CPU, 123.0 GB DDR5 RAM, and 3,890 GB NVMe storage, delivering top-tier single-threaded performance.",
+  "meta_description": "Vultr vbm-8c-128gb-amd bare metal server features an 8-core AMD EPYC 4345P CPU, 123 GB DDR5 RAM, and 3,890 GB NVMe SSD storage.",
+  "tagline": "Dedicated AMD EPYC bare metal performance with fast DDR5 memory, generous NVMe storage, and top-tier single-core processing throughput.",
   "bullet_points": [
-    "AMD EPYC 4345P processor with 8 physical cores, 16 vCPUs at 3.9 GHz",
-    "123.0 GB of high-speed DDR5 system memory operating at 6 GHz",
-    "3890 GB integrated NVMe SSD local storage",
-    "Top-tier benchmark performance in single-core computing and compression",
-    "Zero virtualization overhead with dedicated bare-metal execution",
-    "Tailored for database management, memory caches, and CI/CD pipelines"
+    "Bare metal architecture with 8 physical cores, 16 vCPUs, and 3.9 GHz AMD EPYC 4345P processor",
+    "123.0 GB of high-speed 6 GHz DDR5 system memory",
+    "3,890 GB high-capacity local NVMe SSD storage",
+    "Top-tier single-core performance across Geekbench and compression tests",
+    "Well suited for transactional databases, CI/CD compilation, and high-throughput web serving"
   ],
   "categories": [
+    "General Purpose",
     "Storage & Database",
-    "Memory Optimized",
-    "General Purpose"
+    "Compute Optimized"
   ]
 }

@@ -1,22 +1,24 @@
 {
   "page": [
-    "Amazon Web Services r8gn.8xlarge is a memory-optimized instance powered by the AWS Nitro System and 64-bit arm64 AWS Graviton architecture. It features 32 dedicated physical cores across 32 vCPUs based on the ARMv9 Neoverse-V2 microarchitecture running at 2.8 GHz without multithreading. The system is equipped with 256.0 GB of memory, yielding an 8.0 GB per core ratio. Cache configuration includes 64 KB of L1 data cache, 2 MB of L2 cache, and 36 MB of L3 cache. Local storage is not included, requiring network-attached storage for persistence, and no discrete GPUs are present.",
-    "Network infrastructure supplies a baseline bandwidth of 100 Gbps. In benchmark evaluations, the memory subsystem demonstrates high throughput, placing in the top tier for uncached large-block reads at 414.89 GB/sec and writes at 186.46 GB/sec, as well as top-tier Passmark memory and database scores. Parallel execution is strong, evidenced by a top-tier Geekbench multi-core score of 21,290.0. Redis performance reaches 67.03 million operations per second, alongside 72.48 GB/sec in static web serving throughput. Single-core processor metrics across stress-ng and Geekbench remain within median performance bands.",
-    "Qualitatively, the Neoverse-V2 architecture offers high throughput per physical core and high memory density. The absence of integrated NVMe storage shifts data persistence to external storage networks, which introduces network dependency for IO-heavy operations. The instance is structured for memory-intensive workloads, including large in-memory caching tiers, Redis instances, distributed relational or key-value databases, and concurrent compilation tasks."
+    "Amazon Web Services r8gn.8xlarge is a memory-optimized instance built on the AWS Nitro hypervisor architecture. It features 32 dedicated physical cores and 32 vCPUs powered by the 64-bit ARMv9 AWS Graviton architecture with Neoverse-V2 cores operating at 2.8 GHz. Memory capacity reaches 256.0 GB, providing an 8:1 memory-to-vCPU ratio of 8.0 GB per core. The instance is configured with a 100 Gbps baseline network bandwidth, contains no bundled local storage, and includes no GPUs.",
+    "Benchmark results demonstrate exceptional memory throughput and multi-threaded efficiency. The instance achieved top-tier status in PassMark memory scoring (3396.37) and database operations (47350.52), alongside large-block memory read bandwidth of 414.89 GB/sec and write bandwidth of 186.46 GB/sec. Geekbench multi-core performance also placed in the top tier at 21,290.0 points. Highly parallelized tasks benefit from dedicated cores without simultaneous multithreading overhead, yielding strong results in Clang software compilation (47,583.0), multi-threaded bzip3 decompression (356.97 GB/sec), and Redis SET operations (67.03 million operations/sec).",
+    "In contrast, workloads reliant on x86 vector instruction sets or intense single-core throughput reflect average baseline tiers, as the ARMv9 cores do not support AVX or AMX instruction extensions. LLM text generation scaling exhibits mixed characteristics, performing strongly with medium 7B models (29.41 tokens/sec) but showing lower relative performance during small-model text generation and large-model prompt processing.",
+    "Qualitatively, the r8gn.8xlarge offers significant resource efficiency for memory-heavy computing by pairing modern Neoverse-V2 cores with 100 Gbps network connectivity and a massive 256 GB RAM footprint. This balance renders it appropriate for in-memory databases, large Redis clusters, high-throughput caching layers, data processing frameworks, and high-concurrency static web serving."
   ],
-  "description": "Amazon Web Services r8gn.8xlarge is a memory-optimized virtual machine built on the arm64 AWS Graviton ARMv9 Neoverse-V2 architecture under the AWS Nitro hypervisor. Configured with 32 dedicated physical cores operating at 2.8 GHz and 256.0 GB of RAM, it maintains an 8.0 GB per vCPU ratio. Network performance features a 100 Gbps baseline, while bundled local storage and discrete GPUs are absent. Empirical testing demonstrates top-tier memory bandwidth exceeding 414 GB/sec on uncached reads, top-decile Geekbench multi-core scores, and Redis throughput of 67.03 million operations per second, with single-core results remaining in the median tier. The instance provides high memory density and parallel processing efficiency, making it appropriate for Redis clusters, in-memory databases, and high-concurrency memory-bound enterprise services.",
-  "og_description": "Amazon Web Services r8gn.8xlarge is a memory-optimized arm64 instance with 32 dedicated Neoverse-V2 cores, 256 GB RAM, and 100 Gbps network bandwidth, delivering high memory throughput for enterprise in-memory workloads.",
-  "meta_description": "Amazon Web Services r8gn.8xlarge features 32 dedicated arm64 cores, 256 GB RAM, and 100 Gbps networking for high-density, memory-bound enterprise workloads.",
-  "tagline": "Dedicated thirty-two core ARM architecture paired with high memory density and hundred gigabit networking for bandwidth-intensive in-memory data processing.",
+  "description": "Amazon Web Services r8gn.8xlarge is a memory-optimized instance featuring 32 dedicated arm64 physical cores (32 vCPUs) on the AWS Graviton ARMv9 Neoverse-V2 architecture clocked at 2.8 GHz. Configured with 256.0 GB of memory (8.0 GB per core), 100 Gbps baseline networking, and no local disk storage or GPUs, it leverages the Nitro hypervisor for maximum resource isolation. Benchmark data reveals top-tier uncached memory bandwidth exceeding 414 GB/sec read and 186 GB/sec write, leading to exceptional ratings in PassMark database operations and multi-core execution. The high memory ratio and rapid 100 Gbps network make the r8gn.8xlarge well suited for in-memory key-value stores like Redis, enterprise database operations, data analytics, and high-concurrency backend services.",
+  "og_description": "Amazon Web Services r8gn.8xlarge provides 32 Graviton Neoverse-V2 arm64 cores, 256 GB memory, and 100 Gbps network bandwidth, delivering top-tier memory bandwidth and database performance.",
+  "meta_description": "Amazon Web Services r8gn.8xlarge features 32 ARMv9 cores, 256 GB RAM, and 100 Gbps networking, optimized for in-memory databases and large-scale data tasks.",
+  "tagline": "ARMv9 memory-optimized server offering 32 dedicated cores, 256 GB RAM, and high-bandwidth 100 Gbps cloud networking.",
   "bullet_points": [
-    "32 dedicated ARMv9 Neoverse-V2 cores at 2.8 GHz with single thread per core",
-    "256.0 GB system RAM providing an 8.0 GB per vCPU allocation ratio",
-    "100 Gbps baseline networking capacity managed by AWS Nitro System",
-    "Top-tier uncached memory bandwidth and Passmark database operation metrics",
-    "Zero local disk storage and zero discrete graphics accelerators bundled",
-    "Suited for Redis clusters, in-memory databases, and high-concurrency data processing"
+    "32 dedicated arm64 physical cores (Neoverse-V2 at 2.8 GHz) without hyperthreading overhead",
+    "256.0 GB system memory delivering an 8:1 RAM-to-vCPU allocation ratio",
+    "High-speed 100 Gbps baseline networking throughput on the Nitro hypervisor",
+    "Top-tier memory read/write bandwidth and database operation benchmark scores",
+    "Zero bundled local instance storage and no integrated GPUs",
+    "Well suited for in-memory caches, Redis clusters, relational databases, and data processing"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }
