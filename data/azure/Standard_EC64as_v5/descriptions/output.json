@@ -1,21 +1,24 @@
 {
   "page": [
-    "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine built on the Hyper-V hypervisor. The instance is powered by an AMD EPYC 9V74 processor based on the x86_64 architecture, providing 64 vCPUs derived from 32 dedicated physical cores via simultaneous multithreading. Memory allocation stands at 512.0 GB of RAM, offering a high memory-to-vCPU ratio of 8.0 GB per virtual processor. The processor configuration includes 32 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache, with hardware support for standard AVX, AES, VAES, SHA-NI, and BMI2 instruction sets.",
-    "The instance does not include local NVMe or SSD scratch storage, requiring external Azure Premium Storage attachments for persistent disk volumes and operating system drives. Hardware acceleration is absent, with zero GPUs provisioned. In benchmark evaluations, the dedicated 64-thread allocation achieves strong multi-core processing throughput, recording 74075.89 in stress-ng multi-core tests, placing it in the top quartile of evaluated systems. Conversely, single-core processing registered an average score of 2330.07 in stress-ng. Memory-bound evaluation via Redis SET operations achieved 62.05 million operations per second, representing standard throughput for its memory footprint.",
-    "Cost efficiency is tied directly to its dense memory footprint and high parallel compute capacity. By consolidating memory-heavy workloads onto a single instance, it minimizes overhead associated with distributed memory tiers, though the lack of integrated local storage shifts I/O economics onto remote block storage performance tiers. Microsoft Azure EC64as_v5 is suited for large relational databases, in-memory caches, enterprise analytics, large-scale ETL pipelines, and memory-intensive enterprise application serving."
+    "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine tailored for memory-intensive enterprise workloads. Powered by AMD EPYC 9V74 processors on the x86_64 architecture, this instance supplies 64 vCPUs across 32 dedicated physical cores via multithreading, backed by 32 KB L1 data cache, 1.0 MB L2 cache, and 32 MB L3 cache. It provides 512.0 GB of system memory, establishing an 8 GB per vCPU ratio suitable for resource-demanding datasets.",
+    "Hardware configurations include no bundled local ephemeral storage and no discrete GPUs, routing all persistence through Azure Premium Storage capable network-attached volumes. In synthetic compute benchmarks, the underlying AMD hardware achieves top-quartile results, recording a stress-ng single-core score of 2,330.07 and a multi-core score of 74,075.89. In-memory data throughput shows solid stability, demonstrated by Redis SET operations reaching 62.05 million operations per second.",
+    "From a cost-efficiency perspective, the EC64as_v5 maximizes resource allocation by dedicating high-density RAM alongside strong compute execution cores, reducing the need to overprovision raw processor count solely to obtain memory capacity. A key operational trade-off is the complete absence of local disk drives, which makes disk I/O performance reliant on network storage attachment limits.",
+    "This hardware balance positions the instance well for large in-memory databases, distributed caching clusters, enterprise enterprise resource planning (ERP) systems, and memory-heavy analytics pipelines."
   ],
-  "description": "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine featuring 64 vCPUs and 512.0 GB of system memory, yielding an 8.0 GB per vCPU ratio. Powered by an x86_64 AMD EPYC 9V74 processor with 32 dedicated physical cores and dual threads per core, the instance operates under the Hyper-V hypervisor. It contains no onboard GPUs and provides no integrated local disk storage, relying on external network-attached Premium Storage for persistent I/O. In compute benchmarks, the platform demonstrates strong multi-core throughput with a stress-ng score of 74075.89, while single-core performance and Redis SET operations reflect average baseline ratings. The dense memory configuration balances computational parallelism with extensive RAM capacity, making the instance suitable for large-scale in-memory databases, real-time analytics engines, data warehousing ETL workloads, and high-concurrency enterprise services.",
-  "og_description": "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine featuring 64 vCPUs on an AMD EPYC 9V74 processor, 512 GB RAM, external storage support, and strong multi-core performance.",
-  "meta_description": "Microsoft Azure EC64as_v5 provides 64 vCPUs on AMD EPYC 9V74 hardware, 512 GB RAM, and dedicated memory-optimized capacity for enterprise database workloads.",
-  "tagline": "A high-density memory-optimized cloud server with sixty-four virtual cores and half a terabyte of dedicated memory capacity.",
+  "description": "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine powered by an AMD EPYC 9V74 processor built on x86_64 architecture. It provides 64 vCPUs derived from 32 dedicated physical cores, delivering 512.0 GB of system memory at an allocation of 8 GB per vCPU. The instance does not feature local storage or GPU hardware, relying instead on network-attached Premium Storage for data persistence. In benchmarking, the server demonstrates strong top-quartile CPU execution, attaining 2,330.07 in single-core and 74,075.89 in multi-core stress-ng tests, alongside 62.05 million operations per second on Redis SET benchmarks. With high memory density relative to core counts, the configuration delivers efficient resource utilization for workloads that exceed typical memory allocations without needing excessive compute overprovisioning. The EC64as_v5 is suited for large-scale in-memory databases, distributed caching layers, analytics processing, and data warehousing.",
+  "og_description": "Microsoft Azure EC64as_v5 is a memory-optimized virtual machine equipped with 64 AMD EPYC 9V74 vCPUs, 512 GB RAM, and top-quartile CPU stress benchmark performance for enterprise workloads.",
+  "meta_description": "Microsoft Azure EC64as_v5 is a memory-optimized instance featuring 64 vCPUs on AMD EPYC 9V74 processors, 512 GB of RAM, and support for remote Premium Storage.",
+  "tagline": "High-density memory architecture paired with sixty-four dedicated AMD EPYC execution threads and strong multi-core compute capability for large-scale enterprise workloads.",
   "bullet_points": [
-    "Powered by AMD EPYC 9V74 with 32 physical cores and 64 dedicated vCPUs",
-    "Configured with 512.0 GB of memory providing 8.0 GB RAM per vCPU",
-    "Requires remote storage with no bundled local disk capacity",
-    "Demonstrates top-quartile multi-core benchmark execution in stress-ng",
-    "Well suited for in-memory databases, caching layers, and enterprise analytics"
+    "64 dedicated vCPUs powered by 32 physical cores of AMD EPYC 9V74",
+    "512.0 GB total system RAM with an 8 GB per vCPU density",
+    "Top-quartile single-core and multi-core stress-ng performance scores",
+    "Zero bundled local storage; relies on network-attached Premium Storage",
+    "No integrated GPUs or hardware accelerators",
+    "Tailored for in-memory databases, large caching layers, and memory-heavy analytics"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }
