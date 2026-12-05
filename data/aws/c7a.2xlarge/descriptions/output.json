@@ -1,23 +1,24 @@
 {
   "page": [
-    "Amazon Web Services c7a.2xlarge is a compute-optimized instance built on the AWS Nitro hypervisor architecture. It features an AMD EPYC 9R14 processor operating at 3.7 GHz across 8 dedicated physical cores and 8 vCPUs, configured without hyperthreading (1 thread per core). Memory provision includes 16.0 GB of DDR5 operating at 5 GHz, delivering 2.0 GB per core. The instance carries no bundled local storage and includes no GPU hardware, relying on network-attached storage and baseline network throughput of 3 Gbps.",
-    "Benchmark measurements reflect strong single-threaded performance, recording a Geekbench single-core score of 1994.0 and strong Geekbench text processing at 2762.0. Multithreaded computation registers solidly across standard tests, including 18308.68 on stress-ng multi-core and 10286.0 on Geekbench multi-core. Small-model LLM generation reaches 280.04 tokens per second. In contrast, large-block uncached memory read bandwidth drops to the lower tier at 38.63 GB/s, and medium-scale 7B model text generation is restricted to 7.9 tokens per second, indicating boundaries in raw memory bus bandwidth under sustained multi-gigabyte memory scans.",
-    "The 1:2 vCPU-to-RAM balance prioritizes raw computational power over memory density. For workloads dominated by integer manipulation, instruction execution, and single-threaded execution, this architecture delivers strong resource efficiency without allocating unused RAM. The lack of integrated ephemeral storage requires architectural planning around attached storage overhead for I/O-intensive pipelines.",
-    "AWS c7a.2xlarge is technically matched for batch processing, CI/CD code compilation, high-frequency web serving, compression jobs, and algorithmic processing that fits comfortably within 16 GB of DDR5 memory."
+    "Amazon Web Services c7a.2xlarge is a compute-optimized instance powered by the Nitro hypervisor and AMD EPYC 9R14 processors. Built on the x86_64 architecture, the instance provides 8 dedicated physical cores running at 3.7 GHz with a 1:1 thread-to-core mapping. The CPU configuration features 32 KB L1 data cache, 1 MB L2 cache, and 32 MB L3 cache, alongside hardware support for vector and cryptographic instruction sets including AVX-512 (with VNNI and BF16 extensions), VAES, and SHA-NI.",
+    "System memory consists of 16.0 GB of DDR5 operating at 5000 MHz, establishing a compute-focused 1:2 vCPU-to-memory ratio of 2.0 GB per core. The server includes no bundled local storage, relying on external network-attached storage via AWS services, and provides a baseline network bandwidth of 3 Gbps without complimentary public IPv4 addresses. Dedicated hardware accelerators such as GPUs are absent.",
+    "Benchmark results highlight strong single-threaded CPU capability, placing in the top quartile for stress-ng single-core processing (2328.39) and Geekbench single-core performance (1994.0). Multi-threaded compute metrics remain in the middle tier, with Geekbench multi-core reaching 10286.0 and PassMark CPU achieving 17860.52. High-speed instruction execution is supported by robust cached memory throughput (1185.57 GB/sec for 16 KB blocks), whereas uncached large-block reads exhibit lower performance at 38.63 GB/sec.",
+    "The 1:1 physical core allocation without simultaneous multithreading minimizes execution contention, delivering consistent throughput for compute-bound operations. However, the modest 16 GB memory envelope and reliance on remote storage make this configuration unsuitable for large in-memory caching or storage-heavy data pipelines. The c7a.2xlarge is suited for software build systems, batch compute jobs, microservices, and web serving."
   ],
-  "description": "Amazon Web Services c7a.2xlarge is a compute-optimized instance driven by an AMD EPYC 9R14 processor running at 3.7 GHz. Configured with 8 dedicated physical cores, 8 vCPUs (1 thread per core), and 16.0 GB of DDR5 memory running at 5 GHz, it maintains a strict 1:2 compute-to-memory ratio. It lacks bundled local storage and GPU accelerators, utilizing a baseline network bandwidth of 3 Gbps. Benchmarks demonstrate strong single-core compute performance, highlighted by a Geekbench single-core score of 1994.0 and 280.04 tokens per second on small LLM text generation, though uncached memory read throughput remains constrained at 38.63 GB/s. With support for AVX-512 vector extensions, this instance offers an efficient profile for compute-centric workloads, including CI/CD software builds, compression pipelines, and scalable web serving.",
-  "og_description": "Amazon Web Services c7a.2xlarge features 8 dedicated AMD EPYC 9R14 cores at 3.7 GHz, 16 GB DDR5 RAM, and 3 Gbps network bandwidth, delivering high single-core compute throughput for intensive tasks.",
-  "meta_description": "Amazon Web Services c7a.2xlarge offers 8 dedicated AMD EPYC cores, 16 GB DDR5 RAM, and 3 Gbps networking for compute-intensive cloud workloads.",
-  "tagline": "Dedicated AMD EPYC compute power paired with high-frequency DDR5 memory for calculation-heavy workloads and microservices.",
+  "description": "Amazon Web Services c7a.2xlarge is a compute-optimized Nitro-based virtual server powered by an 8-core AMD EPYC 9R14 processor clocked at 3.7 GHz. The system provides 8 dedicated physical cores without simultaneous multithreading, coupled with 16.0 GB of DDR5 memory running at 5000 MHz, delivering a compute-centric 2.0 GB per core allocation. Local storage and dedicated GPUs are absent, and baseline network throughput is rated at 3 Gbps. Hardware instructions include AVX-512 with VNNI and BF16 support. Benchmarks demonstrate strong single-thread performance, ranking in the top tier for stress-ng and Geekbench single-core evaluations, alongside standard multi-core results. The server offers consistent per-core compute efficiency without hyperthreading contention, though uncached memory throughput and total RAM capacity restrict large datasets. It is suited for CI/CD compilation, distributed web servers, media transcoding, and compute-focused microservices.",
+  "og_description": "Amazon Web Services c7a.2xlarge is an 8-core compute-optimized server featuring dedicated 3.7 GHz AMD EPYC 9R14 processors, 16 GB DDR5 memory, Nitro virtualization, and 3 Gbps network throughput.",
+  "meta_description": "Amazon Web Services c7a.2xlarge features 8 dedicated AMD EPYC cores at 3.7 GHz, 16 GB DDR5 memory, Nitro hypervisor, and 3 Gbps baseline networking.",
+  "tagline": "Dedicated AMD Zen 4 cores with DDR5 memory, engineered for predictable single-thread performance and compute-intensive workloads.",
   "bullet_points": [
-    "8 dedicated physical cores powered by AMD EPYC 9R14 at 3.7 GHz",
-    "16.0 GB high-frequency DDR5 memory (2.0 GB per core ratio)",
-    "Strong single-core compute verified by a 1994.0 Geekbench score",
-    "Hardware vector support including AVX-512 and cryptographic offloads",
-    "No bundled local storage with 3 Gbps baseline network bandwidth",
-    "Designed for CI/CD builds, compression tasks, and compute-focused web services"
+    "8 dedicated physical AMD EPYC 9R14 cores operating at 3.7 GHz",
+    "16.0 GB high-speed DDR5 system memory at 5000 MHz",
+    "AVX-512 extensions including VNNI and BF16 instruction support",
+    "No bundled local storage, requiring attached block storage",
+    "Baseline network throughput of 3 Gbps managed by Nitro hypervisor",
+    "Optimized for CI/CD pipelines, batch processing, and compute microservices"
   ],
   "categories": [
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }

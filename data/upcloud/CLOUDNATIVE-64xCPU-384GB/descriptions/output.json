@@ -1,24 +1,23 @@
 {
   "page": [
-    "UpCloud CLOUDNATIVE-64xCPU-384GB is a shared-allocation cloud instance built for parallel processing and large-footprint in-memory workloads. Powered by the AMD EPYC 7542 processor operating at a base clock of 2.0 GHz, the system exposes 64 x86_64 vCPUs mapped across 64 physical cores without simultaneous multithreading. It provides 384 GB of system RAM, yielding a memory allocation ratio of 6.0 GB per vCPU. Hardware virtualization is mediated via KVM, and the processor includes instruction extensions such as AVX, AES-NI, and SHA-NI.",
-    "Benchmark results demonstrate a clear contrast between single-threaded and parallel execution. Single-core performance is limited, with Geekbench single-core registering 1,155 and stress-ng single-core ranking in the lower 10 percent of evaluated systems. Conversely, aggregate multithreaded capacity is substantial: PassMark CPU reached 60,061.44 and multi-threaded bzip3 decompression delivered 400.83 GB/sec, both placing in the top quartile. Memory operations showed high cached bandwidth reaching 3,728.41 GB/sec on small blocks, settling to 132.51 GB/sec for uncached 256 MB reads.",
-    "The instance does not include integrated local disk storage or dedicated GPU hardware accelerators, requiring external block storage for persistent data. Shared CPU provisioning lowers overall compute costs per core while maintaining access to a broad memory space. However, potential resource contention in shared environments makes sustained latency-sensitive single-thread workloads less practical.",
-    "UpCloud CLOUDNATIVE-64xCPU-384GB is suitable for horizontally scaled microservices, multi-threaded batch data transformations, caching nodes, continuous integration pipelines, and memory-heavy non-critical background processing."
+    "UpCloud CLOUDNATIVE-64xCPU-384GB is a high-capacity virtual machine in the Cloud Native family, configured with 64 x86_64 vCPUs and 384 GB of memory. It runs on the KVM hypervisor powered by AMD EPYC 7542 processors operating at 2.0 GHz, providing 64 physical cores with 1 thread per core on a shared CPU allocation model. The instance features 16 MB of L3 cache, standard vector extensions including AVX and FMA, as well as hardware cryptographic acceleration via AES and SHA-NI. It does not include dedicated GPUs or bundled local storage, requiring network-attached storage for persistence, and provides zero complimentary public IPv4 addresses.",
+    "Benchmark results demonstrate a clear divergence between single-threaded efficiency and parallel aggregate compute. Single-thread performance is constrained by the 2.0 GHz base clock and shared CPU model, scoring in the bottom percentiles on Geekbench single-core (1155.0) and single-threaded compression tests. Conversely, multi-threaded throughput scales well, recording a PassMark CPU score of 60,061.44 (top 25%) and 400.83 GB/sec in multi-threaded bzip3 decompression. Memory bandwidth reaches 132.51 GB/sec on large uncached read blocks and 90.89 GB/sec on write blocks.",
+    "With a 1:6 vCPU-to-memory ratio offering 6.0 GB of RAM per vCPU, this instance delivers efficient resource density for concurrent workloads that saturate parallel cores without needing premium single-thread IPC. Operational tests confirm stable mid-tier throughput for Redis SET operations at 61.42 million operations per second and static web serving at 27.35 GB/sec. These characteristics make it suitable for large-scale container clusters, distributed build nodes, ETL pipelines, and in-memory caches."
   ],
-  "description": "UpCloud CLOUDNATIVE-64xCPU-384GB is a high-capacity virtual server configured with 64 x86_64 vCPUs on an AMD EPYC 7542 processor clocked at 2.0 GHz, backed by 384 GB of RAM. Operating under KVM with shared CPU scheduling, the platform allocates 6.0 GB of memory per core. The instance provides no bundled local disk storage or hardware GPU acceleration. Performance benchmarks demonstrate modest single-core throughput alongside strong multi-threaded execution, evidenced by a top-quartile PassMark CPU score of 60,061.44 and multi-threaded bzip3 throughput of 400.83 GB/sec. Cached memory throughput reaches 3,728.41 GB/sec, while static web serving throughput measures 27.35 GB/sec. This configuration offers high compute and memory density for non-latency-critical parallel workflows, large memory caches, batch ETL operations, and distributed build systems.",
-  "og_description": "UpCloud CLOUDNATIVE-64xCPU-384GB is a KVM instance delivering 64 shared AMD EPYC 7542 vCPUs and 384 GB RAM. It excels in parallel execution and memory-heavy batch workloads without local storage.",
-  "meta_description": "UpCloud CLOUDNATIVE-64xCPU-384GB is an AMD EPYC 7542 server featuring 64 vCPUs, 384 GB RAM, and strong multi-core processing without bundled storage.",
-  "tagline": "High-density 64-core x86 virtual server providing 384 GB RAM for parallel batch computing and large memory-intensive application architectures.",
+  "description": "UpCloud CLOUDNATIVE-64xCPU-384GB is a high-density compute and memory instance featuring 64 x86_64 vCPUs and 384 GB of RAM, powered by AMD EPYC 7542 processors running at 2.0 GHz under KVM. The hardware incorporates 16 MB of L3 cache, AES, and AVX instruction sets, operating on a shared CPU allocation model without integrated GPUs or local storage. Performance benchmarks highlight strong multi-threaded capabilities, evidenced by a PassMark CPU score of 60,061.44 and strong multi-core decompression throughput, balancing against lower single-thread scores. Offering 6.0 GB of RAM per vCPU, it functions well for parallel workloads including multi-threaded compilation, distributed caching, container orchestration, and batch ETL data processing.",
+  "og_description": "UpCloud CLOUDNATIVE-64xCPU-384GB provides 64 AMD EPYC vCPUs, 384 GB RAM, and strong multi-core compute for large-scale batch processing, memory-heavy caching, and container workloads.",
+  "meta_description": "UpCloud CLOUDNATIVE-64xCPU-384GB features 64 vCPUs, 384 GB RAM, and AMD EPYC 7542 processors, suited for memory-intensive parallel computing.",
+  "tagline": "High-density multi-core compute and large memory capacity tailored for parallel data processing, caching, and scalable container orchestration.",
   "bullet_points": [
-    "AMD EPYC 7542 processor with 64 x86_64 vCPUs clocked at 2.0 GHz",
-    "384 GB system RAM providing 6.0 GB per vCPU allocation",
-    "Strong multi-threaded performance with 60,061 PassMark CPU score",
-    "No bundled local disk storage or GPU acceleration included",
-    "Suited for distributed data processing, CI/CD, and memory-heavy batch jobs"
+    "64 x86_64 vCPUs powered by AMD EPYC 7542 processors at 2.0 GHz",
+    "384 GB total system memory providing 6.0 GB RAM per vCPU",
+    "Strong multi-threaded benchmark throughput including 60,061.44 PassMark CPU score",
+    "No bundled local storage or integrated GPUs",
+    "Suited for large-scale caching, CI/CD compilation, and distributed batch processing"
   ],
   "categories": [
     "General Purpose",
     "Memory Optimized",
-    "Burstable & Budget"
+    "Compute Optimized"
   ]
 }
