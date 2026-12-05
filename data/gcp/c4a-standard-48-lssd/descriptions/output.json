@@ -1,22 +1,23 @@
 {
   "page": [
-    "Google Cloud Platform c4a-standard-48-lssd is an Arm-based general purpose compute instance powered by the ARMv8 Neoverse-V2 architecture running at 3.0 GHz. The instance provisions 48 dedicated physical cores with a 1:1 vCPU-to-physical-core topology, eliminating resource contention from simultaneous multithreading. Memory allocation is balanced at 192 GB of total RAM, delivering exactly 4.0 GB per core across an L1d cache of 64 KB, an L2 cache of 2 MB, and an L3 cache of 80 MB. Cryptographic hardware offloading is supported through hardware AES extensions.",
-    "Integrated directly into the host topology is 4020 GB of local NVMe SSD storage divided across 10 bundled drives, providing low-latency, high-IOPS local scratch space. Benchmarks reflect robust multithreaded throughput, achieving top-tier results in Clang compilation and PassMark database operations, along with strong performance across multi-threaded bzip3 decompression, Redis SET transactions, and static web serving. While single-core results in Geekbench and stress-ng place in the middle tier, aggregate multi-core throughput scales efficiently across all 48 execution pipelines.",
-    "Without discrete GPU acceleration, workloads requiring dedicated tensor cores or massive matrix operations are not supported natively. Instead, the architectural combination of dedicated Arm cores, high memory bandwidth, and 4020 GB of bundled NVMe storage makes this configuration cost-efficient for I/O-intensive database engines, distributed compilation pipelines, static web serving infrastructure, and CI/CD worker pools."
+    "Google Cloud Platform c4a-standard-48-lssd is an arm64 general-purpose instance powered by the ARMv8 Neoverse-V2 architecture running on the KVM hypervisor. It features 48 dedicated physical cores clocked at 3.0 GHz with single-threaded execution per core, alongside an 80 MB L3 cache, 2 MB L2 cache, and 64 KB L1d cache. Memory capacity totals 192 GB of RAM, establishing a standard 1:4 vCPU-to-memory ratio of 4.0 GB per core. The server includes 4020 GB of local NVMe SSD storage across 10 disks, but does not bundle any GPU accelerators.",
+    "Benchmark results demonstrate significant multi-threaded parallel throughput. The instance scored 24288.0 on Geekbench multi-core and 71188.0 on Clang software compilation, placing both within the top 10% tier. Memory subsystem performance is similarly strong, delivering 286.75 GB/sec uncached read bandwidth, 143.04 GB/sec write bandwidth, and a top-tier PassMark database operations result of 48182.95. Conversely, single-thread performance metrics, such as a Geekbench single-core score of 1910.0 and stress-ng single-core score of 1818.99, register in the middle 50% tier.",
+    "The hardware configuration provides high compute and I/O density by coupling 48 dedicated ARM cores directly with 4020 GB of high-speed local NVMe storage. A key tradeoff is the reliance on the arm64 instruction set without x86 vector extensions like AVX-512, though hardware-assisted AES cryptography is supported. This profile is engineered for IOPS-sensitive applications, large-scale Clang/software build pipelines, static web serving, high-throughput Redis caching layers, and distributed database workloads."
   ],
-  "description": "Google Cloud Platform c4a-standard-48-lssd is a general purpose virtual machine powered by 48 dedicated ARMv8 Neoverse-V2 cores operating at 3.0 GHz with one thread per core. It is paired with 192 GB of system memory, matching a standard 1:4 core-to-memory ratio, and integrates 4020 GB of local NVMe SSD storage across 10 drives without discrete GPU acceleration. The instance exhibits top-tier multi-threaded compilation performance and database throughput, complemented by strong memory bandwidth and multi-core compression capabilities. Single-threaded metrics remain within average ranges, pointing to aggregate concurrency as its primary architectural strength. These hardware characteristics make the server a high-density option for I/O-sensitive databases, continuous integration build runners, large-scale Redis caches, and heavy static web traffic workloads.",
-  "og_description": "Google Cloud Platform c4a-standard-48-lssd provides 48 dedicated ARM Neoverse-V2 cores, 192 GB of RAM, and 4020 GB of local NVMe SSD storage designed for high-concurrency database and compilation workloads.",
-  "meta_description": "Google Cloud Platform c4a-standard-48-lssd delivers 48 ARM Neoverse-V2 cores, 192 GB RAM, and 4020 GB of local NVMe SSD storage for I/O-intensive workloads.",
-  "tagline": "Arm Neoverse-V2 architecture paired with dedicated execution cores, balanced memory density, and massive integrated local NVMe SSD storage.",
+  "description": "Google Cloud Platform c4a-standard-48-lssd is a general-purpose arm64 server powered by 48 dedicated ARMv8 Neoverse-V2 physical cores running at 3.0 GHz, coupled with 192 GB of RAM and 4020 GB of integrated local NVMe SSD storage across 10 drives. The architecture maintains a balanced 1:4 core-to-memory ratio alongside an 80 MB L3 cache. Benchmarks reflect strong multi-core scalability, achieving top-tier results in Clang software compilation, PassMark database operations, and multi-core Geekbench, supported by uncached memory read bandwidth of 286.75 GB/sec. Single-threaded metrics remain within median tiers, and no GPU accelerators are included. With substantial integrated NVMe capacity and 48 dedicated threads, this instance suits I/O-intensive database systems, multi-threaded CI/CD compilation, and high-concurrency web serving.",
+  "og_description": "Google Cloud Platform c4a-standard-48-lssd features 48 dedicated arm64 Neoverse-V2 cores, 192 GB RAM, and 4020 GB local NVMe SSD storage, optimized for multi-threaded compilation and databases.",
+  "meta_description": "Google Cloud Platform c4a-standard-48-lssd offers 48 arm64 cores, 192 GB RAM, and 4020 GB local NVMe SSD storage for intensive multi-threaded workloads.",
+  "tagline": "Arm64 server combining 48 dedicated Neoverse-V2 cores with 192 GB RAM and high-capacity local NVMe SSD storage.",
   "bullet_points": [
-    "48 dedicated ARMv8 Neoverse-V2 cores clocked at 3.0 GHz with single-threaded core execution",
-    "192 GB of system memory delivering a balanced 4.0 GB per vCPU ratio",
-    "4020 GB of bundled high-throughput local NVMe SSD storage",
-    "Strong multi-core metrics in software compilation, Redis operations, and database tasks",
-    "Best fit for database systems, CI/CD compilation, and high-concurrency web serving"
+    "48 dedicated ARMv8 Neoverse-V2 cores at 3.0 GHz with 1:4 vCPU-to-RAM ratio",
+    "192 GB system memory delivering 286.75 GB/sec uncached read bandwidth",
+    "4020 GB of integrated high-speed local NVMe SSD storage across 10 drives",
+    "Top-tier benchmark performance in parallel code compilation and database tasks",
+    "Well-suited for distributed databases, caching clusters, and CI/CD pipelines"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

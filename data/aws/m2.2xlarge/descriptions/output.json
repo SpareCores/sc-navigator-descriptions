@@ -1,23 +1,24 @@
 {
   "page": [
-    "Amazon Web Services m2.2xlarge is an older-generation x86_64 instance hosted on the Xen hypervisor, designed around a memory-centric profile. Compute is delivered by an Intel Xeon E5-2665 processor clocked at 2.4 GHz, supplying 4 dedicated physical cores without simultaneous multithreading. System memory totals 34.0 GB, creating a generous memory-to-core allocation of 8.55 GB per vCPU. The instance incorporates 850 GB of local HDD storage and provides a 1 Gbps baseline network bandwidth, operating without discrete GPU accelerators.",
-    "Performance metrics illustrate the limits of this older hardware generation. In benchmark testing, the instance records lower-tier results, including weak ratings on stress-ng single-core and multi-core evaluations, and bottom-decile scores across Geekbench 6 CPU tests and PassMark encryption operations. Modern instruction sets such as AVX-512, AMX, and dedicated hardware cryptographic acceleration are absent. Conversely, PassMark memory performance places in the middle tier, and large-block memory read and write bandwidth register at 26.32 GB/s and 22.48 GB/s respectively, reflecting stable RAM throughput despite compute constraints.",
-    "From an operational perspective, the hardware profile offers high RAM capacity per virtual CPU, but the legacy processor design yields lower computational throughput per core compared to modern platforms. The reliance on spinning disk HDD local storage also introduces higher I/O latency than solid-state alternatives. As a result, the m2.2xlarge is suited primarily for legacy workloads requiring higher RAM capacity, development or test staging of older software stacks, and non-critical batch processing where processing throughput is secondary to memory footprint."
+    "Amazon Web Services m2.2xlarge is an x86_64 virtualization instance provisioned on the Xen hypervisor. It is powered by a 2.4 GHz Intel Xeon E5-2665 0 processor offering 4 dedicated physical cores and 4 vCPUs with 1 thread per core. The instance provides 34.0 GB of system memory, yielding an allocation of 8.55 GB per core. For persistent local storage, it includes 850 GB of HDD capacity, alongside a baseline network bandwidth of 1 Gbps. It contains no attached GPU hardware and zero complimentary public IPv4 addresses.",
+    "Benchmark results place the processor in lower performance tiers relative to contemporary cloud hardware. The stress-ng single-core (1319.29) and multi-core (3397.36) scores both place in the bottom 25%, while Geekbench results register 666.0 for single-core and 1433.0 for multi-core, situating it in the bottom 10%. Memory metrics show average performance in the PassMark memory suite (2020.29), with uncached read speeds of 26.32 GB/sec and uncached write speeds of 22.48 GB/sec. Modern instruction sets including AVX, AVX-512, and AES are unavailable on this configuration, resulting in a low PassMark CPU encryption score of 549.71.",
+    "The hardware configuration provides high RAM capacity relative to vCPUs, approaching a 1:8.5 ratio, paired with sizable mechanical storage. However, compute efficiency and instruction set support represent distinct tradeoffs compared to modern architectures. It suits legacy workloads requiring moderate memory footprints, straightforward database operations, or background batch processing that do not depend on hardware cryptographic acceleration or intensive compute pipelines."
   ],
-  "description": "Amazon Web Services m2.2xlarge is a legacy instance configuration built on the x86_64 architecture, offering 4 dedicated physical cores powered by an Intel Xeon E5-2665 processor running at 2.4 GHz. It provides 34.0 GB of system memory, yielding an allocation of 8.55 GB per vCPU, along with 850 GB of attached local HDD storage and a 1 Gbps baseline network interface. The instance does not feature dedicated GPU hardware or modern vector instruction extensions. Benchmark results reflect the older microarchitecture, registering lower-tier performance in single-core and multi-core CPU evaluations, alongside weak Redis throughput and static web serving speeds, though PassMark memory tests reach an average ranking. Given its higher memory-to-core ratio paired with legacy compute capacity, this instance accommodates older enterprise software, internal caching systems, or basic batch operations requiring substantial RAM without intense CPU demands.",
-  "og_description": "Amazon Web Services m2.2xlarge is an x86_64 instance featuring 4 dedicated Intel Xeon E5-2665 cores, 34 GB of RAM, and 850 GB of HDD storage for legacy memory-leaning cloud computing workloads.",
-  "meta_description": "Amazon Web Services m2.2xlarge offers 4 dedicated Intel Xeon vCPUs, 34 GB of RAM, and 850 GB HDD local storage for memory-oriented legacy workloads.",
-  "tagline": "Legacy compute instance offering dedicated x86 hardware with generous memory density and attached mechanical local storage for standard memory-oriented tasks.",
+  "description": "Amazon Web Services m2.2xlarge is an x86_64 instance operating on the Xen hypervisor, configured with 4 dedicated physical cores (4 vCPUs) from a 2.4 GHz Intel Xeon E5-2665 0 processor. It is equipped with 34.0 GB of RAM (8.55 GB per core), 850 GB of HDD local storage, and 1 Gbps baseline network bandwidth, without attached GPUs. Hardware benchmarks place its compute metrics in lower percentiles, registering 666.0 single-core and 1433.0 multi-core scores in Geekbench, and lacking AVX and AES instruction support. PassMark memory testing ranks in the middle 50% tier at 2020.29. The instance offers significant memory allocation relative to core count alongside sizable local disk capacity, making it functional for legacy memory-dependent tasks, basic database operations, and moderate non-compute-intensive background workloads.",
+  "og_description": "Amazon Web Services m2.2xlarge features 4 vCPUs on an Intel Xeon E5-2665 processor, 34.0 GB RAM, and 850 GB HDD local storage. It provides high memory density for legacy and memory-oriented workloads.",
+  "meta_description": "Amazon Web Services m2.2xlarge provides 4 dedicated cores, 34.0 GB of memory, and 850 GB HDD storage on Xen virtualization for memory-oriented tasks.",
+  "tagline": "Legacy x86 instance featuring 4 dedicated cores, 34 GB of system memory, and 850 GB local HDD storage.",
   "bullet_points": [
-    "4 dedicated Intel Xeon E5-2665 physical cores at 2.4 GHz",
-    "34.0 GB system RAM with 8.55 GB per vCPU",
-    "850 GB bundled local HDD storage",
-    "1 Gbps baseline network bandwidth",
-    "Xen hypervisor architecture without discrete GPU support",
-    "Suited for legacy memory-heavy workloads and basic batch processing"
+    "4 dedicated physical cores powered by a 2.4 GHz Intel Xeon E5-2665 0 processor",
+    "34.0 GB total system memory providing 8.55 GB per core",
+    "Bundled 850 GB local HDD storage and 1 Gbps network baseline",
+    "PassMark memory score of 2020.29 with 26.32 GB/sec uncached read bandwidth",
+    "Absence of modern cryptographic (AES) and vector (AVX) instruction sets",
+    "Suitable for legacy background processing and moderate database services"
   ],
   "categories": [
     "Memory Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Storage & Database"
   ]
 }

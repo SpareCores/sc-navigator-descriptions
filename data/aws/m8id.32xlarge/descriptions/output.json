@@ -1,24 +1,25 @@
 {
   "page": [
-    "Amazon Web Services m8id.32xlarge is an eighth-generation general-purpose instance powered by the Nitro hypervisor and dedicated Intel Xeon 6975P-C processors. Configured with 64 physical cores and 128 vCPUs clocked at 3.9 GHz, the server includes a substantial 480 MB L3 cache and hardware support for Intel AMX (Advanced Matrix Extensions) and AVX-512 instruction sets. It features 512 GB of DDR5 system memory operating at 7 GHz, maintaining a balanced 1:4 vCPU-to-RAM ratio of 4 GB per virtual core.",
-    "Integrated directly onto the host, the instance provides 7,600 GB of high-speed local NVMe SSD instance storage alongside a 50 Gbps baseline network bandwidth. The system does not include discrete GPU hardware accelerators. Synthetic benchmarks reflect exceptional multi-core throughput, recording top-decile results across PassMark CPU (122,861.45), Clang software compilation, and multi-threaded decompression tests. Single-core stress-ng execution demonstrates mid-tier performance, confirming the architecture is tuned primarily for heavy parallel thread scaling.",
-    "Memory-intensive benchmarks highlight strong data path efficiency, delivering 392.68 GB/s in large-block uncached read bandwidth and over 210 million operations per second in Redis SET operations. Furthermore, the combination of dense core counts, AMX execution units, and high-bandwidth memory allows for strong CPU-based LLM inference, reaching 4,450.39 tokens per second for prompt processing on smaller models.",
-    "The bundled 7,600 GB local NVMe storage and balanced compute-to-memory profile make m8id.32xlarge an efficient platform for IO-heavy enterprise workloads. It is structurally suited for distributed databases, high-throughput in-memory caching layers, massive software build farms, batch analytics, and data pipeline ETL processing."
+    "Amazon Web Services m8id.32xlarge is an x86_64 general-purpose instance powered by the Nitro hypervisor and Intel Xeon 6975P-C processors running at up to 3.9 GHz. It provides 64 physical cores and 128 dedicated vCPUs with hyperthreading, supported by 480 MB of L3 cache. Memory configuration includes 512 GB of high-speed DDR5 RAM operating at 7 GHz, maintaining a balanced 1:4 vCPU-to-memory ratio (4 GB per vCPU). The architecture integrates modern instruction set extensions including AVX-512 and Intel Advanced Matrix Extensions (AMX).",
+    "Hardware bundling features 7,600 GB of high-speed local NVMe SSD instance storage alongside a baseline network throughput of 50 Gbps. It contains no dedicated GPU hardware. Benchmark results place this instance in the top 10% for PassMark CPU performance, multi-core compilation tests, ray tracing, and Redis operations, reaching over 210 million operations per second. Multi-threaded bzip3 decompression and static web serving throughput also demonstrate high data processing capacity.",
+    "The integration of substantial local NVMe storage and high multi-core throughput delivers high resource efficiency for data-intensive architectures without requiring separate disk provisioning overhead. However, workloads bound strictly by single-core speed experience more moderate performance relative to its multi-threaded capabilities, and applications requiring graphics or dedicated hardware accelerators must look to GPU-specific instance families.",
+    "This server is suited for high-throughput in-memory caching layers such as Redis, enterprise relational and NoSQL databases requiring fast scratch storage, continuous integration and software build farms, large-scale static web serving, and CPU-driven machine learning inference tasks utilizing AMX matrix acceleration."
   ],
-  "description": "Amazon Web Services m8id.32xlarge is an x86_64 general-purpose instance featuring 128 vCPUs (64 physical cores) powered by Intel Xeon 6975P-C processors running at 3.9 GHz with a 480 MB L3 cache. It incorporates 512 GB of high-frequency DDR5 memory, providing 4 GB of RAM per vCPU, and integrates 7,600 GB of local NVMe SSD storage with 50 Gbps baseline network bandwidth. The server contains no discrete GPU accelerators. Benchmarks highlight exceptional multi-threaded performance, including top-tier results in Clang compilation, PassMark database operations, and over 210 million Redis SET operations per second, offset by moderate single-core throughput. Delivering balanced resources and high local I/O capacity, m8id.32xlarge is structured for large enterprise databases, distributed caching systems, CI/CD compilation pipelines, and parallel data-processing workloads.",
-  "og_description": "Amazon Web Services m8id.32xlarge is a general-purpose server featuring 128 vCPUs on Intel Xeon 6975P-C processors, 512 GB of DDR5 memory, 7,600 GB local NVMe SSD storage, and 50 Gbps network bandwidth.",
-  "meta_description": "Amazon Web Services m8id.32xlarge features 128 vCPUs, Intel Xeon 6975P-C CPUs, 512 GB DDR5 RAM, 7,600 GB local NVMe storage, and 50 Gbps networking.",
-  "tagline": "Balanced general-purpose computing delivering 128 dedicated vCPUs, 512 GB DDR5 memory, and 7,600 GB of high-speed local NVMe storage.",
+  "description": "Amazon Web Services m8id.32xlarge is a general-purpose, Nitro-managed instance offering 128 dedicated vCPUs across 64 physical cores using Intel Xeon 6975P-C processors clocked at 3.9 GHz. It features 512 GB of 7 GHz DDR5 memory, maintaining a 1:4 CPU-to-memory ratio, alongside 7,600 GB of high-speed local NVMe SSD storage and 50 Gbps baseline network bandwidth. The system includes 480 MB of L3 cache and supports Intel AMX and AVX-512 extensions. In benchmarks, it achieves top-tier results in PassMark CPU score, multi-core software compilation, Redis operations exceeding 210 million operations per second, and high-throughput static web serving. Lacking a discrete GPU, it delivers dense compute and fast ephemeral storage, making it well suited for enterprise database deployments, memory-intensive caching clusters, large build environments, and CPU-based matrix inference.",
+  "og_description": "Amazon Web Services m8id.32xlarge features 128 vCPUs, 512 GB DDR5 RAM, and 7,600 GB local NVMe storage, delivering top-tier multi-threaded throughput and fast in-memory operations.",
+  "meta_description": "Amazon Web Services m8id.32xlarge offers 128 vCPUs, 512 GB DDR5 RAM, 7,600 GB local NVMe SSD storage, and 50 Gbps networking for demanding database workloads.",
+  "tagline": "A high-density 128-vCPU x86 platform pairing 512 GB DDR5 memory with 7.6 TB NVMe storage for data-intensive processing.",
   "bullet_points": [
-    "128 vCPUs across 64 physical cores via Intel Xeon 6975P-C processors at 3.9 GHz",
-    "512 GB high-speed DDR5 memory (4 GB per vCPU) with 480 MB L3 cache",
-    "7,600 GB local NVMe SSD storage for low-latency scratch and database operations",
-    "50 Gbps baseline network bandwidth running on the AWS Nitro hypervisor",
-    "Top-tier benchmark performance in multi-core compilation and Redis operations",
-    "Well suited for high-throughput databases, caching, CI/CD builds, and parallel ETL"
+    "128 vCPUs (64 physical cores) via Intel Xeon 6975P-C processor with 480 MB L3 cache",
+    "512 GB high-frequency DDR5 memory (7 GHz) with AMX and AVX-512 support",
+    "7,600 GB integrated local NVMe SSD instance storage",
+    "50 Gbps baseline network connectivity powered by the Nitro hypervisor",
+    "Top-tier benchmark performance in multi-core compilation, Redis, and database operations",
+    "Suited for enterprise databases, distributed caching, software builds, and CPU inference"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }
