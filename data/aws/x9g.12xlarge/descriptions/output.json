@@ -1,21 +1,23 @@
 {
   "page": [
-    "Amazon Web Services x9g.12xlarge is an arm64 memory-optimized virtual machine delivered via the AWS Nitro System. It is powered by custom AWS Graviton generation 9 processors running at 3.3 GHz. The instance provisions 48 dedicated physical cores with a 1:1 core-to-thread allocation, resulting in 48 vCPUs without simultaneous multithreading. This physical layout eliminates noisy-neighbor scheduling overhead on the CPU execution pipelines.",
-    "Hardware capacity centers on an extensive memory footprint of 768.0 GB, yielding a high ratio of 16.0 GB of RAM per vCPU. Networking interfaces feature a 25 Gbps baseline bandwidth. There is no bundled local NVMe storage and no discrete GPU acceleration, requiring workloads to rely on remote storage architectures such as Amazon EBS. Zero complimentary public IPv4 addresses are included.",
-    "The 16:1 memory-to-core configuration makes the x9g.12xlarge well suited for memory-bound workloads that do not demand extensive local I/O caching. Typical deployments include in-memory databases, large-scale Redis or Memcached clusters, big data processing pipelines, and enterprise in-memory analytics that operate primarily in system RAM across ARM-compiled runtimes."
+    "Amazon Web Services x9g.12xlarge is an ARM-based memory-optimized instance powered by custom AWS Graviton processors built on the ARMv9 Neoverse-V3 architecture. It delivers 48 dedicated physical cores and 48 vCPUs operating at a clock speed of 3.3 GHz, supported by 48 MB of L3 cache, 2 MB of L2 cache, and 64 KB of L1 data cache per core. Managed through the AWS Nitro System hypervisor, the system provides 768.0 GB of memory, resulting in an expansive 16.0 GB of RAM per core without simultaneous multithreading. It provides a baseline network throughput of 25 Gbps, includes zero integrated GPUs, and includes no local instance storage, requiring network-attached storage for persistent data requirements.",
+    "Benchmark evaluations reveal substantial throughput and parallel computing capacity across demanding workloads. In synthetic tests, the instance records strong multi-core computation with a stress-ng score of 96065.44 alongside top-tier compression metrics, including 36.39 GB/sec in single-threaded gzip compression and 570.43 GB/sec in multi-threaded bzip3 decompression. Cached small-block memory reads achieve 6503.17 GB/sec, reflecting high internal cache and fabric speed, while uncached large-block reads and writes operate at 175.88 GB/sec and 82.89 GB/sec respectively. Operational benchmarks demonstrate strong performance with 138.27 million operations per second in Redis SET workloads and top-tier static web serving throughput reaching 173.43 GB/sec.",
+    "Cost efficiency is driven by the density of memory-to-vCPU allocation and the power-efficient Graviton architecture, delivering high memory capacity per core compared to traditional x86 alternatives. A primary technical tradeoff is the absence of local NVMe storage and hardware accelerators, shifting input/output and AI acceleration dependencies onto network interfaces and software runtimes. The architecture is best matched for large-footprint in-memory databases, Redis deployments, data caching layers, enterprise in-memory analytics, and memory-intensive ETL pipelines."
   ],
-  "description": "Amazon Web Services x9g.12xlarge is an arm64 memory-optimized instance operating on the AWS Nitro hypervisor architecture. Powered by AWS Graviton generation 9 processors operating at 3.3 GHz, it features 48 dedicated physical cores and 48 vCPUs with a strict one-thread-per-core mapping. The instance delivers 768.0 GB of system memory, establishing a dense 16.0 GB per core ratio designed for memory-intensive architectures. Network throughput is provisioned with a 25 Gbps baseline. The configuration excludes local storage disks and GPU hardware, necessitating external network-attached volumes for persistent data. This hardware balance yields an efficient architecture for workloads limited by RAM density rather than local disk speed, including distributed in-memory caching platforms, enterprise memory databases, and intensive in-memory data analytics pipelines.",
-  "og_description": "Amazon Web Services x9g.12xlarge is a memory-optimized Nitro instance featuring 48 arm64 AWS Graviton cores at 3.3 GHz, 768 GB RAM (16 GB/core), and 25 Gbps baseline networking.",
-  "meta_description": "Amazon Web Services x9g.12xlarge provides 48 arm64 AWS Graviton cores, 768 GB memory, and 25 Gbps networking for memory-intensive enterprise workloads.",
-  "tagline": "Memory-intensive 48-core ARM compute platform with 768 GB RAM and 25 Gbps network connectivity for in-memory systems.",
+  "description": "Amazon Web Services x9g.12xlarge is an ARM-based memory-optimized instance featuring 48 dedicated physical cores on the 3.3 GHz AWS Graviton ARMv9 Neoverse-V3 architecture. Managed via the Nitro hypervisor, the configuration delivers 768.0 GB of RAM at an extensive ratio of 16.0 GB per core, alongside 25 Gbps baseline network bandwidth. The instance features no local storage or GPUs. Synthetic benchmarks indicate strong multi-core processing with a 96065.44 stress-ng result, top-tier single-threaded compression reaching 36.39 GB/sec, and strong cached memory bandwidth of 6503.17 GB/sec. Application testing shows 138.27 million Redis SET operations per second and high static web throughput. Delivering high memory density via power-efficient ARM hardware, this instance is suited for large in-memory databases, key-value stores, memory-heavy analytics, and intensive ETL pipelines.",
+  "og_description": "Amazon Web Services x9g.12xlarge features 48 Graviton Neoverse-V3 cores, 768 GB RAM, and 25 Gbps networking, delivering high memory density for in-memory databases and analytics.",
+  "meta_description": "Amazon Web Services x9g.12xlarge is a memory-optimized ARM instance featuring 48 Graviton cores, 768 GB RAM, and 25 Gbps baseline networking.",
+  "tagline": "ARMv9 Graviton memory-optimized platform providing 48 dedicated cores and 768 GB RAM for high-density caching and in-memory databases.",
   "bullet_points": [
-    "48 dedicated AWS Graviton vCPUs on arm64 architecture at 3.3 GHz",
-    "768.0 GB memory providing an extensive 16.0 GB RAM per core allocation",
-    "Single-thread-per-core CPU allocation with no hyperthreading contention",
-    "25 Gbps baseline network performance powered by the AWS Nitro hypervisor",
-    "Targeted for in-memory caching, real-time analytics, and large relational databases"
+    "AWS Graviton ARMv9 Neoverse-V3 processor with 48 dedicated cores at 3.3 GHz",
+    "768.0 GB total system memory providing 16.0 GB of RAM per physical core",
+    "25 Gbps baseline network bandwidth running on AWS Nitro hypervisor architecture",
+    "Zero integrated GPUs and no local disk storage, utilizing network-attached storage",
+    "Strong in-memory throughput achieving 138.27 million Redis SET operations per second",
+    "Well suited for Redis caching, large in-memory databases, and memory-bound ETL workflows"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "General Purpose"
   ]
 }

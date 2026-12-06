@@ -1,23 +1,25 @@
 {
   "page": [
-    "Google Cloud Platform a3-highgpu-1g is an accelerator-optimized virtual machine instance powered by KVM virtualization. The configuration pairs a single NVIDIA Hopper H100 GPU with 80 GB of dedicated VRAM alongside 26 dedicated x86_64 vCPUs derived from 13 physical cores of an Intel Xeon 8481C processor clocked at 2.7 GHz. System memory totals 234.0 GB, allocating 9.0 GB of RAM per vCPU. Hardware vector acceleration is supported via AVX-512 and Intel Advanced Matrix Extensions (AMX). Local high-speed persistence is supplied through an integrated 804 GB NVMe SSD, while no complimentary public IPv4 addresses are assigned.",
-    "Benchmark results demonstrate competitive single-thread performance, highlighted by a Geekbench single-core score of 2072.0 and strong throughput in compression algorithms such as single-threaded gzip at 33.6 GB/sec and bzip3 decompression at 14.09 GB/sec. Multithreaded computational metrics remain in the middle tier, with a PassMark CPU score of 35694.46 and a Geekbench multi-core score of 14893.0. The memory subsystem delivers 159.18 GB/sec in large-block uncached sequential reads and 31.36 GB/sec in writes.",
-    "Accelerated inference metrics show sharp divergence depending on model parameters. Small language model token generation reaches 348.05 tokens/sec in the top decile, whereas medium 7B model generation drops to an average 23.8 tokens/sec, and large 70B model execution falls to 2.49 tokens/sec due to the resource ceiling of a single accelerator. The instance provides strong compute-to-memory density for high-end single-accelerator machine learning, making it a balanced platform for fine-tuning smaller architectures, low-latency deep learning inference, and data-intensive analytical pipelines."
+    "Google Cloud Platform a3-highgpu-1g is an accelerator-optimized virtual machine instance running on the KVM hypervisor. The system is equipped with 26 dedicated x86_64 vCPUs derived from 13 physical cores of an Intel Xeon 8481C processor clocked at 2.7 GHz, supported by 105 MB of L3 cache. It incorporates instruction set extensions including AVX-512, AMX tile and int8 matrices, and hardware-accelerated cryptography. System memory totals 234 GB of RAM, yielding 9.0 GB per vCPU. Acceleration is provided by a single NVIDIA Hopper H100 GPU containing 80 GB of VRAM, paired with 804 GB of bundled local NVMe SSD storage.",
+    "Benchmark results demonstrate strong single-threaded CPU capabilities, with a Geekbench single-core score of 2072.0 and single-threaded gzip compression of 33.6 GB/sec placing in the top 25%. Multi-core performance is balanced, with a Geekbench multi-core score of 14893.0 and a PassMark CPU score of 35694.46. Memory throughput reaches 159.18 GB/sec on uncached large read blocks. For AI tasks, the single H100 delivers top-tier generation throughput of 348.05 tokens/sec on small 135M language models and 23.8 tokens/sec on 7B models, though generation throughput drops significantly to 2.49 tokens/sec when handling 70B parameter models.",
+    "The instance provides cost efficiency for focused AI and deep learning workloads that do not require multi-GPU node fabrics. Rather than incurring the cost profile of larger 8-way GPU chassis, the configuration delivers a balanced ratio of host memory and local NVMe storage around a single 80 GB accelerator. However, large language models with tens of billions of parameters face severe memory footprint and throughput tradeoffs on a single card.",
+    "This instance is suited for AI inference on small-to-medium models, single-GPU deep learning training, computer vision, image processing pipelines, and data science workloads requiring hardware acceleration alongside dedicated Intel Xeon host processing."
   ],
-  "description": "Google Cloud Platform a3-highgpu-1g is an accelerator-optimized instance configured with a single NVIDIA Hopper H100 GPU featuring 80 GB of VRAM. It is driven by 26 dedicated vCPUs from an Intel Xeon 8481C processor operating at 2.7 GHz, 234.0 GB of system memory, and a bundled 804 GB local NVMe SSD. The processor supports advanced acceleration extensions including AVX-512 and Intel AMX. Benchmarks show robust single-core compute capabilities, achieving a Geekbench single-core score of 2072.0 alongside 33.6 GB/sec single-threaded gzip compression. While multi-core throughput and system memory bandwidth align with mid-range tiers, inference benchmarks deliver up to 348.05 tokens/sec on lightweight models. Due to its single GPU setup and generous memory allocation of 9.0 GB per vCPU, this instance is suited for small-to-medium machine learning model inference, model fine-tuning, and compute-heavy analytical pipelines requiring high memory density.",
-  "og_description": "Google Cloud Platform a3-highgpu-1g features an NVIDIA Hopper H100 80 GB GPU, 26 Intel Xeon vCPUs, 234 GB RAM, and an 804 GB NVMe SSD, engineered for accelerated AI inference and compute workloads.",
-  "meta_description": "Google Cloud Platform a3-highgpu-1g provides 1 NVIDIA H100 GPU, 26 Intel Xeon vCPUs, 234 GB of RAM, and 804 GB NVMe storage for deep learning workloads.",
-  "tagline": "Single NVIDIA Hopper H100 accelerator paired with high memory density and local NVMe storage for deep learning workloads.",
+  "description": "Google Cloud Platform a3-highgpu-1g is an accelerator-optimized instance featuring 26 dedicated vCPUs on an Intel Xeon 8481C processor at 2.7 GHz, 234 GB of system RAM, and 804 GB of local NVMe SSD storage. The primary computing accelerator is a single NVIDIA Hopper H100 GPU with 80 GB of VRAM. Benchmark results show strong single-core performance, achieving 2072.0 points in Geekbench single-core tests and 348.05 tokens per second in 135M-parameter LLM text generation. While well positioned for single-GPU inference and training tasks on small to medium models, larger architectures such as 70B models exhibit reduced throughput due to single-card memory and computational bounds. The configuration suits AI model inference, lightweight deep learning training, image processing, and accelerated data analytics pipelines.",
+  "og_description": "Google Cloud Platform a3-highgpu-1g features an NVIDIA Hopper H100 80 GB GPU, 26 dedicated Intel Xeon vCPUs, 234 GB of RAM, and 804 GB of NVMe SSD storage for accelerated AI and compute workloads.",
+  "meta_description": "Google Cloud Platform a3-highgpu-1g features a single NVIDIA H100 80 GB GPU, 26 dedicated Intel Xeon vCPUs, 234 GB RAM, and 804 GB local NVMe storage.",
+  "tagline": "Single NVIDIA Hopper H100 GPU instance balanced with 26 dedicated Intel Xeon cores, 234 GB RAM, and local NVMe storage.",
   "bullet_points": [
-    "One NVIDIA Hopper H100 GPU equipped with 80 GB VRAM",
-    "26 dedicated Intel Xeon 8481C vCPUs operating at 2.7 GHz",
-    "234.0 GB system RAM providing 9.0 GB memory per vCPU",
-    "Bundled 804 GB local NVMe solid-state storage",
-    "Intel AMX and AVX-512 instruction set support",
-    "Targeted for medium model inference, fine-tuning, and data processing"
+    "Single NVIDIA Hopper H100 accelerator with 80 GB VRAM",
+    "26 dedicated vCPUs from an Intel Xeon 8481C processor at 2.7 GHz",
+    "234 GB of system memory providing 9.0 GB per core",
+    "804 GB bundled local NVMe SSD storage",
+    "Fast inference throughput for small-to-medium AI models",
+    "Suited for single-GPU deep learning, LLM inference, and data science"
   ],
   "categories": [
     "GPU Accelerated",
-    "Memory Optimized"
+    "Compute Optimized",
+    "Storage & Database"
   ]
 }

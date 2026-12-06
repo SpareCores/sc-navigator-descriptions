@@ -1,24 +1,25 @@
 {
   "page": [
-    "Amazon Web Services m9gd.48xlarge is a general-purpose, instance-store-equipped cloud server built on the AWS Nitro System. Powered by the 64-bit ARMv9 architecture, the server features 192 physical cores and 192 dedicated vCPUs driven by AWS Neoverse-V3 processors clocked at 3.3 GHz. The memory subsystem delivers 768.0 GB of RAM, maintaining a balanced 4.0 GB allocation per core. In addition to high compute density, the instance incorporates 11,400 GB of high-speed local NVMe SSD storage and provides a baseline network throughput of 100 Gbps.",
-    "Benchmark measurements indicate exceptional parallel throughput across compute, memory, and data-handling metrics. Multi-core performance is firmly positioned in the top tier, reflected in a stress-ng multi-core score of 382,376.39 and a PassMark CPU score of 107,019.88, while single-core compute registers in the mid-range. Memory bandwidth reaches 729.18 GB/s on large-block uncached reads and 327.45 GB/s on writes, enabling top-tier compression rates and supporting 506.95 million operations per second in Redis SET evaluations. Database operations and static web serving tests likewise fall into the top 10 percent of evaluated instances.",
-    "The inclusion of 11.4 TB of direct-attached NVMe storage alongside 100 Gbps networking yields substantial resource density without the need for auxiliary network-attached storage for temporary or scratch tiers. While single-threaded efficiency and certain small-model LLM generation speeds represent relative tradeoffs compared to specialized architectures, the aggregate multi-threaded execution and I/O capacity offer high cost efficiency for large-scale distributed applications.",
-    "Amazon Web Services m9gd.48xlarge is suited for high-concurrency database deployments, distributed caching systems, large-scale ETL pipelines, intensive static web services, and enterprise transactional systems requiring massive non-volatile scratch storage and high multi-core scaling."
+    "Amazon Web Services m9gd.48xlarge is a general-purpose, 9th-generation Nitro-based instance designed for large-scale enterprise deployments. Powered by AWS ARMv9 Neoverse-V3 processors operating at 3.3 GHz, it features 192 dedicated physical cores and 192 vCPUs without simultaneous multithreading. Memory allocation is balanced at 768.0 GB of RAM, adhering to a 1:4 vCPU-to-memory ratio (4.0 GB per core). Local storage is provided through integrated instance store hardware, offering 11,400 GB across high-speed NVMe SSDs. Baseline network bandwidth reaches 100 Gbps, with zero GPUs included.",
+    "Benchmark results demonstrate exceptional multi-core scalability and high memory throughput. The instance ranks in the top tier (top 10%) for stress-ng multi-core CPU performance at 382,376.39 and PassMark CPU score at 107,019.88, while single-core compute rests in the middle 50% (stress-ng score of 2,009.1). Memory subsystem benchmarks show high capabilities, including 729.18 GB/sec read and 327.45 GB/sec write bandwidth on large 256 MB blocks, coupled with 27,785.94 GB/sec cached read throughput. Operational benchmarks align with these results, yielding 506.95 million operations per second on Redis SET tests and 358.31 GB/sec in static web serving throughput.",
+    "The qualitative cost profile is shaped by the resource density of the arm64 architecture, combining 192 dedicated physical cores with high memory bandwidth and 11.4 TB of bundled NVMe storage. Tradeoffs involve low single-threaded efficiency and software ecosystem constraints specific to arm64 without AVX or AMX instruction support. In addition, token generation speeds for lightweight LLM inference remain low due to the lack of dedicated GPU hardware.",
+    "The m9gd.48xlarge is suited for horizontally parallel workloads, high-throughput caching systems, relational and NoSQL databases requiring fast scratch storage, real-time data pipelines, static content delivery, and large-scale microservice consolidation."
   ],
-  "description": "Amazon Web Services m9gd.48xlarge is a general-purpose cloud instance built on the AWS Nitro hypervisor, utilizing 64-bit ARMv9 architecture. The system features 192 dedicated physical cores powered by AWS Neoverse-V3 processors operating at 3.3 GHz, 768.0 GB of system memory, and 11,400 GB of local NVMe SSD storage. It provides a baseline network capacity of 100 Gbps with no onboard GPUs. Benchmarks demonstrate top-tier execution in parallel workloads, evidenced by high multi-core stress-ng results, strong memory throughput, and over 506 million Redis SET operations per second. While single-core throughput is moderate, its extensive compute capacity, rapid memory bandwidth, and dense local storage provide qualitative resource efficiency for high-throughput environments. The server is well suited for high-volume in-memory caches, distributed relational and NoSQL databases, large-scale data processing pipelines, and data-intensive web serving.",
-  "og_description": "Amazon Web Services m9gd.48xlarge features 192 ARMv9 cores at 3.3 GHz, 768 GB RAM, 11.4 TB NVMe SSD storage, and 100 Gbps networking, delivering top-tier multi-threaded and database performance.",
-  "meta_description": "Amazon Web Services m9gd.48xlarge features 192 ARMv9 cores, 768 GB RAM, 11,400 GB local NVMe storage, and 100 Gbps network bandwidth for high-concurrency workloads.",
-  "tagline": "A high-density 192-core ARM platform offering balanced memory allocation, top-tier multi-threaded throughput, 100 Gbps networking, and 11.4 TB of local NVMe storage.",
+  "description": "Amazon Web Services m9gd.48xlarge is a 9th-generation general-purpose Nitro instance driven by 192 dedicated physical cores of AWS ARMv9 Neoverse-V3 processors clocked at 3.3 GHz. Configured with 768.0 GB of RAM, it maintains a balanced 1:4 core-to-memory ratio alongside 11,400 GB of high-speed local NVMe SSD storage and 100 Gbps baseline networking. Compute benchmarks reveal top-tier multi-core execution (PassMark score of 107,019.88; stress-ng multi-core score of 382,376.39) and uncached memory read bandwidth exceeding 729 GB/sec. Operational capabilities include over 506 million Redis SET operations per second and 358.31 GB/sec static web throughput. Without hardware accelerators, token generation performance for machine learning remains low. The server is ideal for in-memory databases, large-scale caching, web serving, and parallel containerized workloads.",
+  "og_description": "Amazon Web Services m9gd.48xlarge offers 192 Neoverse-V3 cores, 768 GB RAM, 11.4 TB local NVMe storage, and 100 Gbps networking, excelling in multi-core compute and data-intensive tasks.",
+  "meta_description": "Amazon Web Services m9gd.48xlarge features 192 ARMv9 cores, 768 GB RAM, 11,400 GB NVMe SSD storage, and 100 Gbps network bandwidth for heavy scale-out tasks.",
+  "tagline": "Massive 192-core ARMv9 computing with high-throughput memory channels, bundled high-capacity NVMe storage, and 100 Gbps networking.",
   "bullet_points": [
-    "192 dedicated ARMv9 Neoverse-V3 physical cores operating at 3.3 GHz",
-    "768.0 GB memory providing a balanced 4.0 GB per core ratio",
-    "Integrated 11,400 GB high-performance local NVMe SSD instance storage",
-    "High-speed 100 Gbps baseline networking on the AWS Nitro System",
-    "Top-tier performance in multi-core benchmarks, memory bandwidth, and database I/O",
-    "Suited for large distributed databases, in-memory caches, ETL, and container fleets"
+    "192 dedicated physical ARMv9 Neoverse-V3 cores at 3.3 GHz",
+    "768.0 GB system memory (4.0 GB RAM per vCPU)",
+    "11,400 GB high-performance local NVMe SSD instance storage",
+    "100 Gbps baseline network bandwidth via AWS Nitro hypervisor",
+    "Top-tier multi-threaded compute, memory bandwidth, and caching metrics",
+    "Best fit for in-memory databases, distributed caching, and microservice clusters"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

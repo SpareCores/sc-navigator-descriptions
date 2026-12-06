@@ -1,22 +1,23 @@
 {
   "page": [
-    "Amazon Web Services r9g.24xlarge is a memory-optimized cloud instance built on the AWS Nitro hypervisor architecture. It is powered by custom AWS Graviton arm64 processors operating at a clock speed of 3.3 GHz. The configuration allocates 96 dedicated physical cores and 96 vCPUs with a single thread per core, providing predictable execution without multi-threading resource contention. The system features 768 GB of memory, yielding an allocation of 8 GB of RAM per vCPU.",
-    "The r9g.24xlarge instance provides a baseline network throughput of 50 Gbps for high-bandwidth data transfers across distributed environments. It contains no local NVMe storage, meaning all persistent and temporary block storage requirements depend on external network-attached volumes. Accelerated computing components are absent, with zero GPUs provisioned. Additionally, the instance provides zero complimentary public IPv4 addresses.",
-    "The arm64 architecture combined with an 8-to-1 memory-to-vCPU allocation delivers resource efficiency for workloads compiled for ARM. However, workloads requiring integrated scratch disks or x86 instruction sets will face limitations. The instance is suited for large-scale in-memory databases, distributed caching layers, big data analytics engines, and high-throughput enterprise applications that require extensive volatile memory and network capacity."
+    "Amazon Web Services r9g.24xlarge is a memory-optimized cloud server powered by AWS Graviton processors built on the ARMv9 Neoverse-V3 architecture. Running under the AWS Nitro hypervisor, the system provides 96 dedicated physical cores and 96 vCPUs operating at 3.3 GHz, avoiding hyperthreading penalties with 1 thread per core. The processor features 64 KB L1 data cache per core, 2 MB L2 cache per core, and a shared 96 MB L3 cache, backed by hardware AES cryptography support.",
+    "The configuration provides 768.0 GB of memory, yielding a 1:8 allocation of 8.0 GB of RAM per core. The server does not bundle local disk storage, requiring network-attached storage solutions, and includes no dedicated hardware accelerators or GPUs. Network throughput features a 50 Gbps baseline interface.",
+    "Benchmark results highlight strong throughput and concurrency capabilities across multiple domains. Multi-core compute performance sits in the top tier on stress-ng (191659.1), supported by top-tier multi-threaded bzip3 decompression at 957.71 GB/sec and single-threaded gzip compression at 36.5 GB/sec, even though single-core stress-ng falls in the average middle 50% (2006.48). Memory subsystem benchmarks show uncached read throughput of 360.63 GB/sec and write throughput of 159.21 GB/sec. Redis operations reach 271.9 million SET operations per second, and static web serving achieves 302.28 GB/sec, both placing within the top 10% tier. LLM inference results range from average to strong on 7B and 70B models, but text generation on small 135M parameter models falls in the bottom 10%.",
+    "Because the server combines high memory density, 96 non-hyperthreaded physical cores, and high bandwidth, it offers strong cost efficiency for high-scale memory-bound services without requiring overprovisioned GPU hardware. Workload fits include in-memory key-value databases such as Redis, large-scale caching layers, data processing, memory-intensive ETL tasks, and multi-threaded analytical applications."
   ],
-  "description": "Amazon Web Services r9g.24xlarge is a memory-optimized instance engineered around the AWS Nitro hypervisor and AWS Graviton arm64 architecture. Operating at 3.3 GHz, the system provides 96 dedicated physical cores across 96 vCPUs without simultaneous multithreading, ensuring consistent execution per core. It is equipped with 768 GB of total system memory, achieving an allocation of 8 GB per vCPU. Networking performance delivers a 50 Gbps baseline, facilitating high-throughput multi-node communication. The instance does not include integrated local storage or hardware GPUs, necessitating network-attached storage for persistent and scratch volumes. By pairing an ARM architecture with an 8-to-1 memory-to-compute ratio, r9g.24xlarge presents an efficient operational profile for memory-intensive deployments. Primary use cases include large in-memory databases, key-value data caches, real-time analytics engines, and enterprise backend services requiring substantial memory capacity and fast interconnects.",
-  "og_description": "Amazon Web Services r9g.24xlarge is a memory-optimized Nitro instance featuring 96 dedicated Graviton arm64 cores at 3.3 GHz, 768 GB RAM, and a 50 Gbps network baseline without local storage.",
-  "meta_description": "Amazon Web Services r9g.24xlarge is a memory-optimized instance featuring 96 arm64 Graviton cores at 3.3 GHz, 768 GB memory, and 50 Gbps networking.",
-  "tagline": "An arm64 memory-optimized cloud server providing 96 dedicated physical cores and 768 GB of RAM for high-throughput in-memory data processing.",
+  "description": "Amazon Web Services r9g.24xlarge is a memory-optimized instance featuring 96 dedicated physical ARMv9 cores (Neoverse-V3) at 3.3 GHz and 768.0 GB of system RAM, providing an 8.0 GB per-core allocation. Controlled via the AWS Nitro hypervisor, it includes 50 Gbps baseline networking, no GPUs, and no local disk storage. The instance displays top-tier multi-core performance, top-tier Redis SET processing reaching 271.9 million operations per second, and 302.28 GB/sec static web throughput, while single-core processing performs within the middle 50%. Its high memory density and dedicated core profile provide efficient resource scaling for in-memory databases, large-scale caching, data warehousing operations, and high-throughput memory-intensive analytical workloads.",
+  "og_description": "Amazon Web Services r9g.24xlarge is a memory-optimized server featuring 96 dedicated ARMv9 Neoverse-V3 cores, 768 GB RAM, 50 Gbps networking, and top-tier multi-core and Redis throughput.",
+  "meta_description": "Amazon Web Services r9g.24xlarge features 96 ARMv9 cores, 768 GB RAM, and 50 Gbps networking, delivering top-tier multi-core and memory performance.",
+  "tagline": "Dedicated 96-core ARMv9 architecture delivering 768 GB memory capacity and 50 Gbps networking for high-concurrency memory workloads.",
   "bullet_points": [
-    "96 dedicated arm64 physical cores at 3.3 GHz with one thread per core",
-    "768 GB system memory delivering an 8 GB per vCPU ratio",
-    "50 Gbps baseline network bandwidth for distributed communication",
-    "Nitro System hypervisor with dedicated CPU core allocation",
-    "No integrated local storage, requiring network-attached volumes",
-    "Best fit for in-memory databases, distributed caches, and analytics"
+    "AWS ARMv9 Neoverse-V3 architecture with 96 dedicated cores at 3.3 GHz",
+    "768.0 GB system memory providing 8.0 GB RAM per dedicated physical core",
+    "50 Gbps baseline network bandwidth running under the AWS Nitro hypervisor",
+    "Top-tier benchmark performance in multi-core compute, Redis, and static web serving",
+    "Tailored for in-memory databases, high-throughput caching, and large-scale data processing"
   ],
   "categories": [
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

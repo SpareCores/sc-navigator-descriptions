@@ -1,24 +1,23 @@
 {
   "page": [
-    "Alibaba Cloud ecs.hfg6.8xlarge is a high clock speed compute instance configured on the x86_64 architecture. It provides 32 dedicated vCPUs across 16 physical cores with simultaneous multithreading, driven by an Intel Xeon 8269CY processor operating at a 3.1 GHz base frequency. The processor features 35 MB of shared L3 cache and supports AVX-512 instruction extensions, including VNNI. System memory is provisioned at 128 GB, maintaining a balanced ratio of 4 GB of RAM per vCPU.",
-    "Storage and acceleration tradeoffs define the platform boundary. The instance contains zero local disk storage, requiring external cloud storage volumes for operating system disks and persistent file data. Hardware accelerators are not included, meaning GPU-dependent workloads are unsupported, though vector extensions provide baseline capability for smaller CPU-based inference tasks. Networking is provisioned with a 10 Gbps baseline bandwidth allocation.",
-    "Benchmark measurements reflect uniform compute and memory throughput. The instance achieved a PassMark CPU score of 29517.51 and a Geekbench multi-core score of 11107.0, with a single-core score of 1287.0. Memory subsystems registered 109.89 GB/sec for large-block read operations and 48.22 GB/sec for write operations. In workload-specific testing, the server processed 28.91 million Redis SET operations per second and delivered 21.45 GB/sec in static web serving throughput.",
-    "The ecs.hfg6.8xlarge provides dedicated CPU allocation without resource sharing penalties, making it cost-efficient for sustained execution rather than bursty low-priority loads. The instance profile is suited for continuous integration build farms, distributed in-memory caching tiers, high-concurrency web application backends, and relational database services attached to network storage."
+    "Alibaba Cloud ecs.hfg6.8xlarge belongs to the High Clock Speed instance family, configured to provide a balanced compute profile with high base processor frequencies. The instance is powered by an x86_64 Intel Xeon 8269CY processor clocked at 3.1 GHz, offering 32 dedicated vCPUs mapped across 16 physical cores with simultaneous multithreading. Memory allocation is set at 128 GB of RAM, adhering to a 1:4 vCPU-to-memory ratio. Hardware instruction capabilities include AVX-512 with VNNI support, AES encryption, BMI2, and FMA extensions.",
+    "The server does not include bundled local storage and features no hardware GPU accelerators, necessitating reliance on network-attached block storage for persistence. In terms of connectivity, the instance provides a 10 Gbps baseline network bandwidth profile without complimentary public IPv4 addresses.",
+    "Benchmark results demonstrate consistent mid-tier performance across varied computational tasks. While stress-ng single-core throughput places in the lower 25th percentile at 1,436.68, multi-core capacity scales solidly to 30,666.35. Standard multi-core evaluation via Geekbench records a score of 11,107, supplemented by a 23,704 mark in Clang software compilation. Memory subsystem testing yields 109.89 GB/sec read and 48.22 GB/sec write bandwidth for uncached 256 MB blocks, while PassMark database operations reach 11,442.59 and Redis SET throughput measures 28.91 million operations per second.",
+    "With its 1:4 core-to-memory configuration and standard baseline networking, ecs.hfg6.8xlarge offers predictable resource balance without the overhead of localized NVMe disks or GPU hardware. The instance aligns technically with enterprise application tiers, in-memory caching layers, medium-scale relational databases, build environments, and general-purpose container orchestration."
   ],
-  "description": "Alibaba Cloud ecs.hfg6.8xlarge is a high clock speed virtual machine driven by an Intel Xeon 8269CY processor running at 3.1 GHz. Configured on KVM virtualization, it provides 32 dedicated vCPUs across 16 physical cores, 35 MB of L3 cache, and 128 GB of memory, maintaining a 4 GB per vCPU ratio. The platform includes AVX-512 extensions but features no discrete GPUs or bundled local storage, requiring network-attached storage and operating over a 10 Gbps baseline network link. Empirical benchmark results show steady compute execution with a Geekbench multi-core score of 11107.0, a PassMark CPU score of 29517.51, and large-block read memory bandwidth of 109.89 GB/sec. Synthetic application benchmarks report 28.91 million Redis SET operations per second and 21.45 GB/sec static web throughput. This instance matches compute-bound tasks including software compilation, in-memory caching layers, enterprise application serving, and network-backed database hosting.",
-  "og_description": "Alibaba Cloud ecs.hfg6.8xlarge features 32 dedicated vCPUs on a 3.1 GHz Intel Xeon 8269CY processor, 128 GB RAM, 10 Gbps network bandwidth, and zero local storage for enterprise compute workloads.",
-  "meta_description": "Alibaba Cloud ecs.hfg6.8xlarge offers 32 dedicated Intel Xeon vCPUs at 3.1 GHz, 128 GB RAM, and 10 Gbps networking for compute and caching workloads.",
-  "tagline": "High clock speed Intel Xeon instance delivering 32 dedicated vCPUs, 128 GB RAM, and AVX-512 acceleration for compute-heavy enterprise applications.",
+  "description": "Alibaba Cloud ecs.hfg6.8xlarge is a high clock speed virtual server provisioned with 32 dedicated vCPUs (16 physical cores) based on the x86_64 Intel Xeon 8269CY processor running at 3.1 GHz. Equipped with 128 GB of system memory, it maintains a standard 1:4 vCPU-to-RAM ratio. The instance features no integrated local storage or hardware GPU acceleration, relying on network-attached storage and standard infrastructure for persistence. Baseline network throughput is rated at 10 Gbps. Synthetic benchmarks reveal average multi-core execution capabilities, reflected by a Geekbench multi-core score of 11,107, a Clang compilation score of 23,704, and Redis processing throughput of 28.91 million operations per second. These specifications make the instance appropriate for multi-threaded enterprise workloads, compilation jobs, caching systems, and general application serving.",
+  "og_description": "Alibaba Cloud ecs.hfg6.8xlarge provides 32 dedicated vCPUs, 128 GB RAM, and a 3.1 GHz Intel Xeon 8269CY CPU. It offers 10 Gbps network bandwidth for multi-threaded computing and web serving.",
+  "meta_description": "Alibaba Cloud ecs.hfg6.8xlarge features 32 dedicated vCPUs, 128 GB RAM, and a 3.1 GHz Intel Xeon CPU with 10 Gbps networking for general workloads.",
+  "tagline": "A high-frequency 32-vCPU computing platform with balanced system memory for enterprise workloads, continuous integration, and in-memory caching systems.",
   "bullet_points": [
-    "32 dedicated vCPUs powered by an Intel Xeon 8269CY processor running at 3.1 GHz",
-    "128 GB system memory providing 4.0 GB of RAM per vCPU",
-    "No bundled local storage, relying on external network-attached storage",
-    "10 Gbps baseline network bandwidth without discrete GPU accelerators",
-    "Evaluated at 28.91 million Redis SET ops/sec and 21.45 GB/sec static web throughput",
-    "Configured for compilation pipelines, in-memory caching, and web backend serving"
+    "32 dedicated vCPUs (16 physical cores) via 3.1 GHz Intel Xeon 8269CY",
+    "128 GB system memory providing a balanced 1:4 resource allocation",
+    "10 Gbps baseline networking bandwidth without bundled public IPv4",
+    "Requires network-attached storage due to zero bundled local disks",
+    "Suited for build systems, distributed caching, and backend enterprise services"
   ],
   "categories": [
-    "Compute Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

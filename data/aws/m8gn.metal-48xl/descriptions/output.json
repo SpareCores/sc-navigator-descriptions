@@ -1,21 +1,22 @@
 {
   "page": [
-    "Amazon Web Services m8gn.metal-48xl is a bare-metal general-purpose server powered by AWS Graviton processors built on the arm64 architecture. The server is configured with 192 dedicated physical cores operating at 2.7 GHz, with one thread per core, providing 192 dedicated execution threads without hypervisor overhead or virtualization contention.",
-    "System memory totals 768.0 GB, establishing a standard general-purpose ratio of 4.0 GB per core. The server includes no onboard local NVMe disk storage, necessitating remote storage configurations using network-attached volumes such as Amazon EBS. Interconnect performance is anchored by a 600 Gbps baseline network bandwidth, accommodating heavy data transmission across external infrastructure.",
-    "Deploying on bare metal removes hypervisor-induced virtualization penalties and delivers uniform core access for thread-dense workloads. The primary hardware tradeoff centers on its reliance on external storage arrays for high-throughput I/O over the high-capacity network fabric. The m8gn.metal-48xl is structured for large container clusters, distributed build systems, large-scale web backends, and parallelized data ingestion pipelines."
+    "The Amazon Web Services m8gn.metal-48xl is a bare-metal general-purpose server powered by the ARMv9 architecture. The system features 192 dedicated physical cores across AWS Neoverse-V2 silicon clocked at 2.7 GHz, operating without hyperthreading. It is equipped with 768.0 GB of DDR5 system memory, maintaining a balanced 1:4 vCPU-to-RAM ratio of 4.0 GB per core. The server includes no bundled local storage, relying exclusively on remote EBS block storage, and operates with zero dedicated GPUs. Network throughput is provisioned with a 600 Gbps baseline interface.",
+    "Benchmark results demonstrate significant compute and memory bandwidth scalability under parallel workloads. Multi-core performance reaches the top decile with a stress-ng score of 299,643.66 and multi-threaded bzip3 decompression at 736.8 GB/sec, contrasted by mid-tier single-core throughput. Uncached memory throughput reaches 803.08 GB/sec read and 492.33 GB/sec write. In-memory operations achieve 374.5 million Redis SET operations per second, alongside 139.84 GB/sec in static web serving benchmarks. Conversely, LLM text generation remains low due to the absence of dedicated hardware accelerators.",
+    "The hardware configuration provides high compute density and extensive memory bandwidth on a non-virtualized platform. Without hypervisor overhead or shared vCPU contention, the instance is well suited for highly concurrent microservices, distributed in-memory data grids, high-volume web serving, large-scale compilation, and container orchestration."
   ],
-  "description": "Amazon Web Services m8gn.metal-48xl is a bare-metal general-purpose server powered by ARM-based AWS Graviton processors. It features 192 dedicated physical cores running at 2.7 GHz with a single thread per core, providing 192 non-virtualized execution threads. The system includes 768.0 GB of memory, preserving a standard balanced ratio of 4.0 GB per core. Networking performance is supported by a 600 Gbps baseline bandwidth, enabling high-capacity communication for distributed cluster workloads. Because the platform contains no local NVMe storage, persistent block operations require network-attached storage such as Amazon EBS. The bare-metal design eliminates virtualization overhead, delivering deterministic performance across dense multi-threaded tasks. This balance of physical compute density, memory allocation, and high network throughput aligns with high-scale container orchestration, enterprise application tiers, continuous integration farms, and distributed data processing frameworks.",
-  "og_description": "Amazon Web Services m8gn.metal-48xl is a bare-metal server featuring 192 ARM-based Graviton cores at 2.7 GHz, 768 GB RAM, and 600 Gbps baseline network bandwidth for high-throughput distributed applications.",
-  "meta_description": "Amazon Web Services m8gn.metal-48xl is a bare-metal ARM server with 192 Graviton cores at 2.7 GHz, 768 GB RAM, and 600 Gbps baseline networking.",
-  "tagline": "High-density bare-metal ARM computing offering 192 dedicated physical cores, 768 GB memory, and 600 Gbps baseline networking for distributed enterprise workloads.",
+  "description": "The Amazon Web Services m8gn.metal-48xl is a bare-metal general-purpose instance featuring 192 physical ARMv9 Neoverse-V2 cores at 2.7 GHz with dedicated single-threaded execution. Configured with 768.0 GB of DDR5 memory, it provides 4.0 GB of RAM per core alongside a 600 Gbps baseline network capability. The system includes no local disks or hardware accelerators, depending on network-attached storage. Benchmark testing reveals top-tier multi-core execution, achieving 299,643.66 in stress-ng multi-core and uncached read bandwidth exceeding 800 GB/sec. Application testing shows significant throughput in Redis transactions and static web delivery, while single-threaded tasks and text generation reflect average performance profiles. The architecture is suited for high-density container deployments, in-memory caches, distributed databases, and high-concurrency web tier workloads.",
+  "og_description": "Amazon Web Services m8gn.metal-48xl is a bare-metal ARMv9 instance with 192 Neoverse-V2 cores, 768 GB DDR5 RAM, and 600 Gbps networking designed for heavy multi-threaded workloads.",
+  "meta_description": "Amazon Web Services m8gn.metal-48xl delivers 192 bare-metal Neoverse-V2 cores, 768 GB DDR5 RAM, and 600 Gbps networking for demanding parallel workloads.",
+  "tagline": "A high-density bare-metal server pairing 192 dedicated ARMv9 cores with DDR5 memory and 600 Gbps network throughput for parallel architectures.",
   "bullet_points": [
-    "Bare-metal architecture with 192 dedicated physical arm64 cores running at 2.7 GHz",
-    "768.0 GB of memory maintaining a balanced 4.0 GB per core ratio",
-    "High-throughput 600 Gbps baseline network bandwidth",
-    "Zero onboard local storage, relying on external network-attached storage",
-    "Well suited for container orchestration platforms, web serving, and distributed systems"
+    "Bare-metal access with 192 dedicated ARMv9 Neoverse-V2 physical cores at 2.7 GHz",
+    "768.0 GB high-bandwidth DDR5 memory offering 4.0 GB per physical core",
+    "600 Gbps baseline network bandwidth without virtualization overhead",
+    "Top-tier multi-threaded compute, memory bandwidth, and Redis throughput",
+    "Suited for large-scale container platforms, in-memory caches, and web infrastructure"
   ],
   "categories": [
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }

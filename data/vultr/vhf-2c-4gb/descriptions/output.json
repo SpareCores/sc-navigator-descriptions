@@ -1,25 +1,23 @@
 {
   "page": [
-    "The Vultr vhf-2c-4gb is a virtual machine within the High Frequency Compute family, provisioned using the KVM hypervisor. It features an x86_64 Intel processor configured with 2 shared vCPUs derived from 1 physical core across 2 threads per core. The CPU operates at a base clock speed of 2.0 GHz, backed by 32 KB of L1 data cache, 4 MB of L2 cache, and 16 MB of L3 cache. Supported instruction set features include AVX, AES-NI, BMI2, and FMA, whereas modern extensions such as AVX-512 and AMX are not available.",
-    "Resource allocation includes 4.0 GB of system memory, matching a 1:2 vCPU-to-RAM ratio of 2.0 GB per thread. The server incorporates 128 GB of local NVMe SSD storage and includes one complimentary public IPv4 address. There are no discrete GPUs provisioned on this configuration.",
-    "Benchmark evaluations highlight modest compute capacity constrained by the shared dual-thread topology. In Geekbench, the instance records 1099.0 in single-core and 1910.0 in multi-core metrics, positioning it within lower percentiles for software compilation, ray tracing, and text processing. Memory bandwidth reaches 270.37 GB/sec on small cached blocks but drops to 22.81 GB/sec read and 12.89 GB/sec write on larger uncached buffers. Conversely, the instance demonstrates solid throughput in single-threaded compression, reaching 32.63 GB/sec in gzip.",
-    "Given its balanced ratio of entry-tier shared compute, moderate memory capacity, and bundled 128 GB NVMe volume, the instance serves low-footprint services efficiently. It is appropriate for staging environments, light web servers, background job workers, and low-traffic API endpoints that benefit from local NVMe storage without requiring intensive multi-core processing."
+    "The Vultr vhf-2c-4gb is a virtual machine within Vultr's High Frequency Compute series, provisioned via the KVM hypervisor. It features two shared vCPUs derived from a single physical Intel x86_64 core running at 2.0 GHz, supporting two hardware threads. The processor configuration includes 32 KB of L1 data cache, 4 MB of L2 cache, and 16 MB of L3 cache, along with support for AVX, AES, BMI2, and FMA instruction sets. Memory is provisioned at 4.0 GB of RAM, equating to 2.0 GB per vCPU, while local storage includes a bundled 128 GB NVMe SSD. A single complimentary public IPv4 address is provided, with no hardware GPU acceleration available.",
+    "Benchmark evaluations position the vhf-2c-4gb largely in the entry-tier performance band across common synthetic and application workloads. The instance achieves an average rating in single-core stress-ng testing with a score of 1873.78, but falls into the lower tiers for multi-core scaling, recording a stress-ng multi-core score of 3596.49 and a Geekbench multi-core score of 1910.0. Memory throughput remains constrained, demonstrating 22.81 GB/sec for uncached read operations and 12.89 GB/sec for writes. Application-level metrics reflect these limits, delivering 3.38 GB/sec in static web serving throughput, 2.61 million operations per second in Redis SET operations, and weak rates on lightweight 135M parameter LLM inference.",
+    "Given its shared compute model and low memory footprint, the instance offers a practical cost profile for baseline tasks while trading off sustained compute capacity and high-throughput memory bandwidth. The high-speed local NVMe storage provides low latency for disk-bound operations, making the server well configured for lightweight web servers, entry-level development environments, small background workers, and low-traffic microservices."
   ],
-  "description": "The Vultr vhf-2c-4gb is an entry-level virtual server in the High Frequency Compute series, running on the KVM hypervisor. It is configured with an x86_64 Intel processor providing 2 shared vCPUs on a single physical core at 2.0 GHz, coupled with 4.0 GB of memory and 128 GB of local NVMe SSD storage. Hardware capabilities include AVX, AES, and FMA instruction sets, while lacking AVX-512 support. Benchmark results reflect entry-tier parallel compute, showing 1910.0 in Geekbench multi-core and 4124.35 in PassMark CPU score, balanced by strong single-threaded gzip compression performance at 32.63 GB/sec. Uncached memory throughput reaches 22.81 GB/sec for reads. The configuration provides a compact footprint appropriate for lightweight web serving, development environments, and small background task runners requiring local NVMe storage.",
-  "og_description": "Vultr vhf-2c-4gb offers 2 shared Intel vCPUs at 2.0 GHz, 4 GB RAM, and 128 GB NVMe SSD storage. It provides reliable baseline compute for lightweight web services and development workloads.",
-  "meta_description": "Vultr vhf-2c-4gb provides 2 shared vCPUs, 4 GB RAM, and 128 GB local NVMe SSD storage for low-overhead web serving and testing environments.",
-  "tagline": "Compact shared dual-vCPU configuration with 4 GB RAM and fast local NVMe storage for low-overhead service hosting.",
+  "description": "The Vultr vhf-2c-4gb is an entry-level virtual server in the High Frequency Compute line, configured with two shared Intel x86_64 vCPUs running at 2.0 GHz on a single physical core with hyper-threading. The instance includes 4.0 GB of system memory, providing a 1:2 compute-to-RAM ratio, and integrates 128 GB of local NVMe SSD storage with one public IPv4 address, omitting dedicated GPU acceleration. Benchmark metrics reveal moderate single-thread execution, highlighted by an average stress-ng single-core score of 1873.78, though multi-core and memory throughput metrics fall into lower percentiles due to shared resource limits. With uncached read bandwidth at 22.81 GB/sec and a PassMark CPU score of 4124.35, the platform prioritizes affordable entry-tier compute. The hardware profile is appropriate for lightweight web serving, application staging, microservices, and small-scale development utilities requiring fast local disk access.",
+  "og_description": "Vultr vhf-2c-4gb is a High Frequency Compute instance offering 2 shared Intel vCPUs, 4.0 GB RAM, and a bundled 128 GB NVMe SSD for budget-conscious development, staging, and web workloads.",
+  "meta_description": "Vultr vhf-2c-4gb provides 2 shared Intel vCPUs, 4.0 GB RAM, and 128 GB NVMe storage, tailored for entry-level workloads and low-overhead services.",
+  "tagline": "An entry-tier shared compute instance combining balanced 1:2 memory density with fast local NVMe storage for everyday lightweight workloads.",
   "bullet_points": [
-    "2 shared vCPUs powered by an Intel x86_64 processor at 2.0 GHz",
-    "4.0 GB of system memory paired with 128 GB local NVMe SSD storage",
-    "Single-thread gzip compression throughput achieving 32.63 GB/sec",
-    "Geekbench scores of 1099.0 single-core and 1910.0 multi-core",
-    "Includes 1 complimentary public IPv4 address",
-    "Suited for light web applications, background processing, and test environments"
+    "2 shared Intel x86_64 vCPUs operating at 2.0 GHz with hyper-threading",
+    "4.0 GB system memory (2.0 GB allocation per vCPU)",
+    "Bundled 128 GB local NVMe SSD storage",
+    "Single complimentary public IPv4 address included",
+    "No GPU hardware accelerator support",
+    "Suited for microservices, lightweight web servers, and development sandboxes"
   ],
   "categories": [
     "Compute Optimized",
-    "General Purpose",
     "Burstable & Budget"
   ]
 }

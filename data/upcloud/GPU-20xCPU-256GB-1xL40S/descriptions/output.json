@@ -1,23 +1,25 @@
 {
   "page": [
-    "UpCloud GPU-20xCPU-256GB-1xL40S is a GPU-accelerated cloud instance configured with 20 vCPUs derived from an AMD EPYC 9575F processor running at a base clock speed of 2.0 GHz on a KVM hypervisor. The system provides 256 GB of main system memory, delivering a generous memory allocation of 12.8 GB per virtual core. Hardware acceleration is provided by a single NVIDIA Ada Lovelace L40S GPU equipped with 48 GB of dedicated VRAM. The instance includes one complimentary public IPv4 address and does not bundle local disk storage, requiring external attached storage for operating systems and persistent data.",
-    "Benchmark evaluations indicate strong compute and accelerated inference capabilities. In raw compute tests, the CPU registered a top 10 percent stress-ng single-core score of 4189.09 and a top 25 percent multi-core score of 84015.49, accompanied by a PassMark CPU score of 62326.31. Memory operations demonstrate high sustained throughput, reaching 309.72 GB/sec on uncached large-block reads and 135.97 GB/sec on writes. In GPU inference tests, the server achieved top-tier throughput for lightweight models, processing 4434.62 prompt tokens per second and 386.89 generation tokens per second on a 135M parameter model, alongside 36.85 generation tokens per second on a 7B parameter model.",
-    "Architectural tradeoffs include the reliance on shared CPU allocation and the total absence of onboard NVMe storage, meaning that overall I/O performance depends on network-attached storage infrastructure. However, the pairing of 48 GB of GPU memory with 256 GB of host RAM provides solid density for workloads requiring large in-memory footprints. This profile aligns directly with machine learning inference, computer vision and image processing, data science transformation pipelines, and memory-intensive analytical applications."
+    "UpCloud GPU-20xCPU-256GB-1xL40S is a GPU-accelerated virtual server delivered via KVM virtualization. The instance combines an AMD EPYC 9575F processor running at 2.0 GHz with 20 x86_64 cores (20 vCPUs with 1 thread per core) and 256 GB of system RAM, allocating 12.8 GB per core. Acceleration is provided by an NVIDIA Ada Lovelace L40S GPU equipped with 48 GB of VRAM. The processor supports modern vector instruction sets including AVX-512 with VNNI and BF16, alongside hardware cryptographic acceleration. Network connectivity includes one complimentary public IPv4 address, and the server does not feature local storage, requiring network-attached storage solutions.",
+    "Benchmark evaluations show exceptional compute and inference throughput. The instance ranks in the top tier (top 10%) for stress-ng single-core compute (4189.09) and single-threaded bzip3 decompression (17.93 GB/sec). Multi-core throughput remains strong, achieving 84015.49 in stress-ng and 62326.31 in PassMark CPU testing. On memory-intensive tasks, uncached large-block read operations register 309.72 GB/sec and write bandwidth reaches 135.97 GB/sec. Static web serving throughput achieves 70.33 GB/sec, while in-memory Redis SET operations achieve 85.33 million operations per second.",
+    "The bundled NVIDIA L40S accelerator excels at smaller-footprint machine learning workloads. For a 135M parameter LLM, it achieves top-tier results of 4434.62 tokens/sec in prompt processing and 386.89 tokens/sec during text generation. Performance scales down on larger model architectures, delivering 36.85 tokens/sec generation on 7B models and 3.97 tokens/sec on 70B models. The lack of onboard local disk means high IOPS pipelines depend on external storage attachments, but the generous 256 GB host RAM and 48 GB VRAM provide substantial capacity for model staging.",
+    "This hardware profile offers solid cost efficiency for mid-scale AI inference, computer vision, and compute-heavy analytics that do not warrant multi-GPU topologies. Appropriate workloads include LLM serving for small-to-medium models, graphics rendering, data engineering pipelines requiring vector operations, and high-throughput memory caching services."
   ],
-  "description": "UpCloud GPU-20xCPU-256GB-1xL40S is an accelerated instance configured with 20 vCPUs on an AMD EPYC 9575F processor operating at 2.0 GHz, backed by 256 GB of system memory and a dedicated 48 GB NVIDIA Ada Lovelace L40S GPU. The configuration does not include local disk storage, utilizing external volumes for data persistence, and provides one complimentary public IPv4 address. Benchmark metrics place the server in the top quartile across multi-core computing and memory bandwidth, alongside top-tier single-core stress-ng execution. GPU capabilities deliver strong throughput across artificial intelligence inference pipelines, reaching 4434.62 prompt tokens per second on small models. With 12.8 GB of RAM per vCPU, this server provides a balanced architecture suited for AI inference deployments, image rendering, large memory databases, and parallel data transformations.",
-  "og_description": "UpCloud GPU-20xCPU-256GB-1xL40S features 20 AMD EPYC 9575F vCPUs, 256 GB RAM, and a 48 GB NVIDIA L40S GPU. It delivers high-throughput AI inference and strong compute for data-intensive workloads without local storage.",
-  "meta_description": "UpCloud GPU-20xCPU-256GB-1xL40S delivers 20 AMD EPYC vCPUs, 256 GB RAM, and an NVIDIA L40S 48 GB GPU for AI inference, graphics, and memory-heavy compute.",
-  "tagline": "High-capacity memory and dedicated Ada Lovelace acceleration optimized for scalable machine learning inference, image processing, and enterprise data analytics pipelines.",
+  "description": "UpCloud GPU-20xCPU-256GB-1xL40S is a high-memory, GPU-accelerated cloud instance powered by a 20-core AMD EPYC 9575F processor at 2.0 GHz, 256 GB of RAM, and a single NVIDIA Ada Lovelace L40S GPU with 48 GB of VRAM. Leveraging KVM virtualization on the x86_64 architecture, the CPU incorporates AVX-512 (with VNNI and BF16) and cryptographic extensions. In performance tests, it demonstrates top-tier single-core stress-ng scores (4189.09) and bzip3 decompression speeds, while achieving top-tier inference speeds of 4434.62 prompt tokens per second on compact 135M language models. The instance includes one public IPv4 address and has no bundled local storage, requiring external block volumes. Delivering 12.8 GB of RAM per vCPU, it is well matched for mid-sized LLM inference, AI fine-tuning, image processing pipelines, and data engineering workloads.",
+  "og_description": "UpCloud GPU-20xCPU-256GB-1xL40S features 20 AMD EPYC cores, 256 GB RAM, and an NVIDIA L40S 48 GB GPU, delivering top-tier single-core performance and accelerated AI inference.",
+  "meta_description": "UpCloud GPU-20xCPU-256GB-1xL40S features 20 AMD EPYC cores, 256 GB RAM, and a 48 GB NVIDIA L40S GPU for machine learning and compute workloads.",
+  "tagline": "An accelerated 20-core AMD EPYC instance featuring 256 GB system memory and an NVIDIA L40S 48 GB GPU.",
   "bullet_points": [
-    "20 vCPUs powered by an AMD EPYC 9575F processor at 2.0 GHz",
-    "Dedicated NVIDIA Ada Lovelace L40S GPU with 48 GB VRAM",
-    "256 GB of system RAM providing 12.8 GB per core",
-    "No integrated local disk storage included",
-    "High-throughput inference capabilities for lightweight and mid-sized LLMs",
-    "Well-matched for AI inference, computer vision, and in-memory analytics"
+    "20 vCPUs on AMD EPYC 9575F (2.0 GHz) with AVX-512 BF16/VNNI support",
+    "1x NVIDIA Ada Lovelace L40S accelerator with 48 GB VRAM",
+    "256 GB system memory (12.8 GB per core)",
+    "Top-tier small LLM inference and single-core compute benchmark results",
+    "No bundled local storage, requiring external block storage",
+    "Well suited for AI inference, image processing, and data engineering"
   ],
   "categories": [
     "GPU Accelerated",
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

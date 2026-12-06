@@ -1,24 +1,25 @@
 {
   "page": [
-    "UpCloud PREMIUM-38xCPU-192GB is a compute-dense cloud instance built on the x86_64 architecture and managed via the KVM hypervisor. The configuration features 38 physical cores allocated from an AMD EPYC 9575F processor running at a base clock speed of 2.0 GHz with one thread per core. Memory capacity stands at 192 GB, delivering approximately 5.05 GB of RAM per vCPU. Hardware vector instruction support is broad, including AVX-512 flags such as AVX-512 VNNI and BF16, alongside AES, VAES, and SHA-NI cryptographic instruction sets.",
-    "Benchmark evaluation highlights exceptional computational throughput. The instance achieves top-tier results in both single-core and multi-core Geekbench assessments, scoring 2,568 and 23,049 respectively. Stress-ng single-core processing also ranks in the top decile. In data manipulation scenarios, the instance delivers top-tier throughput in PassMark database operations and bzip3 decompression, alongside strong Redis performance reaching over 64 million SET operations per second. Memory throughput remains substantial, with large-block read operations exceeding 250 GB/s.",
-    "Local disk resources are provisioned with a bundled 500 GB SSD, accompanied by one complimentary public IPv4 address. The server operates without discrete GPU acceleration, shifting all floating-point and inferencing tasks to the CPU. While small model prompt processing runs efficiently using vector instruction extensions, medium-sized model generation operates at average throughput rates.",
-    "Given its balanced ratio of 38 dedicated physical cores to 192 GB RAM, this instance provides high hardware efficiency for compute-intensive enterprise workloads. Recommended use cases include large relational and in-memory database deployments, parallel software compilation pipelines, data processing clusters, and multi-tenant web applications requiring robust per-core processing."
+    "UpCloud PREMIUM-38xCPU-192GB is a compute- and memory-balanced virtual server hosted via KVM. It features 38 shared x86_64 vCPUs mapped to AMD EPYC 9575F processors operating at 2.0 GHz, alongside 192.0 GB of RAM (5.05 GB per core). Local storage is provisioned with a 500 GB SSD, and networking includes one complimentary public IPv4 address. The CPU instruction set provides comprehensive vector and cryptographic extensions, including AVX-512 (F, VNNI, BF16), VAES, and SHA-NI, without dedicated GPU acceleration.",
+    "Benchmark evaluations position the instance firmly in high-tier processing brackets. In Geekbench, single-core (2568.0) and multi-core (23049.0) scores register in the top 10%, mirrored by top-tier single-core stress-ng (3952.08) and PassMark database operation scores (34302.15). Multi-threaded throughput remains strong across PassMark CPU (71873.69) and stress-ng multi-core (100700.89) metrics. Software compilation, ray tracing, and large-block memory read bandwidth (250.52 GB/sec) consistently score in the top 25%. In contrast, PassMark memory scores, Redis SET operations (64.19 million ops/sec), and static web serving throughput (45.43 GB/sec) place within the average tier.",
+    "Hardware efficiency stems from its high single-thread clock execution alongside a substantial core count, yielding strong returns for heavily vectorized or compilation-bound tasks without requiring specialized accelerator hardware. A key architectural tradeoff is the shared CPU allocation model, which may encounter contention under continuous peak loads compared to dedicated cores, alongside modest memory performance relative to pure compute speed.",
+    "Given its performance distribution, UpCloud PREMIUM-38xCPU-192GB fits well for enterprise relational databases, large software build farms, parallel data processing pipelines, and CPU-based vector calculations or lightweight inference tasks."
   ],
-  "description": "UpCloud PREMIUM-38xCPU-192GB is a high-capacity x86_64 server powered by an AMD EPYC 9575F processor featuring 38 cores at 2.0 GHz and 192 GB of system memory. Bundled with a 500 GB local SSD and one public IPv4 address, the KVM-based virtual machine delivers strong compute and data-processing capabilities without hardware GPU acceleration. Benchmark testing places the instance in the top decile for Geekbench single-core and multi-core workloads, as well as PassMark database operations, while achieving 64.19 million operations per second in Redis SET evaluations. Supported by AVX-512 vector and cryptographic instruction sets, it provides high resource efficiency for enterprise databases, continuous integration build clusters, parallel data transformation pipelines, and high-concurrency web backends.",
-  "og_description": "UpCloud PREMIUM-38xCPU-192GB features 38 AMD EPYC 9575F cores, 192 GB RAM, and a bundled 500 GB SSD, delivering top-tier database and multi-core performance for demanding enterprise applications.",
-  "meta_description": "UpCloud PREMIUM-38xCPU-192GB provides 38 AMD EPYC cores, 192 GB RAM, and 500 GB SSD storage, offering top-tier compute and database performance.",
-  "tagline": "High-density 38-core AMD EPYC architecture with 192 GB memory for database operations, compilation pipelines, and demanding backend workloads.",
+  "description": "UpCloud PREMIUM-38xCPU-192GB is a virtual server instance powered by KVM virtualization and AMD EPYC 9575F processors. Running on the x86_64 architecture, it delivers 38 shared vCPUs at 2.0 GHz, 192.0 GB of system memory (5.05 GB per core), and a bundled 500 GB local SSD, without GPU acceleration. The instance excels in single-core and multi-core computational tasks, achieving top-decile Geekbench scores and exceptional PassMark database operation results. Instruction sets include AVX-512 extensions (F, VNNI, BF16) and hardware-accelerated encryption via VAES and SHA-NI. While uncached large-block read bandwidth reaches 250.52 GB/sec, general memory benchmark scores and Redis transaction rates remain in the middle tier. This configuration delivers dense CPU power and ample memory, making it an effective platform for database systems, intensive software compilation, and parallel batch processing jobs.",
+  "og_description": "UpCloud PREMIUM-38xCPU-192GB features 38 AMD EPYC 9575F vCPUs, 192 GB RAM, and a 500 GB SSD, delivering top-tier single-core and multi-core performance for databases and compute pipelines.",
+  "meta_description": "UpCloud PREMIUM-38xCPU-192GB offers 38 AMD EPYC vCPUs, 192 GB RAM, and a 500 GB SSD, delivering top-tier performance for compute-intensive workloads.",
+  "tagline": "Dense 38-core AMD EPYC performance paired with 192 GB RAM and integrated SSD storage for heavy compute and databases.",
   "bullet_points": [
-    "38 physical cores powered by AMD EPYC 9575F processors at 2.0 GHz",
-    "192 GB total system memory with 5.05 GB allocation per vCPU",
-    "Bundled 500 GB local SSD storage and 1 complimentary public IPv4 address",
-    "Top-tier performance in Geekbench scores and PassMark database operations",
-    "Extensive instruction set support including AVX-512, VNNI, and cryptographic accelerators",
-    "Well-suited for relational databases, Redis caching, software compilation, and parallel ETL"
+    "38 shared vCPUs powered by 2.0 GHz AMD EPYC 9575F processors",
+    "192.0 GB system RAM providing 5.05 GB per core",
+    "Integrated 500 GB local SSD storage and 1 public IPv4 address",
+    "Hardware AVX-512 (F, VNNI, BF16) and VAES cryptographic acceleration",
+    "Top-tier performance in database operations, Geekbench, and single-thread tests",
+    "Well-suited for relational databases, compilation suites, and parallel analytics"
   ],
   "categories": [
+    "Compute Optimized",
     "General Purpose",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }
