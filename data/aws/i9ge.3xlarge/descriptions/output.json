@@ -1,22 +1,25 @@
 {
   "page": [
-    "Amazon Web Services i9ge.3xlarge is an arm64 storage-optimized instance provisioned on the AWS Nitro hypervisor architecture. Compute is delivered via 12 dedicated physical AWS Graviton cores clocked at 3.3 GHz. Each vCPU maps directly to a physical core with one thread per core, avoiding virtual thread contention and ensuring consistent execution latency across compute tasks.",
-    "Memory resources comprise 96 GB of RAM, yielding 8 GB per physical core, which qualifies the instance for memory-intensive as well as storage-heavy tasks. Storage hardware is bundled directly into the instance via 7,500 GB of high-speed local NVMe SSD capacity. Network connectivity is rated at a 12 Gbps baseline, and the system does not allocate dedicated hardware graphics accelerators.",
-    "From an efficiency perspective, the custom arm64 architecture provides high hardware density per compute unit compared to conventional x86 platforms. The fixed inclusion of 7,500 GB of local NVMe SSD storage introduces significant local disk bandwidth, though workloads must account for the ephemeral nature of local instance volumes. The instance is suited for non-relational distributed databases, Apache Kafka or logging clusters, data warehousing ingest tiers, and search index nodes requiring rapid local disk access and ample memory."
+    "Amazon Web Services i9ge.3xlarge is a storage-optimized instance built on the AWS Nitro hypervisor architecture. It is powered by an arm64 AWS ARMv9 processor utilizing Neoverse-V3 cores running at 3.3 GHz. The configuration supplies 12 dedicated physical cores matching 12 vCPUs without simultaneous multithreading, accompanied by 64 KB L1d cache, 2 MB L2 cache, and 48 MB L3 cache. Memory provisioning is set at 96.0 GB total, yielding 8.0 GB of memory per core. Local high-speed storage is heavily prioritized, featuring 7,500 GB of bundled NVMe SSD capacity alongside a 12 Gbps baseline network bandwidth. The system does not include dedicated graphics accelerators.",
+    "Benchmark results demonstrate strong single-thread efficiency and memory responsiveness. The Neoverse-V3 architecture achieves top-tier results in Geekbench single-core execution (2421.0), Geekbench text processing (3180.0), bzip3 single-threaded decompression (17.24 GB/sec), and PassMark memory benchmarks (4360.29). Multi-core throughput remains strong, logging 16881.0 on Geekbench multi-core, 21419.42 on PassMark database operations, and 36.36 GB/sec on single-threaded gzip compression. Stress-ng metrics place single-core (2008.28) and multi-core (23976.66) compute in the average category, while large-block uncached memory transfers register 137.95 GB/sec read and 58.08 GB/sec write.",
+    "The hardware tradeoffs reflect a balance optimized for IOPS-intensive storage and high-throughput data manipulation rather than raw vector floating-point or GPU compute. Because it uses the ARMv9 architecture, standard x86 vector extensions like AVX-512 are absent, although hardware AES acceleration is integrated. Cost efficiency is driven by the density of the 7,500 GB local NVMe storage paired with dedicated Graviton-class cores and 96 GB of RAM, offering favorable resource ratios for high-I/O applications without relying on remote block storage.",
+    "The AWS i9ge.3xlarge is well configured for relational databases, NoSQL datastores, real-time log ingestion, search indexing engines, and high-bandwidth caching systems that require fast local disk I/O and solid single-thread performance."
   ],
-  "description": "Amazon Web Services i9ge.3xlarge is a storage-optimized virtual server powered by the AWS Nitro hypervisor and AWS Graviton arm64 processors. The instance configuration features 12 dedicated physical cores running at 3.3 GHz with a single thread per core, paired with 96 GB of system memory to achieve an 8 GB per vCPU allocation. Local ephemeral capacity includes 7,500 GB of NVMe SSD storage, providing substantial physical disk density alongside a baseline network throughput of 12 Gbps. Operating on an arm64 architecture, this instance balances energy-efficient compute cycles with dense memory and fast disk I/O, offering favorable resource economics for data-heavy applications that do not require GPU acceleration. The combination of high local storage capacity, dedicated CPU cores, and substantial memory makes the i9ge.3xlarge well matched for transactional databases, distributed storage nodes, big data caching clusters, and sequential log processing pipelines.",
-  "og_description": "Amazon Web Services i9ge.3xlarge is a Nitro-based storage-optimized instance featuring 12 dedicated AWS Graviton arm64 cores at 3.3 GHz, 96 GB of system memory, 12 Gbps network baseline, and 7,500 GB NVMe SSD storage.",
-  "meta_description": "Amazon Web Services i9ge.3xlarge is a storage-optimized instance providing 12 dedicated arm64 cores, 96 GB RAM, and 7,500 GB of NVMe SSD local storage.",
-  "tagline": "Arm64-based storage-optimized compute featuring dedicated Graviton cores, high memory density, and massive high-speed local NVMe solid-state storage for data-intensive processing.",
+  "description": "Amazon Web Services i9ge.3xlarge is a storage-optimized instance powered by a 12-core ARMv9 Neoverse-V3 processor clocked at 3.3 GHz on the Nitro hypervisor. It provides 12 dedicated vCPUs with a 1:1 core-to-thread allocation, 96.0 GB of RAM (8.0 GB per core), and a substantial 7,500 GB local NVMe SSD array alongside 12 Gbps baseline networking. The instance features no discrete GPUs. In benchmarks, the i9ge.3xlarge delivers top-tier single-core CPU and memory performance, evidenced by a Geekbench single-core score of 2421.0, high text-processing throughput, and a 4360.29 PassMark memory score. Multi-core performance is robust, producing 21419.42 in PassMark database operations. While lacking x86 vector extensions, the dense local NVMe storage and balanced memory ratio deliver high qualitative cost efficiency for I/O-intensive workloads, transactional databases, and search engines.",
+  "og_description": "Amazon Web Services i9ge.3xlarge features 12 ARMv9 Neoverse-V3 cores, 96 GB RAM, and 7,500 GB local NVMe SSD storage. It provides top-tier single-core and memory performance for high-I/O databases.",
+  "meta_description": "Amazon Web Services i9ge.3xlarge provides 12 ARMv9 cores, 96 GB RAM, and 7,500 GB NVMe storage, delivering high single-core and database performance.",
+  "tagline": "ARMv9 storage-optimized compute featuring 12 dedicated cores, 96 GB RAM, and 7,500 GB high-speed local NVMe storage for database workloads.",
   "bullet_points": [
-    "12 dedicated AWS Graviton arm64 physical cores operating at 3.3 GHz",
-    "96 GB system memory delivering an 8 GB per core memory profile",
-    "7,500 GB local NVMe SSD high-capacity high-throughput storage",
-    "12 Gbps baseline networking throughput on the AWS Nitro System",
-    "Suited for distributed databases, data warehousing, and I/O-heavy analytics"
+    "AWS ARMv9 Neoverse-V3 CPU with 12 dedicated cores at 3.3 GHz",
+    "96.0 GB system memory providing 8.0 GB RAM per core",
+    "Bundled 7,500 GB high-speed local NVMe SSD storage array",
+    "12 Gbps baseline network bandwidth without discrete GPUs",
+    "Top-tier Geekbench single-core and PassMark memory benchmark metrics",
+    "Optimized for high-IOPS databases, caching tiers, and search indexes"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

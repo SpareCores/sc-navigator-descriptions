@@ -1,23 +1,25 @@
 {
   "page": [
-    "Amazon Web Services x8aedz.6xlarge is a high-performance, memory-optimized instance running on the AWS Nitro hypervisor. Powered by an x86_64 AMD EPYC 9R05 processor clocked at 5.0 GHz, the instance supplies 24 dedicated physical cores without simultaneous multithreading (one thread per core). It integrates 768.0 GB of high-frequency 6 GHz DDR5 memory, yielding an extensive memory-to-core allocation of 32.0 GB per vCPU. Hardware vector instruction support includes AVX-512 extensions such as VNNI and BF16, complemented by standard cryptographic acceleration primitives.",
-    "Storage and networking subsystems are configured for data-heavy throughput, pairing a 1900 GB local NVMe SSD instance store with a baseline network bandwidth of 19 Gbps. In benchmark tests, the instance showcases top-tier uncached memory bandwidth, delivering 393.14 GB/sec read and 208.57 GB/sec write on 256 MB blocks. Computational benchmarks corroborate strong processing capabilities, producing a Geekbench single-core score of 3116.0 and a multi-core score of 28417.0, along with a top-tier stress-ng single-core rating.",
-    "The instance delivers specialized efficiency by providing large memory density and fast local NVMe storage without requiring GPU hardware. This hardware footprint is directly tuned for in-memory databases like Redis, massive relational database management systems, real-time analytics engines, and memory-bound CPU-based inference workloads."
+    "Amazon Web Services x8aedz.6xlarge is a high-performance memory-optimized instance powered by the Nitro hypervisor and AMD EPYC 9R05 processors. Running on the x86_64 architecture at speeds up to 5.0 GHz, the instance delivers 24 dedicated physical cores without simultaneous multithreading, providing 24 dedicated vCPUs. Cache allocation includes 48 KB of L1 data cache, 1.0 MB of L2 cache, and 32 MB of L3 cache per core, alongside extended instruction support for AVX, AVX-512, AVX-512 VNNI, and AVX-512 BF16. It is equipped with 768 GB of 6 GHz DDR5 memory, yielding an extensive 32 GB of RAM per vCPU, as well as 1,900 GB of NVMe SSD instance storage and 19 Gbps of baseline network bandwidth.",
+    "Benchmark results demonstrate top-tier execution across single-core compute and data-intensive tasks. In Geekbench testing, the instance achieved a single-core score of 3,116.0 and a multi-core score of 28,417.0, supported by a stress-ng single-core score of 4,219.08. Memory performance is highlighted by uncached 256MB block write speeds of 208.57 GB/sec and read speeds of 393.14 GB/sec, driving strong throughput in in-memory workloads such as Redis SET operations at 94.63 million operations per second. CPU-based machine learning performance is robust, attaining top-tier text generation rates across small, medium, and large 70B language models.",
+    "From a qualitative cost and infrastructure perspective, the x8aedz.6xlarge combines dedicated single-threaded cores with a high memory-to-vCPU ratio and high-speed local NVMe storage. While instances without GPU accelerators trade off raw deep-learning training capabilities, this configuration offers high resource density for workloads demanding low-latency memory access and consistent single-core speed. The absence of SMT ensures zero core contention, which benefits predictable real-time execution.",
+    "The x8aedz.6xlarge is well fitted for large in-memory databases, real-time analytics engines, intensive caching tiers, large-scale ETL processing, and CPU-based LLM inference tasks where extensive DDR5 capacity and fast local NVMe storage are critical requirements."
   ],
-  "description": "Amazon Web Services x8aedz.6xlarge is an x86_64 memory-optimized virtual machine operating on the Nitro hypervisor. It is equipped with 24 dedicated cores powered by an AMD EPYC 9R05 processor reaching 5.0 GHz clock speeds with a 1:1 thread-to-core configuration. Memory capacity is substantial, providing 768.0 GB of 6 GHz DDR5 RAM, which equals 32.0 GB per vCPU. Storage is addressed via an integrated 1900 GB NVMe SSD volume, supported by a 19 Gbps baseline network interface. In benchmark assessments, x8aedz.6xlarge demonstrates top-tier large-block memory read bandwidth of 393.14 GB/sec and strong multi-core computation, handling 94.63 million Redis SET operations per second. Lacking hardware accelerators like GPUs, it optimizes cost efficiency by concentrating strictly on high memory density, robust CPU performance, and fast local NVMe transit. The instance is suited for enterprise in-memory databases, large-scale ETL pipelines, and CPU-driven language model inference.",
-  "og_description": "Amazon Web Services x8aedz.6xlarge is a memory-optimized instance featuring 24 AMD EPYC cores, 768 GB of DDR5 memory, a 1900 GB NVMe SSD, and 19 Gbps baseline networking for intensive workloads.",
-  "meta_description": "Amazon Web Services x8aedz.6xlarge is a memory-optimized instance with 24 AMD EPYC cores, 768 GB DDR5 RAM, and a 1900 GB local NVMe SSD for databases.",
-  "tagline": "Dedicated AMD EPYC execution paired with massive DDR5 memory density and integrated NVMe storage for enterprise in-memory and database infrastructure.",
+  "description": "Amazon Web Services x8aedz.6xlarge is a memory-optimized instance featuring 24 dedicated cores powered by AMD EPYC 9R05 processors clocking up to 5.0 GHz on the Nitro hypervisor. Configured without multi-threading, each core operates as a dedicated vCPU backed by 768 GB of 6 GHz DDR5 memory, providing 32 GB of RAM per core. The instance includes 1,900 GB of local NVMe SSD storage and 19 Gbps of baseline networking bandwidth. In benchmark testing, it delivers top-tier single-core and multi-core Geekbench scores, alongside fast memory write bandwidth and high in-memory Redis processing rates exceeding 94 million operations per second. Hardware support for AVX-512 and high memory capacity also facilitate CPU-based LLM inference. It is suited for in-memory databases, large-scale caching, data analytics, and memory-intensive enterprise processing.",
+  "og_description": "Amazon Web Services x8aedz.6xlarge features 24 dedicated AMD EPYC 9R05 cores up to 5.0 GHz, 768 GB DDR5 RAM, 1,900 GB NVMe SSD storage, and top-tier memory bandwidth for data-intensive workloads.",
+  "meta_description": "Amazon Web Services x8aedz.6xlarge provides 24 dedicated AMD EPYC cores, 768 GB DDR5 RAM, and 1,900 GB NVMe SSD storage for memory-intensive workloads.",
+  "tagline": "High-frequency dedicated AMD EPYC cores combined with massive DDR5 memory capacity and fast local NVMe instance storage.",
   "bullet_points": [
-    "24 dedicated x86_64 cores via AMD EPYC 9R05 at up to 5.0 GHz with one thread per core",
-    "768.0 GB of high-speed 6 GHz DDR5 memory delivering 32.0 GB per vCPU",
-    "Direct-attached 1900 GB local NVMe SSD instance storage",
-    "19 Gbps baseline network bandwidth powered by the AWS Nitro hypervisor",
-    "High-throughput memory bandwidth exceeding 393 GB/sec on large read blocks",
-    "Engineered for in-memory databases, real-time data processing, and large-scale ETL"
+    "24 dedicated AMD EPYC 9R05 physical cores at up to 5.0 GHz without simultaneous multithreading",
+    "768 GB high-speed DDR5 memory (32 GB per dedicated core)",
+    "Bundled 1,900 GB local NVMe SSD storage",
+    "Hardware support for AVX-512, AVX-512 VNNI, and BF16 instruction sets",
+    "19 Gbps baseline network bandwidth via AWS Nitro hypervisor",
+    "Suited for large in-memory databases, real-time analytics, and CPU-based LLM inference"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }

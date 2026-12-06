@@ -1,25 +1,23 @@
 {
   "page": [
-    "Amazon Web Services m6gd.16xlarge is a general-purpose cloud instance powered by the 64-bit ARM architecture. Built upon the AWS Nitro System, it features an AWS Graviton Neoverse-N1 processor operating at 2.5 GHz. The instance delivers 64 dedicated physical cores without simultaneous multithreading (1 thread per core), coupled with 256.0 GB of system memory, maintaining a balanced 1:4 vCPU-to-RAM ratio of 4.0 GB per core. It is equipped with 3,800 GB of high-speed local NVMe SSD instance storage and delivers a baseline network throughput of 25 Gbps. No GPU accelerators are present on this machine.",
-    "Benchmark results demonstrate strong parallelized processing performance, reflecting the high physical core count. The instance achieves strong scores in stress-ng multi-core testing (97,021.02) and software compilation using Clang (43,260.0). High throughput caching is evidenced by strong small-block cached memory bandwidth (3,782.85 GB/sec) and exceptional Redis SET performance at 72.77 million operations per second. Conversely, single-thread performance exhibits limitations, shown by lower results in single-threaded gzip compression, bzip3 decompression, and Geekbench single-core testing (973.0). Large LLM inference also trends lower in text generation speeds due to CPU-based execution without specialized vector accelerators like AVX-512 or AMX.",
-    "From a cost-efficiency perspective, the Graviton Neoverse-N1 architecture provides high core density and efficient multi-threaded compute per resource unit compared to legacy x86 architectures. The bundled 3,800 GB NVMe local storage eliminates the latency and supplemental cost overheads associated with external block devices for transient data architectures.",
-    "The AWS m6gd.16xlarge is best suited for horizontally scaled multi-threaded applications, distributed in-memory databases such as Redis, large-scale CI/CD compilation pipelines, web application fleets, and workloads benefiting from high local NVMe scratch storage."
+    "Amazon Web Services m6gd.16xlarge is a general-purpose, 6th-generation cloud instance managed by the Nitro hypervisor. It is powered by an arm64 AWS Graviton Neoverse-N1 processor operating at 2.5 GHz, containing 64 dedicated physical cores and 64 vCPUs with a one-to-one thread-to-core architecture. The server is equipped with 256 GB of system RAM, providing 4 GB of memory per core, and includes 3800 GB of local NVMe SSD storage. Network baseline bandwidth is rated at 25 Gbps, with zero discrete GPUs installed.",
+    "Benchmark results show strong performance in heavily parallelized and multi-threaded environments. The instance scores in the top 25 percent for stress-ng multi-core execution, software compilation with Clang, and ray tracing. In-memory data structures also perform well, with Redis SET operations achieving 72.77 million operations per second. In contrast, single-thread capability is comparatively modest, with Geekbench single-core and single-threaded gzip and bzip3 compression registering in the lower percentiles. Large-model LLM text generation is similarly constrained by single-threaded execution speed.",
+    "The hardware configuration optimizes cost efficiency by combining high-density ARM cores with bundled high-capacity NVMe flash storage, avoiding additional costs for external high-throughput block storage. The m6gd.16xlarge is suitable for multi-threaded compilation pipelines, distributed caching layers, containerized microservice backends, and database workloads requiring high local read-write speeds."
   ],
-  "description": "Amazon Web Services m6gd.16xlarge is a general-purpose ARMv8 instance powered by a 64-core AWS Graviton Neoverse-N1 processor running at 2.5 GHz without hyperthreading. It features 256.0 GB of RAM (4.0 GB per core), 3,800 GB of attached local NVMe SSD storage, and 25 Gbps baseline networking, managed through the Nitro hypervisor. Benchmarks reveal strong multi-core scalability, high Clang compilation throughput, and exceptional Redis SET operations reaching 72.77 million ops/sec, contrasted with modest single-core execution speeds and low token generation rates during CPU-bound LLM tasks. Cost efficiency is driven by high physical core density and integrated local storage for high-IOPS demands. The instance is suited for multi-threaded compilation, in-memory caches, distributed databases, and high-throughput web serving requiring ephemeral NVMe storage.",
-  "og_description": "Amazon Web Services m6gd.16xlarge features 64 ARM Graviton cores, 256 GB RAM, 3,800 GB NVMe SSD storage, and 25 Gbps network bandwidth, suited for distributed databases and compilation pipelines.",
-  "meta_description": "Amazon Web Services m6gd.16xlarge provides 64 ARM Graviton cores, 256 GB RAM, 3,800 GB NVMe SSD, and 25 Gbps networking for general multi-threaded workloads.",
-  "tagline": "ARM Neoverse-N1 general-purpose instance delivering 64 dedicated cores, balanced memory, and high-capacity local NVMe SSD storage.",
+  "description": "Amazon Web Services m6gd.16xlarge is a general-purpose cloud instance powered by a 64-core ARM Neoverse-N1 processor clocked at 2.5 GHz. Built on the Nitro hypervisor, it features 256 GB of memory, 3800 GB of direct-attached NVMe SSD instance storage, and a baseline network bandwidth of 25 Gbps, with no GPU hardware. Synthetic and real-world benchmarks show upper-quartile execution in multi-core metrics, including Clang compilation and multi-threaded stress testing, alongside high Redis in-memory transaction rates of 72.77 million operations per second. However, single-core execution speeds in Geekbench and data compression benchmarks register in the lower quartile. The architecture presents an efficient balance of compute density and integrated high-speed local disk space, making it appropriate for concurrent microservices, build pipelines, caching tiers, and high-concurrency database deployments.",
+  "og_description": "Amazon Web Services m6gd.16xlarge features 64 ARM Graviton cores, 256 GB RAM, 3,800 GB NVMe SSD storage, and 25 Gbps networking, delivering strong multi-core throughput for concurrent databases and microservices.",
+  "meta_description": "Amazon Web Services m6gd.16xlarge provides 64 ARM64 Graviton cores, 256 GB RAM, 3,800 GB NVMe storage, and 25 Gbps networking for parallel workloads.",
+  "tagline": "A 64-core ARM general-purpose instance featuring 256 GB memory and 3,800 GB local NVMe storage for highly concurrent data-intensive workloads.",
   "bullet_points": [
-    "AWS Graviton Neoverse-N1 processor with 64 dedicated physical cores at 2.5 GHz",
-    "256.0 GB RAM providing a balanced 1:4 vCPU-to-memory ratio",
-    "3,800 GB local NVMe SSD instance storage",
-    "25 Gbps baseline network bandwidth running on AWS Nitro System",
-    "Exceptional multi-threaded compute, caching, and Redis throughput",
-    "Best suited for in-memory caches, software compilation, and scalable databases"
+    "64 dedicated ARM64 Neoverse-N1 physical cores operating at 2.5 GHz",
+    "256 GB system memory with 3,800 GB of high-speed local NVMe SSD storage",
+    "25 Gbps baseline network bandwidth powered by the Nitro hypervisor",
+    "Strong multi-threaded compute performance and Redis in-memory throughput",
+    "Weaker single-threaded execution and compression performance",
+    "Suited for distributed caching, build pipelines, and concurrent database tasks"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }

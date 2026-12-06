@@ -1,25 +1,24 @@
 {
   "page": [
-    "Amazon Web Services r8id.16xlarge is a memory-optimized instance powered by the AWS Nitro System and Intel Xeon 6975P-C processors. Operating on x86_64 architecture, it provides 64 dedicated vCPUs across 32 physical cores with multithreading enabled at clock speeds up to 3.9 GHz. The instance features a substantial 480 MB L3 cache alongside advanced hardware vector extensions, including AVX-512 and Intel AMX instructions for accelerated matrix computation. Memory capacity stands at 512 GB of high-speed 7 GHz DDR5, sustaining an 8 GB per-vCPU ratio.",
-    "Storage and networking subsystems are configured for high-throughput operational demands. The server incorporates 3,800 GB of direct-attached NVMe SSD instance storage, eliminating external volume latency for fast scratch space and local data caching. Network throughput is provisioned with a 30 Gbps baseline bandwidth. While the instance contains no discrete GPUs, CPU-based matrix acceleration supports direct mathematical operations.",
-    "Benchmark data reflects top-tier multi-core compute and memory capabilities. Geekbench multi-core performance places the instance in the top 10% with a score of 20,973.0, matched by top-decile Clang compilation speed and static web serving throughput of 108.46 GB/sec. Synthetic database benchmarks validate its caching profile, registering 112.39 million Redis SET operations per second and strong PassMark database throughput. Furthermore, small-model LLM prompt processing achieves top-tier results exceeding 4,000 tokens per second.",
-    "Given its resource density, r8id.16xlarge offers balanced qualitative cost efficiency for large-scale enterprise services that consolidate compute, extensive volatile memory, and local low-latency storage into a single node. Workloads best suited for this instance include distributed in-memory databases like Redis, high-concurrency real-time analytics, large caching tiers, Clang-heavy CI/CD build farms, and memory-bound ETL pipelines."
+    "Amazon Web Services r8id.16xlarge is a memory-optimized instance built on the Nitro hypervisor architecture, featuring high-density DDR5 memory and bundled direct-attached NVMe storage. The system is driven by a 3.9 GHz Intel Xeon 6975P-C processor with 32 physical cores delivering 64 dedicated vCPUs. It incorporates 480 MB of L3 cache alongside instruction support for AVX-512, AMX (int8 and tile), and advanced cryptography. The hardware configuration couples 512.0 GB of high-speed DDR5 RAM with 3,800 GB of local NVMe SSD storage and a baseline network throughput of 30 Gbps.",
+    "Benchmark results demonstrate strong computational and data processing capabilities across multiple stress suites. The instance achieves top-tier results in Geekbench multi-core execution (20,973.0), Clang compilation (59,296.0), and image processing (22,097.0), complemented by a strong PassMark CPU score of 82,667.75. Multi-core throughput is further reflected in stress-ng multi-core testing (69,197.03) and bzip3 decompression (440.02 GB/sec). Cached memory access reaches a robust 5,121.18 GB/sec, though uncached large-block reads (191.69 GB/sec) and writes (78.73 GB/sec) deliver mid-range performance.",
+    "In operational environments, the r8id.16xlarge provides high resource density for scale-up memory architectures. The 1:8 vCPU-to-memory ratio, supplemented by 3,800 GB of local high-speed NVMe storage, eliminates storage bottlenecks for high-throughput transactional tasks, achieving 112.39 million Redis SET operations per second and 28,597.34 in PassMark database operations. With integrated AMX accelerators, it processes small model prompt ingestion at top-tier rates exceeding 4,088 tokens per second without requiring discrete GPUs.",
+    "The primary architectural tradeoff centers on the non-persistent nature of local instance store volumes, requiring distributed replication or EBS backups to prevent data loss upon termination. The instance is suited for enterprise relational and in-memory databases, large-scale Redis caching tiers, Clang-heavy CI/CD compilation workloads, and CPU-based matrix-accelerated LLM inference pipelines."
   ],
-  "description": "Amazon Web Services r8id.16xlarge is a memory-optimized Nitro instance featuring 64 dedicated vCPUs from Intel Xeon 6975P-C processors operating at up to 3.9 GHz. Equipped with 512 GB of 7 GHz DDR5 memory and a 480 MB L3 cache, it delivers an 8 GB per-vCPU ratio suited for memory-intensive computations. Hardware acceleration includes AVX-512 and Intel AMX matrix extensions. Bundled local storage includes 3,800 GB of NVMe SSD instance space alongside 30 Gbps baseline network bandwidth. In benchmark testing, the instance achieves top-decile Geekbench multi-core scores, Clang compilation throughput, and static web serving speed, alongside 112.39 million Redis operations per second. Qualitative resource efficiency is high for consolidated workloads requiring high compute density, large RAM arrays, and local NVMe caching without external storage latency, making it well fitted for in-memory databases, real-time analytics, and enterprise data processing.",
-  "og_description": "Amazon Web Services r8id.16xlarge features 64 vCPUs, 512 GB DDR5 RAM, and 3,800 GB NVMe local storage, engineered for enterprise-grade in-memory databases and large-scale data analytics.",
-  "meta_description": "Amazon Web Services r8id.16xlarge delivers 64 Intel Xeon vCPUs, 512 GB DDR5 RAM, 3,800 GB NVMe local storage, and 30 Gbps baseline network bandwidth.",
-  "tagline": "High-density DDR5 memory and local NVMe storage combined with Intel Xeon processing for demanding in-memory enterprise workloads.",
+  "description": "Amazon Web Services r8id.16xlarge is a memory-optimized instance featuring 64 dedicated vCPUs across 32 physical cores via an Intel Xeon 6975P-C processor clocked at 3.9 GHz, backed by 480 MB of L3 cache. It provides 512.0 GB of DDR5 memory, 3,800 GB of bundled local NVMe SSD storage, and 30 Gbps baseline networking on the Nitro hypervisor. The instance shows top-tier multi-core computing in Geekbench suites, strong PassMark database operations (28,597.34), and reaches 112.39 million Redis SET operations per second. While uncached large-block memory bandwidth is average, hardware support for AMX and AVX-512 yields top-tier small-model LLM prompt processing. It is engineered for large in-memory databases, caching layers, high-volume transactional workloads, and code compilation pipelines.",
+  "og_description": "Amazon Web Services r8id.16xlarge is a memory-optimized instance featuring 64 vCPUs on an Intel Xeon 6975P-C processor, 512 GB DDR5 RAM, 3,800 GB local NVMe SSD, and 30 Gbps networking.",
+  "meta_description": "Amazon Web Services r8id.16xlarge features 64 vCPUs, 512 GB DDR5 RAM, 3,800 GB NVMe SSD storage, and 30 Gbps networking for memory-intensive workloads.",
+  "tagline": "DDR5 memory-optimized architecture combining 64 dedicated vCPUs with 3.8 TB of integrated high-speed local NVMe storage.",
   "bullet_points": [
-    "64 dedicated vCPUs powered by Intel Xeon 6975P-C at up to 3.9 GHz",
-    "512 GB high-frequency 7 GHz DDR5 memory with 480 MB L3 cache",
-    "Bundled 3,800 GB local NVMe SSD storage and 30 Gbps network bandwidth",
-    "Intel AMX and AVX-512 extensions for CPU-based matrix acceleration",
-    "Top-tier benchmark performance in Clang compilation and multi-core processing",
-    "Fit for in-memory databases, Redis clusters, analytics, and heavy build pipelines"
+    "Intel Xeon 6975P-C processor with 64 dedicated vCPUs at 3.9 GHz",
+    "512.0 GB high-bandwidth DDR5 memory with 480 MB L3 cache",
+    "3,800 GB attached local NVMe SSD instance storage",
+    "Hardware-accelerated AMX and AVX-512 instruction set support",
+    "30 Gbps baseline network bandwidth on the AWS Nitro hypervisor",
+    "Suited for large in-memory databases, Redis caches, and compilation"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }

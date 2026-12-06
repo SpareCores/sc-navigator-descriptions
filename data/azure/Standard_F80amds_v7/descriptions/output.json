@@ -1,23 +1,24 @@
 {
   "page": [
-    "Microsoft Azure F80amds_v7 is an x86_64 server instance engineered for compute-heavy and memory-intensive enterprise tasks. Powered by an AMD EPYC 9V45 processor operating at up to 4.5 GHz, the instance delivers 80 dedicated physical cores with a 1:1 vCPU-to-thread allocation. The memory subsystem is configured with 640.0 GB of RAM, establishing an 8.0 GB per core ratio. Storage provisions include 9448 GB of local NVMe SSD space configured under Microsoft Hyper-V virtualization, with capabilities for premium remote disk attachment. Hardware acceleration features include vector instruction sets such as AVX-512, AVX-512 VNNI, and AVX-512 BF16, alongside specialized cryptographic primitives.",
-    "Benchmark outcomes demonstrate top-tier execution across high-concurrency and throughput-dependent metrics. The server achieves a stress-ng multi-core score of 289,014.91 and a PassMark CPU score of 128,998.38, ranking in the top 10 percent of evaluated instances. Uncached large-block memory read bandwidth reaches 467.51 GB/sec, while write operations maintain 209.76 GB/sec. Application testing demonstrates 196.41 million Redis SET operations per second and static web throughput of 109.14 GB/sec. Data processing tests show rapid multi-threaded bzip3 decompression at 1067.64 GB/sec, alongside strong LLM text inference throughput on small and mid-sized quantized models.",
-    "The dense hardware configuration provides strong resource consolidation, balancing raw arithmetic processing against a high RAM allocation per core and expansive direct-attached NVMe storage. Because the instance relies entirely on CPU execution without dedicated GPU accelerators, high-density machine learning tasks are limited to CPU-bound inference. The server profile fits large in-memory databases, high-volume caching nodes, intensive batch data transformation, and concurrent enterprise application serving."
+    "Microsoft Azure F80amds_v7 is an x86_64 server instance powered by an AMD EPYC 9V45 processor clocked at 4.5 GHz. The configuration provides 80 dedicated physical cores without simultaneous multithreading, matching 80 vCPUs, alongside 640.0 GB of system memory, which establishes an 8.0 GB per-core allocation. Integrated local storage comprises 9448 GB of high-speed NVMe SSD capacity. Hardware acceleration via discrete GPUs is not present. The underlying CPU supports AVX-512 vector extensions, including VNNI and BF16 implementations, alongside hardware encryption via AES, VAES, and SHA extensions.",
+    "Benchmark results show top-tier execution across both single-threaded and parallel computing tasks, with stress-ng recording 3,787.88 single-core and 289,014.91 multi-core scores. Raw memory throughput is similarly high, reaching 14,103.83 GB/sec in cached small-block reads and 467.51 GB/sec in large-block uncached transfers. Computational compression capabilities are notable, delivering 1,067.64 GB/sec under multi-threaded bzip3 workloads. In-memory data manipulation reflects these data rates, achieving 196.41 million operations per second on Redis SET operations and top-tier PassMark database scores.",
+    "Given the dedicated execution cores, substantial 1:8 core-to-memory ratio, and expansive integrated NVMe volume, the instance delivers high compute and data density without requiring external storage attachments for high-throughput I/O. Tradeoffs include the omission of dedicated GPU accelerators and complimentary public IPv4 addressing. The F80amds_v7 is technically well configured for memory-intensive analytics, large in-memory caching layers, high-throughput relational databases, and multi-threaded compilation or data compression pipelines."
   ],
-  "description": "Microsoft Azure F80amds_v7 is an x86_64 server tailored for compute and memory-intensive applications. It is powered by an AMD EPYC 9V45 processor delivering 80 dedicated physical cores at clock speeds up to 4.5 GHz, paired with 640.0 GB of RAM for an 8.0 GB per core density. Local persistence is supplied via a bundled 9448 GB NVMe SSD array. Benchmark evaluations show top-decile execution across stress-ng compute, PassMark encryption, and memory throughput, with large-block memory reads sustaining 467.51 GB/sec and Redis operations reaching 196.41 million operations per second. While lacking GPU hardware, the platform provides strong throughput per compute unit and high local I/O capacity, suiting it for in-memory databases, high-throughput caching, large-scale ETL pipelines, and demanding web serving.",
-  "og_description": "Microsoft Azure F80amds_v7 is an 80-core AMD EPYC 9V45 server offering 640 GB RAM and 9448 GB of local NVMe SSD storage, engineered for high-throughput database and compute-heavy workloads.",
-  "meta_description": "Microsoft Azure F80amds_v7 features 80 dedicated AMD EPYC cores, 640 GB RAM, and 9448 GB NVMe storage for memory-intensive computing.",
-  "tagline": "An 80-core AMD EPYC enterprise platform delivering dedicated single-threaded cores, 640 GB memory, and high-capacity local NVMe storage.",
+  "description": "Microsoft Azure F80amds_v7 is an x86_64 instance driven by an 80-core AMD EPYC 9V45 processor operating at 4.5 GHz, paired with 640.0 GB of memory and 9448 GB of NVMe SSD local storage. Delivering dedicated single-threaded execution per core and AVX-512 instruction support, the platform demonstrates top-tier computational benchmarks in stress-ng tests and multithreaded bzip3 compression at 1,067.64 GB/sec. Memory subsystem bandwidth reaches 467.51 GB/sec on large uncached reads, backing in-memory transactional rates of 196.41 million Redis SET operations per second. While unassisted by dedicated GPUs, its high memory density of 8.0 GB per core coupled with massive local NVMe throughput establishes a balanced environment for memory-heavy transactional databases, in-memory caching clusters, large-scale ETL processing, and parallel compilation tasks.",
+  "og_description": "Microsoft Azure F80amds_v7 features 80 AMD EPYC 9V45 cores at 4.5 GHz, 640 GB RAM, and 9448 GB NVMe SSD storage, delivering top-tier compute and memory throughput for data-intensive workloads.",
+  "meta_description": "Microsoft Azure F80amds_v7 provides 80 AMD EPYC cores, 640 GB RAM, and 9448 GB NVMe SSD storage for memory-intensive compute and database workloads.",
+  "tagline": "Dedicated AMD EPYC compute with eight gigabytes per core, expansive local NVMe storage, and top-tier memory bandwidth for data workloads.",
   "bullet_points": [
-    "80 dedicated physical cores running on AMD EPYC 9V45 at up to 4.5 GHz",
-    "640.0 GB of system memory providing an 8.0 GB per core allocation",
-    "9448 GB integrated local NVMe SSD storage array",
-    "Hardware support for AVX-512, VNNI, BF16, and hardware-accelerated encryption",
-    "Suited for large-scale in-memory databases, Redis caching, and heavy ETL pipelines"
+    "AMD EPYC 9V45 processor with 80 dedicated physical cores clocked at up to 4.5 GHz",
+    "640.0 GB memory providing an 8.0 GB per-core allocation",
+    "9448 GB local NVMe SSD storage integrated directly on the instance",
+    "196.41 million operations per second achieved in Redis SET benchmarks",
+    "AVX-512 vector support including VNNI and BF16 execution units",
+    "Well configured for in-memory databases, large data caching, and parallel ETL pipelines"
   ],
   "categories": [
-    "Compute Optimized",
     "Memory Optimized",
-    "Storage & Database"
+    "Storage & Database",
+    "Compute Optimized"
   ]
 }
