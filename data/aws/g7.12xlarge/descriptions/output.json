@@ -1,24 +1,25 @@
 {
   "page": [
-    "Amazon Web Services g7.12xlarge is an accelerated computing instance operating on the AWS Nitro System hypervisor. The compute foundation consists of a dedicated 48-core Intel x86_64 processor operating at 3.9 GHz with a single thread per core, resulting in 48 dedicated vCPUs. System memory provides 192.0 GB of RAM, yielding an exact ratio of 4.0 GB per physical core.",
-    "Hardware acceleration is supplied by two NVIDIA Blackwell RTX PRO 4500 graphics processing units delivering a total of 64 GB of VRAM. High-speed local scratch capacity is integrated via a 1900 GB NVMe solid-state drive, paired with a baseline network bandwidth of 175 Gbps. No complimentary public IPv4 addresses are included.",
-    "The balance of 48 dedicated physical cores, dual modern GPUs, large local NVMe storage, and 175 Gbps networking targets resource-dense operations without core contention. Suitable workloads include workstation virtualization, 3D graphics rendering, video transcode pipelines, GPU-accelerated simulation, and machine learning inference tasks requiring high memory bandwidth and local disk caching."
+    "Amazon Web Services g7.12xlarge is an accelerated computing instance hosted on the Nitro Hypervisor, engineered for graphics-intensive and deep learning applications. It is powered by a dedicated 48-core, 48-thread Intel Xeon 6975P-C processor clocked at 3.9 GHz, featuring 480 MB of L3 cache alongside support for AMX and AVX-512 instruction sets. Memory is provisioned at 192 GB of high-frequency DDR5 across a 1:4 vCPU-to-RAM ratio, while graphics and parallel tensor workloads are driven by two NVIDIA Blackwell RTX PRO 4500 GPUs providing 64 GB of combined VRAM.",
+    "Data delivery and I/O infrastructure are integrated directly into the host, pairing a baseline network bandwidth of 175 Gbps with 1900 GB of local NVMe SSD storage. Benchmark telemetry reveals top-tier performance across memory and accelerator subsystems. Large-block memory reads achieve 418.47 GB/sec and writes reach 194.6 GB/sec, placing memory throughput in the top 10 percent of evaluated instances. Multi-core compute yields strong results, registering 101,824.29 on stress-ng and 633.57 GB/sec on multi-threaded bzip3 decompression.",
+    "Hardware-accelerated LLM performance exhibits high throughput across model sizes. Prompt processing rates reach 13,137.86 tokens/sec on small 135M models, 4,942.84 tokens/sec on medium 7B models, and 643.83 tokens/sec on large 70B models, consistently scoring in the top decile. In-memory datastores and static serving benchmarks further reflect this architecture, sustaining 125.57 million Redis SET operations per second and 145.39 GB/sec in static web throughput.",
+    "From an efficiency perspective, the g7.12xlarge provides high compute and accelerator density without relying on virtualization oversubscription. The inclusion of dedicated physical cores, high-bandwidth local NVMe storage, and dual modern GPUs balances computational density against infrastructural overhead. This configuration is particularly suited for medium-to-large LLM inference, real-time graphics rendering pipelines, high-concurrency database deployments, and heavy data processing pipelines."
   ],
-  "description": "Amazon Web Services g7.12xlarge is an accelerated computing instance deployed on the AWS Nitro hypervisor. It is powered by a 48-core Intel x86_64 CPU running at 3.9 GHz with single-threaded dedicated core allocation, accompanied by 192.0 GB of system memory at 4.0 GB per core. Acceleration is provided by two bundled NVIDIA Blackwell RTX PRO 4500 GPUs containing a combined 64 GB of VRAM. The instance includes 1900 GB of direct-attached NVMe SSD storage and supports a baseline network throughput of 175 Gbps, without complimentary public IPv4 addressing. The balance of 48 unthreaded physical cores, dual GPUs, fast local solid-state storage, and elevated network throughput renders the g7.12xlarge suitable for graphics-intensive rendering, workstation virtualization, simulation analysis, and distributed machine learning inference workloads.",
-  "og_description": "Amazon Web Services g7.12xlarge features 48 dedicated Intel x86_64 cores at 3.9 GHz, two NVIDIA Blackwell RTX PRO 4500 GPUs with 64 GB VRAM, 192 GB RAM, 1900 GB NVMe SSD storage, and 175 Gbps network bandwidth.",
-  "meta_description": "Amazon Web Services g7.12xlarge features 48 dedicated Intel cores at 3.9 GHz, dual NVIDIA RTX PRO 4500 GPUs, 192 GB RAM, and 1900 GB NVMe SSD storage.",
-  "tagline": "Dual NVIDIA Blackwell GPUs, dedicated 48-core Intel processing, 1900 GB NVMe storage, and high-throughput networking for accelerated compute workloads.",
+  "description": "Amazon Web Services g7.12xlarge is an accelerated computing instance powered by a 48-core Intel Xeon 6975P-C processor running at 3.9 GHz, coupled with 192 GB of DDR5 memory and two NVIDIA Blackwell RTX PRO 4500 GPUs offering 64 GB of total VRAM. Designed on the AWS Nitro Hypervisor, the platform incorporates 1900 GB of local NVMe SSD storage and 175 Gbps baseline network bandwidth. Synthetic tests demonstrate top-tier memory bandwidth reaching 418.47 GB/sec on large uncached reads and 194.6 GB/sec on writes, alongside 101,824.29 on multi-core stress-ng benchmarks. GPU acceleration delivers top-decile token throughput across small, medium, and 70B LLM inference tests. It provides balanced hardware density and low latency for GPU-accelerated AI inference, rendering workloads, and high-throughput data processing.",
+  "og_description": "Amazon Web Services g7.12xlarge features 48 dedicated Intel Xeon cores, 192 GB DDR5 RAM, dual NVIDIA Blackwell RTX PRO 4500 GPUs with 64 GB VRAM, 1900 GB NVMe SSD, and 175 Gbps networking.",
+  "meta_description": "Amazon Web Services g7.12xlarge features 48 Intel Xeon cores, 192 GB DDR5 RAM, 2 NVIDIA RTX PRO 4500 GPUs, 1900 GB NVMe, and 175 Gbps network bandwidth.",
+  "tagline": "Dual NVIDIA Blackwell GPUs, 48 dedicated Intel Xeon cores, and high-throughput DDR5 memory for demanding graphics and AI inference workloads.",
   "bullet_points": [
-    "48 dedicated Intel x86_64 physical cores operating at 3.9 GHz without multi-threading",
-    "Dual NVIDIA Blackwell RTX PRO 4500 GPUs providing 64 GB combined VRAM",
-    "192.0 GB system memory providing 4.0 GB per dedicated physical core",
-    "Bundled 1900 GB local NVMe SSD storage for high-speed scratch data",
-    "Baseline network throughput of 175 Gbps managed by the Nitro hypervisor",
-    "Targeted at graphics rendering, workstation streaming, and GPU-driven inference"
+    "Two NVIDIA Blackwell RTX PRO 4500 GPUs with 64 GB combined VRAM",
+    "48 dedicated Intel Xeon 6975P-C cores operating at 3.9 GHz with 480 MB L3 cache",
+    "192 GB DDR5 memory delivering up to 418.47 GB/sec read bandwidth",
+    "Bundled 1900 GB local NVMe SSD storage",
+    "High-speed 175 Gbps baseline networking throughput",
+    "Optimized for LLM inference, 3D rendering, and parallel data processing"
   ],
   "categories": [
     "GPU Accelerated",
-    "General Purpose",
+    "Compute Optimized",
     "Storage & Database"
   ]
 }

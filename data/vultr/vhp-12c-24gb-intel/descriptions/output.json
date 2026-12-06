@@ -1,23 +1,22 @@
 {
   "page": [
-    "Vultr vhp-12c-24gb-intel is a virtual instance within the High Performance family, provisioned via KVM virtualization. The instance supplies 12 shared vCPUs mapped across 6 physical cores of an Intel Xeon x86_64 processor clocked at 2.0 GHz, supporting two threads per core. Memory capacity is set at 24.0 GB of RAM, yielding a 1:2 memory-to-vCPU ratio of 2.0 GB per vCPU. Attached local storage includes a 500 GB NVMe SSD, and networking includes one complimentary public IPv4 address. The CPU architecture exposes instruction extensions including AVX, AVX-512F, AVX-512 VNNI, and AES.",
-    "Benchmark outcomes show distinct throughput behavior across single-threaded and multi-threaded evaluations. Single-core performance falls in the lower quartile, reflected by a Geekbench single-core score of 1036.0 and a stress-ng single-core result of 1418.58, influenced by the 2.0 GHz clock rate. Conversely, concurrent multi-threaded execution lands in the median tier, demonstrated by a Geekbench multi-core score of 6632.0 and a PassMark CPU mark of 17934.88. Uncached memory bandwidth reaches 87.74 GB/sec for reads and 47.62 GB/sec for writes. In application benchmarks, the instance achieves 18.53 million operations per second in Redis SET tests and 11.99 GB/sec in static web serving throughput.",
-    "Resource allocation indicates a compute-slanted ratio with dense local NVMe storage. Because the vCPUs rely on shared host allocation, peak workloads may experience multi-tenant contention compared to dedicated-core profiles. Hardware acceleration is absent, limiting efficiency for larger machine learning models; 7B parameter LLM inference generates only 7.43 tokens per second. The instance suits distributed web serving, software build pipelines, mid-sized caching layers, and background data batch processing."
+    "Vultr vhp-12c-24gb-intel is an x86_64 virtual instance within the High Performance family, deployed via the KVM hypervisor. The instance features 12 shared virtual CPUs mapped to 6 physical cores of an Intel Xeon processor running at 2.0 GHz, supporting two threads per core. System memory is configured at 24.0 GB of RAM, establishing a 2.0 GB per vCPU allocation. Local persistent storage is bundled via a 500 GB NVMe SSD, and connectivity includes one complimentary public IPv4 address. No discrete GPUs are provisioned on this configuration.",
+    "The Intel Xeon CPU supports extended instruction sets including AVX, AVX-512, and AES. Benchmark evaluations demonstrate mid-range capability across multi-core workloads, recording a PassMark CPU score of 17934.88, a multi-core Geekbench score of 6632.0, and 13569.0 in Clang compilation. In contrast, single-core execution is constrained by the 2.0 GHz base clock speed, reflected in lower-quartile Geekbench single-core (1036.0) and stress-ng single-core (1418.58) results. Memory throughput reaches 87.74 GB/sec for uncached read operations and 47.62 GB/sec for uncached writes, facilitating 18.53 million Redis set operations per second.",
+    "Given the shared CPU allocation and moderate single-thread ratings, this instance exhibits tradeoffs in latency-sensitive single-threaded tasks and medium-to-large language model inference, where 7B parameter text generation processes at 7.43 tokens per second. The 1:2 memory-to-vCPU ratio paired with fast local NVMe storage offers effective resource density for parallel compilation, static web serving at 11.99 GB/sec, microservices, and general database operations."
   ],
-  "description": "Vultr vhp-12c-24gb-intel is a KVM-based virtual machine configured with 12 shared vCPUs derived from a 6-core Intel Xeon processor running at 2.0 GHz. The hardware profile provides 24.0 GB of system RAM alongside a bundled 500 GB NVMe SSD and one public IPv4 address. Benchmark data exhibits modest single-thread metrics, including a Geekbench single-core score of 1036.0, offset by balanced multi-threaded execution as seen in a Geekbench multi-core rating of 6632.0 and PassMark CPU score of 17934.88. The 1:2 memory-to-core ratio and local NVMe storage deliver solid capabilities for parallel tasks, yielding 18.53 million operations per second in Redis SET evaluations and 11.99 GB/sec in static web transfer. The instance is suited for multi-threaded build jobs, web application serving, batch processing, and caching tiers.",
-  "og_description": "Vultr vhp-12c-24gb-intel provides 12 shared Intel Xeon vCPUs, 24 GB RAM, and a 500 GB NVMe SSD on KVM, delivering balanced multi-core throughput for web tiers and parallel compute tasks.",
-  "meta_description": "Vultr vhp-12c-24gb-intel features 12 shared Intel Xeon vCPUs, 24 GB RAM, and a 500 GB NVMe SSD, balanced for parallel compute and caching workloads.",
-  "tagline": "A multi-core virtual server featuring twelve shared vCPUs, fast NVMe local storage, and twenty-four gigabytes of memory for parallelized applications.",
+  "description": "Vultr vhp-12c-24gb-intel is a KVM-based virtual server configured with 12 shared vCPUs derived from 6 physical Intel Xeon cores at 2.0 GHz. The system includes 24.0 GB of RAM, a 500 GB local NVMe SSD, and 1 complimentary public IPv4 address, without discrete GPU hardware. Hardware benchmarks show steady multi-threaded capacity, supported by AVX-512 extensions, yielding a PassMark CPU score of 17934.88 and strong Clang software compilation marks. Single-core processing rates fall into lower percentiles due to conservative core clocks, limiting its utility for single-thread bound routines or large language model processing. With a 1:2 memory-to-vCPU ratio and high-throughput local storage, the instance is well matched for parallel build pipelines, static web traffic handling, container hosting, and mid-tier database management.",
+  "og_description": "Vultr vhp-12c-24gb-intel is a compute-focused instance featuring 12 shared Intel Xeon vCPUs, 24 GB of RAM, and 500 GB NVMe storage, suited for multi-threaded compilation and general web serving.",
+  "meta_description": "Vultr vhp-12c-24gb-intel provides 12 shared vCPUs, 24 GB RAM, and a 500 GB NVMe SSD on Intel Xeon hardware for multi-threaded compute and web workloads.",
+  "tagline": "A 12-vCPU Intel Xeon virtual server delivering 24 GB RAM, 500 GB local NVMe storage, and balanced multi-core throughput for parallel workloads.",
   "bullet_points": [
-    "Intel Xeon architecture with 12 shared vCPUs across 6 physical cores at 2.0 GHz",
-    "24.0 GB system memory paired with a fast 500 GB local NVMe SSD",
-    "AVX-512 vector instruction support and AES hardware acceleration",
-    "Balanced multi-core output reaching 17,934 PassMark CPU points",
-    "Suited for web serving, caching tiers, compilation tasks, and batch processing"
+    "12 shared vCPUs powered by 6 physical Intel Xeon cores at 2.0 GHz",
+    "24.0 GB system RAM providing a compute-oriented 1:2 memory-to-core ratio",
+    "Bundled 500 GB local NVMe SSD for low-latency disk operations",
+    "AVX-512 instruction support for vectorized multi-core processing",
+    "Recommended for software compilation, web serving, and database management"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database",
-    "Burstable & Budget"
+    "Storage & Database"
   ]
 }

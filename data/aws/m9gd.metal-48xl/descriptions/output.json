@@ -1,25 +1,23 @@
 {
   "page": [
-    "Amazon Web Services m9gd.metal-48xl is a bare-metal general-purpose server powered by ARMv9 AWS Graviton processors with Neoverse-V3 cores. Operating without a hypervisor layer, the server provides direct hardware access to 192 dedicated physical cores clocked at 3.3 GHz, running one thread per core across an arm64 architecture. Memory provisioning comprises 768.0 GB of DDR5 RAM, matching a standard 1:4 vCPU-to-memory ratio at 4.0 GB per core. The host also bundles 11,400 GB of high-speed local NVMe SSD instance storage alongside 100 Gbps of baseline network bandwidth.",
-    "Benchmark measurements highlight exceptional multi-threaded scale and memory subsystem performance. Multi-core testing shows top-tier outcomes, including a stress-ng score of 380,524.27 and a multi-threaded bzip3 decompression throughput of 1,953.03 GB/sec. Large-block uncached memory read bandwidth registers at 725.79 GB/sec with write throughput reaching 330.7 GB/sec. Database and caching workloads excel, demonstrated by 520.51 million operations per second in Redis SET operations and a top-tier PassMark database operations metric of 62,496.61.",
-    "Hardware tradeoffs emerge primarily between parallel scaling and single-core throughput. Single-core stress-ng performance falls into the middle 50% tier at 2,013.79, indicating that compute density and throughput outmatch raw per-core frequency limits. While small-model LLM prompt processing achieves top-tier rates of 3,957.91 tokens/sec, sequential text generation on the same model is limited to 27.04 tokens/sec, illustrating the architectural constraints of running auto-regressive generation without dedicated GPU acceleration. Cryptographic hardware acceleration is present via AES extensions.",
-    "From a cost-efficiency perspective, the high physical core density, unvirtualized access, DDR5 memory bandwidth, and 11.4 TB of integrated NVMe storage deliver strong operational efficiency for I/O-heavy distributed services. The m9gd.metal-48xl is particularly matched for high-throughput in-memory data grids, large-scale Redis deployments, static web serving clusters, distributed database nodes requiring low-latency storage, and massively parallel containerized microservices."
+    "Amazon Web Services m9gd.metal-48xl is a bare-metal general-purpose server powered by the ARMv9 architecture. The system features 192 physical cores and 192 dedicated vCPUs based on AWS Neoverse-V3 processors running at 3.3 GHz. Memory capacity reaches 768 GB of DDR5 RAM, maintaining a balanced 4 GB per core allocation. The hardware platform includes 11,400 GB of local NVMe SSD instance storage and offers 100 Gbps baseline network bandwidth, operating without hypervisor overhead or GPU accelerators.",
+    "Benchmark results show exceptional parallel computing and memory performance. The server achieves top-tier results in stress-ng multi-core testing, multi-threaded bzip3 decompression, and PassMark database operations, along with Redis write performance reaching 520.51 million operations per second. Memory bandwidth is equally high, reaching 725.79 GB/s on large-block read operations. However, single-core CPU throughput registers in the middle tier, and autoregressive text generation for language models remains slow due to the absence of dedicated matrix acceleration hardware.",
+    "From a cost-efficiency perspective, the high density of 192 physical cores paired with 11.4 TB of high-speed local NVMe storage delivers high throughput per node for compute-intensive and I/O-heavy workloads. This configuration is suitable for distributed databases, in-memory caching platforms, massive multi-threaded data transformation, static web delivery, and continuous integration pipelines."
   ],
-  "description": "Amazon Web Services m9gd.metal-48xl is a bare-metal general-purpose server utilizing the arm64 ARMv9 Neoverse-V3 architecture. It delivers 192 dedicated physical cores at 3.3 GHz with 1 thread per core, backed by 768.0 GB of DDR5 RAM (4.0 GB per core). The configuration includes 11,400 GB of local NVMe SSD instance storage and 100 Gbps baseline network bandwidth without discrete GPUs. Benchmark results place multi-core compute, uncached memory bandwidth (725.79 GB/sec read), and Redis SET operations (520.51 million ops/sec) in the top 10% tier, contrasting with moderate single-thread compute. The dense core count, high-bandwidth memory, and integrated high-capacity NVMe make it suited for large-scale caching layers, distributed databases, high-throughput static web serving, and parallel containerized workloads.",
-  "og_description": "Amazon Web Services m9gd.metal-48xl is a bare-metal arm64 server with 192 dedicated Neoverse-V3 cores, 768 GB DDR5 RAM, 11.4 TB local NVMe SSD storage, and 100 Gbps network bandwidth.",
-  "meta_description": "Amazon Web Services m9gd.metal-48xl features 192 dedicated arm64 cores, 768 GB DDR5 RAM, 11.4 TB local NVMe storage, and 100 Gbps networking.",
-  "tagline": "Bare-metal 192-core Graviton ARMv9 platform with 768 GB DDR5 RAM, 11.4 TB NVMe storage, and 100 Gbps networking.",
+  "description": "Amazon Web Services m9gd.metal-48xl is a bare-metal general-purpose server driven by 192 dedicated AWS Neoverse-V3 ARMv9 physical cores clocked at 3.3 GHz. It is equipped with 768 GB of DDR5 memory, bundled with 11,400 GB of local NVMe SSD storage, and connects via 100 Gbps baseline networking. Operating without a hypervisor, it demonstrates top-tier multi-core computing capability, extreme memory bandwidth, and high database transaction throughput, as evidenced by top-decile Redis SET and multi-threaded decompression benchmark metrics. Tradeoffs include modest single-core throughput and limited autoregressive language model text generation due to the absence of discrete GPUs. The balanced 4 GB per core ratio and extensive NVMe capacity make the server well matched for high-throughput distributed databases, caching clusters, large-scale data engineering, and parallelized compilation tasks.",
+  "og_description": "Amazon Web Services m9gd.metal-48xl is a bare-metal ARMv9 server with 192 Neoverse-V3 cores, 768 GB DDR5 RAM, 11,400 GB local NVMe storage, and 100 Gbps networking for demanding I/O and database workloads.",
+  "meta_description": "Amazon Web Services m9gd.metal-48xl is a bare-metal server with 192 ARMv9 cores, 768 GB DDR5 memory, and 11.4 TB local NVMe storage for data-heavy workloads.",
+  "tagline": "Bare-metal 192-core ARMv9 computing combined with 768 GB DDR5 memory and 11.4 TB of bundled high-speed NVMe storage.",
   "bullet_points": [
-    "Bare-metal 192 physical core ARMv9 Neoverse-V3 processor at 3.3 GHz",
-    "768.0 GB DDR5 system memory (4.0 GB per core ratio)",
-    "Bundled 11,400 GB local NVMe SSD instance storage",
-    "100 Gbps baseline network bandwidth interface",
-    "Top-tier Redis SET operations throughput exceeding 520M ops/sec",
-    "Well-suited for large in-memory caches, distributed databases, and dense container fleets"
+    "192 dedicated physical cores on AWS ARMv9 Neoverse-V3 at 3.3 GHz",
+    "768 GB DDR5 memory providing a balanced 4 GB per core ratio",
+    "11,400 GB integrated local NVMe SSD instance storage",
+    "100 Gbps baseline network bandwidth without hypervisor overhead",
+    "Top-tier multi-threaded processing, database operations, and memory bandwidth",
+    "Well configured for in-memory databases, large caching layers, and parallel data workloads"
   ],
   "categories": [
     "General Purpose",
-    "Storage & Database",
-    "Compute Optimized"
+    "Storage & Database"
   ]
 }
