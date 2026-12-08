@@ -1,23 +1,23 @@
 {
   "page": [
-    "Alibaba Cloud ecs.gn6v-c8g1.8xlarge is a GPU-accelerated compute instance powered by the KVM hypervisor. The system is provisioned with 32 vCPUs derived from 16 physical cores across an Intel Xeon 8163 processor running at 2.5 GHz on the x86_64 architecture. Memory is sized at 128.0 GB, delivering 4.0 GB of RAM per vCPU. Hardware acceleration is provided by four NVIDIA Volta V100 GPUs offering a combined total of 64 GB VRAM (16 GB per GPU). The instance lacks bundled local storage and includes a baseline network throughput of 10 Gbps, with zero complimentary public IPv4 addresses assigned.",
-    "Benchmark results demonstrate strong multi-threaded capability tempered by modest single-threaded throughput. Single-core tests like stress-ng (1103.89) fall into the lower quartile, and single-threaded gzip compression (19.1 GB/sec) ranks in the bottom tier. However, multi-core execution shows balanced scaling, with multi-core stress-ng reaching 23575.63 and PassMark CPU scoring 21092.78. Memory bandwidth sustains 118.4 GB/sec for uncached 256 MB reads and 57.05 GB/sec for writes, backing steady database throughput of 8321.33 operations and 22.1 million Redis SET operations per second.",
-    "Cost efficiency is centered around the density of its four Volta GPUs rather than raw host CPU metrics. Because standard AVX extensions are not exposed and single-core frequency is modest, the host CPU acts primarily as a feeder for the GPU accelerators. Workloads relying strictly on CPU operations will encounter efficiency bottlenecks, and persistent storage must be attached over the network.",
-    "This instance profile is best suited for GPU-bound machine learning training, multi-GPU distributed deep learning inference, high-performance computing simulations, and video transcoding pipelines that leverage dedicated CUDA and Tensor core hardware."
+    "Alibaba Cloud ecs.gn6v-c8g1.8xlarge is a GPU-accelerated compute instance powered by the KVM hypervisor. The host configuration pairs 32 dedicated vCPUs across 16 physical cores on an Intel Xeon 8163 processor clocked at 2.5 GHz with 128 GB of system memory, yielding a standard 1:4 vCPU-to-RAM ratio of 4.0 GB per vCPU. Hardware acceleration is provided by four bundled NVIDIA Volta V100 GPUs delivering a collective 64 GB of VRAM. Baseline networking throughput is provisioned at 10 Gbps, while local disk storage is absent, requiring instances to rely on networked block storage volumes.",
+    "Benchmark results demonstrate mid-tier multithreaded capacity alongside modest single-core throughput. The host achieves a multi-core stress-ng metric of 23,575.63 and a PassMark CPU score of 21,092.78, both placing within the median 50% band. In contrast, single-thread stress-ng scores (1,103.89) and compression tasks like gzip (19.1 GB/sec) register in the lower tiers, reflecting the 2.5 GHz base frequency and lack of advanced instruction sets such as AVX-512 in virtual machine profiling. Memory throughput reaches 118.4 GB/sec for uncached read operations and 57.05 GB/sec for writes, providing stable bandwidth to support concurrent compute pipelines.",
+    "From an architectural standpoint, the allocation of four discrete V100 GPUs makes this server specialized for accelerated matrix and tensor operations rather than CPU-bound single-thread processing. Because the platform contains no local NVMe storage, intensive I/O workloads depend heavily on network storage attached across the 10 Gbps link. Consequently, this server is optimal for distributed deep learning training, batch neural network inference, GPU-accelerated rendering, scientific molecular simulations, and parallel matrix compute pipelines."
   ],
-  "description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge is a GPU-accelerated instance featuring 32 dedicated vCPUs from an Intel Xeon 8163 processor clocked at 2.5 GHz, paired with 128.0 GB of system memory. Its primary computational capacity is anchored by four NVIDIA Volta V100 GPUs providing 64 GB of aggregate VRAM. Networking operates at a baseline of 10 Gbps, while local disk storage is not included, requiring external block storage for persistent data. Synthetic benchmarks place host multi-core CPU metrics and memory operations in the middle tier, though single-core performance remains limited. Given the quad-GPU configuration, this server is built for GPU-intensive workloads including deep learning model training, scientific modeling, parallel graphics rendering, and batch inference tasks.",
-  "og_description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge provides 32 vCPUs on an Intel Xeon 8163 CPU, 128 GB RAM, and 4 NVIDIA V100 GPUs with 64 GB VRAM total for GPU-accelerated computing workloads.",
-  "meta_description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge features 32 vCPUs, 128 GB RAM, 4 NVIDIA V100 GPUs with 64 GB VRAM, and 10 Gbps networking without local storage.",
-  "tagline": "Quad NVIDIA V100 GPU computing platform with 32 vCPUs and 128 GB RAM for parallel deep learning workloads.",
+  "description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge is a GPU-accelerated server featuring 32 dedicated vCPUs (16 physical cores) on an Intel Xeon 8163 processor running at 2.5 GHz, paired with 128 GB of RAM and 10 Gbps baseline networking. Acceleration is driven by four NVIDIA Volta V100 GPUs providing 64 GB of aggregate VRAM. Local disk storage is not included, requiring external cloud storage volumes. Benchmark data exhibits average multi-core CPU capacity, highlighted by a PassMark CPU score of 21,092.78 and an uncached memory read bandwidth of 118.4 GB/sec, offset by lower single-threaded metrics. The hardware configuration delivers high-density parallel acceleration, making this server type well aligned with multi-GPU machine learning model training, computer vision workloads, molecular modeling, and accelerated mathematical simulation pipelines.",
+  "og_description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge provides 32 vCPUs, 128 GB RAM, and four NVIDIA V100 GPUs with 64 GB total VRAM over 10 Gbps networking for GPU-accelerated computing and machine learning.",
+  "meta_description": "Alibaba Cloud ecs.gn6v-c8g1.8xlarge features 32 vCPUs, 128 GB memory, and 4 NVIDIA V100 GPUs (64 GB VRAM) for parallel deep learning and compute workloads.",
+  "tagline": "Quad NVIDIA V100 accelerators paired with thirty-two dedicated vCPUs for parallel deep learning, scientific simulation, and multi-GPU matrix computing.",
   "bullet_points": [
-    "Four NVIDIA Volta V100 GPUs with 64 GB total VRAM (16 GB per GPU)",
-    "32 vCPUs across 16 physical cores powered by an Intel Xeon 8163 processor",
-    "128.0 GB system memory with 4.0 GB per vCPU allocation",
-    "10 Gbps baseline network bandwidth without included local storage",
-    "Optimized for multi-GPU deep learning training, inference, and HPC simulations"
+    "Four NVIDIA Volta V100 GPUs with 64 GB aggregate VRAM",
+    "32 dedicated vCPUs (16 physical cores) via Intel Xeon 8163 at 2.5 GHz",
+    "128 GB system memory providing 4.0 GB per vCPU",
+    "10 Gbps baseline network bandwidth without integrated local storage",
+    "Tailored for distributed deep learning, molecular dynamics, and parallel GPU computing"
   ],
   "categories": [
     "GPU Accelerated",
-    "Compute Optimized"
+    "Compute Optimized",
+    "General Purpose"
   ]
 }

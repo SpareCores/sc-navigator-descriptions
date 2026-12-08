@@ -1,23 +1,24 @@
 {
   "page": [
-    "Amazon Web Services i9ge.metal-48xl is a bare-metal, storage-optimized instance powered by AWS ARMv9 Graviton Neoverse-V3 architecture. The system provides 192 dedicated physical cores running at 3.3 GHz without multithreading, coupled with 1,536 GB of DDR5 memory yielding an allocation of 8.0 GB per core. Local storage is exceptionally large, bundling 120,000 GB of NVMe SSD capacity directly into the host. The server operates without discrete graphics processing units and features a baseline network throughput of 300 Gbps.",
-    "Benchmark evaluations highlight massive parallel execution capabilities. Multi-core performance under stress-ng places in the top tier at 378,419.85, whereas single-core processing sits in the middle fifty percent at 2,012.68. Memory bandwidth metrics are notably high, achieving 611.65 GB/sec on uncached large-block reads and 272.86 GB/sec on writes. High-throughput data processing is further confirmed by multi-threaded bzip3 decompression reaching 1,473.06 GB/sec and Redis SET performance measuring 528.59 million operations per second. In LLM benchmarks, prompt processing scales into upper tiers on medium models, while token generation remains constrained by CPU-only execution.",
-    "This hardware profile is tailored for dense, I/O-intensive workloads requiring direct access to underlying resources without hypervisor overhead. By pairing massive local NVMe capacity with high network bandwidth and wide DDR5 memory channels, the instance delivers high resource density for distributed transactional databases, real-time analytics platforms, distributed cache clusters, and heavy ETL pipelines. Compute efficiency is optimized for scale-out parallel workloads rather than low-concurrency, single-threaded execution."
+    "Amazon Web Services i9ge.metal-48xl is a bare-metal, storage-optimized instance built on the ARMv9 AWS Graviton architecture. It features 192 dedicated physical cores powered by AWS Neoverse-V3 CPUs running at 3.3 GHz without hyperthreading. Memory capacity is substantial, configured with 1,536.0 GB of DDR5 RAM (providing 8.0 GB per core). For high-throughput direct-attached requirements, the server bundles an expansive 120,000 GB of local NVMe SSD storage and provides a baseline network throughput of 300 Gbps.",
+    "Benchmark results demonstrate exceptional multi-core throughput and memory subsystems. In stress-ng testing, multi-core performance places in the top tier (378,419.85), even while single-core processing scores in the average tier (2,012.68). Memory throughput is correspondingly robust, measuring 611.65 GB/sec for large-block read operations and 272.86 GB/sec for large writes. Application benchmarks highlight this throughput, achieving 528.59 million operations per second on Redis SET benchmarks and 272.54 GB/sec in static web serving. Multithreaded decompression through bzip3 attains 1,473.06 GB/sec, placing it in the top tier.",
+    "Given the absence of dedicated accelerators like GPUs, LLM text generation metrics vary widely: prompt processing reaches top-tier marks on medium models (360.42 tokens/sec), but pure generation rates remain limited across model sizes. From an efficiency perspective, the bare-metal architecture removes hypervisor overhead and offers vast storage-to-core density. This platform is technically aligned with I/O-intensive workloads, distributed NoSQL systems, massive analytical databases, and high-volume data compression pipelines."
   ],
-  "description": "Amazon Web Services i9ge.metal-48xl is a bare-metal storage-optimized server featuring 192 dedicated ARMv9 Neoverse-V3 cores running at 3.3 GHz. Configured with 1,536 GB of DDR5 RAM (8 GB per core), 120,000 GB of bundled NVMe SSD storage, and 300 Gbps of baseline networking, it operates without discrete GPUs. Benchmark results show top-tier multi-threaded compute with a multi-core score of 378,419.85 alongside average single-core capacity. Data processing throughput is substantial, registering 528.59 million Redis SET operations per second and uncached memory read bandwidth exceeding 611 GB/sec. This configuration offers high qualitative cost efficiency for massive parallel data tasks, making it suited for large-scale distributed databases, high-capacity caching layers, real-time analytics, and data pipeline transformations requiring direct hardware execution.",
-  "og_description": "Amazon Web Services i9ge.metal-48xl is a bare-metal server providing 192 ARM Neoverse-V3 cores, 1,536 GB DDR5 RAM, 120,000 GB NVMe SSD storage, and 300 Gbps networking for large-scale data workloads.",
-  "meta_description": "Amazon Web Services i9ge.metal-48xl is a bare-metal instance with 192 ARMv9 cores, 1,536 GB DDR5 memory, 120 TB NVMe storage, and 300 Gbps network bandwidth.",
-  "tagline": "A bare-metal storage architecture pairing 192 ARMv9 cores with 120 TB NVMe SSD capacity and high memory bandwidth for intensive data applications.",
+  "description": "Amazon Web Services i9ge.metal-48xl is a bare-metal storage-optimized server powered by 192 dedicated AWS Neoverse-V3 ARMv9 cores operating at 3.3 GHz. The platform is configured with 1,536.0 GB of high-speed DDR5 memory, giving 8.0 GB per core, and delivers a massive local storage array composed of 120,000 GB of NVMe SSDs alongside a 300 Gbps network baseline. While single-thread CPU benchmarks yield average results, multi-core tests and memory operations achieve top-tier ratings, illustrated by 378,419.85 in multi-core stress-ng tests and over 528 million operations per second in Redis SET evaluations. Due to its massive local NVMe capacity, absence of hardware accelerators, and high memory bandwidth, the server is engineered for extreme data storage, large-scale caching layers, distributed transactional databases, and intensive decompression and ETL pipelines.",
+  "og_description": "Amazon Web Services i9ge.metal-48xl is a bare-metal instance offering 192 ARMv9 Neoverse-V3 cores, 1,536 GB DDR5 memory, 120 TB NVMe SSD storage, and 300 Gbps network bandwidth for I/O workloads.",
+  "meta_description": "Amazon Web Services i9ge.metal-48xl features 192 ARMv9 cores, 1,536 GB DDR5 RAM, 120 TB NVMe SSD storage, and 300 Gbps network bandwidth on bare metal.",
+  "tagline": "Bare-metal 192-core ARMv9 computing integrated with 1.5 TB DDR5 RAM, 120 TB NVMe storage, and 300 Gbps networking.",
   "bullet_points": [
-    "Bare-metal 192-core AWS ARMv9 Neoverse-V3 processor clocked at 3.3 GHz",
-    "1,536 GB DDR5 system memory providing 8.0 GB per physical core",
-    "120,000 GB integrated high-speed local NVMe SSD storage array",
-    "High-speed 300 Gbps baseline network bandwidth without discrete GPUs",
-    "Top-tier multi-threaded compute and in-memory key-value operation throughput",
-    "Designed for large-scale distributed databases, in-memory caches, and big data ETL"
+    "192 dedicated physical ARMv9 cores (Neoverse-V3) at 3.3 GHz with zero hypervisor overhead",
+    "1,536.0 GB high-bandwidth DDR5 system memory providing 8.0 GB per core",
+    "120,000 GB integrated local high-speed NVMe SSD storage",
+    "300 Gbps baseline networking bandwidth for high data-transfer capacity",
+    "Top-tier multi-threaded compute, memory bandwidth, and Redis throughput",
+    "Optimized for distributed databases, high-scale caching, and massive data storage"
   ],
   "categories": [
     "Storage & Database",
-    "Memory Optimized"
+    "Memory Optimized",
+    "Compute Optimized"
   ]
 }

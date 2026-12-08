@@ -1,24 +1,23 @@
 {
   "page": [
-    "Microsoft Azure FX16-4mds_v2 is a specialized, memory-intensive instance configured within the compute-optimized FX-series family. Built with a constrained-core architecture, it allocates 4 dedicated virtual CPUs derived from 2 physical cores on an Intel Xeon 8573C processor operating at 4.2 GHz. The platform features an extensive 260 MB L3 cache alongside support for advanced instruction sets including AVX-512 and Intel AMX. The instance is provisioned with 336 GB of system RAM, resulting in an atypical density of 84 GB of memory per vCPU. Local storage is bundled as a 944 GB NVMe solid-state drive, while graphics processing units are absent.",
-    "Benchmark data highlights strong single-threaded execution, supported by the 4.2 GHz clock frequency. The system achieves a top-tier Geekbench single-core score of 2,357 and top-quartile throughput in single-threaded gzip compression at 34.85 GB/sec and bzip3 decompression at 14.39 GB/sec. Conversely, overall multi-core throughput is constrained by the 4-vCPU limit, resulting in lower-quartile stress-ng multi-core performance (4,437.16) and moderate multi-core Geekbench results (5,278). Uncached large-block memory bandwidth tests also rank in the lower quartile, recording 36.33 GB/sec for reads and 25.55 GB/sec for writes, despite cached small-block reads achieving 345.84 GB/sec.",
-    "From a cost-efficiency perspective, the FX16-4mds_v2 is engineered for environments governed by per-core software licensing models, such as commercial relational database management systems. By reducing core counts while preserving access to 336 GB of memory and fast NVMe storage, the instance avoids unnecessary licensing overhead for memory-bound operations. However, for workloads requiring raw multi-threaded throughput or balanced memory bandwidth, the high resource asymmetry represents a potential bottleneck.",
-    "The hardware configuration makes this server suited for memory-intensive relational databases, in-memory caches such as Redis, large-footprint data transformation pipelines, and high-frequency single-threaded computational tasks requiring large working sets."
+    "Microsoft Azure FX16-4mds_v2 is a constrained-core, memory-intensive virtual machine built on the FXmdsv2 infrastructure. The configuration provides 4 dedicated vCPUs mapped across 2 physical cores of an Intel Xeon 8573C processor running at a base clock frequency of 4.2 GHz. Despite the modest core count, the instance is provisioned with 336.0 GB of system memory, yielding an unusually high allocation of 84.0 GB of RAM per vCPU, along with 260 MB of L3 cache and support for AMX and AVX-512 instruction sets.",
+    "Local ephemeral storage is provided via an integrated 944 GB NVMe solid-state drive, augmenting standard remote storage options. In compute benchmarks, the high clock rate yields top-tier single-core performance, achieving a Geekbench single-core score of 2357.0 and high single-threaded compression throughput. Conversely, multi-core throughput and raw memory bandwidth are constrained by the physical two-core ceiling, resulting in lower multi-threaded Stress-ng and decompression scores.",
+    "From an architectural efficiency perspective, the FX16-4mds_v2 targets scenarios where software licensing fees scale per core or per socket. By restricting the instance to 4 vCPUs while retaining a massive 336.0 GB memory footprint and fast NVMe storage, workloads avoid paying software licenses on unused processing capacity. The hardware profile suits memory-bound databases, in-memory caches, electronic design automation (EDA), and data analysis tasks requiring expansive working memory and strong single-thread execution."
   ],
-  "description": "Microsoft Azure FX16-4mds_v2 is a memory-dense, core-constrained virtual machine providing 4 dedicated vCPUs from an Intel Xeon 8573C processor clocked at 4.2 GHz, paired with an expansive 336 GB of RAM and 944 GB of local NVMe SSD storage. The x86_64 architecture incorporates 260 MB of L3 cache along with AVX-512 and AMX vector accelerators, yielding top-tier single-core Geekbench performance and rapid single-threaded decompression rates. Because compute is capped at 4 vCPUs across 2 physical cores, aggregate multi-threaded execution and uncached memory bandwidth are constrained relative to its footprint. This hardware profile optimizes licensing expenditure for software licensed on a per-core basis that requires massive memory allocations and high clock frequencies. The instance is suited for in-memory databases, caching layers, high-memory ETL operations, and per-core licensed transactional workloads.",
-  "og_description": "Microsoft Azure FX16-4mds_v2 delivers 4 vCPUs on a 4.2 GHz Intel Xeon 8573C processor, 336 GB of memory, and 944 GB of NVMe SSD storage for memory-intensive, core-licensed workloads.",
-  "meta_description": "Microsoft Azure FX16-4mds_v2 provides 4 vCPUs at 4.2 GHz, 336 GB RAM, and a 944 GB NVMe SSD for core-constrained, memory-heavy database workloads.",
-  "tagline": "High-frequency compute with massive memory density and fast local NVMe storage optimized for core-constrained in-memory workloads and database applications.",
+  "description": "Microsoft Azure FX16-4mds_v2 is a specialized virtual machine designed for memory-intensive workloads that benefit from core-constrained licensing. Powered by a 4.2 GHz Intel Xeon 8573C processor, it exposes 4 dedicated vCPUs across 2 physical cores alongside an expansive 336.0 GB of memory and 260 MB of L3 cache. It incorporates a local 944 GB NVMe SSD for fast temporary scratch space. Benchmark measurements show top-decile single-core CPU throughput, highlighted by a Geekbench single-core result of 2357.0, although overall parallel execution remains capped by the low core count. The severe asymmetry between memory volume and compute units makes the instance cost-efficient for commercial database management systems, in-memory analytical engines, and EDA tools that demand substantial RAM capacity without the licensing overhead of large CPU counts.",
+  "og_description": "Microsoft Azure FX16-4mds_v2 provides 4 dedicated Intel Xeon 8573C vCPUs at 4.2 GHz, 336 GB of RAM, and a 944 GB NVMe SSD, tailored for memory-bound tasks requiring minimized per-core licensing.",
+  "meta_description": "Microsoft Azure FX16-4mds_v2 features 4 vCPUs at 4.2 GHz, 336 GB RAM, and a 944 GB NVMe SSD for memory-heavy and licensed database workloads.",
+  "tagline": "High-frequency constrained-core compute with an expansive memory footprint and bundled local NVMe storage for memory-intensive enterprise workloads.",
   "bullet_points": [
-    "4 dedicated vCPUs backed by a 4.2 GHz Intel Xeon 8573C processor with 260 MB L3 cache",
-    "336 GB of system memory delivering 84 GB of RAM per vCPU for large working sets",
-    "944 GB bundled local NVMe SSD storage for low-latency temporary data staging",
-    "Top-tier single-core benchmark results with hardware AVX-512 and AMX instruction support",
-    "Suited for per-core licensed databases, in-memory caching layers, and high-RAM analytics"
+    "4 dedicated vCPUs on 2 physical cores running at 4.2 GHz (Intel Xeon 8573C)",
+    "Massive 336.0 GB memory allocation providing 84.0 GB of RAM per vCPU",
+    "Bundled 944 GB local NVMe SSD for high-speed scratch storage",
+    "Top-tier single-core compute performance with hardware AMX and AVX-512 support",
+    "Optimized for core-licensed relational databases and large in-memory caches"
   ],
   "categories": [
     "Memory Optimized",
-    "Storage & Database",
-    "Compute Optimized"
+    "Compute Optimized",
+    "Storage & Database"
   ]
 }
