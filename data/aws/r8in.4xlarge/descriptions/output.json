@@ -1,23 +1,23 @@
 {
   "page": [
-    "Amazon Web Services r8in.4xlarge is a memory-optimized virtual machine powered by the Nitro hypervisor and Intel Xeon 6975P-C x86_64 processors. Operating at a clock speed of 3.9 GHz, the instance delivers 16 vCPUs derived from 8 dedicated physical cores with hyper-threading enabled. Compute resources are supplemented by 128.0 GB of DDR5 memory running at 7 GHz, providing a generous 8.0 GB per vCPU ratio, alongside an expansive 480 MB L3 cache. Instruction set extensions include AVX-512 (F, VNNI, BF16) and Intel AMX (tile and int8) for accelerated matrix operations. Network connectivity provides a baseline bandwidth of 25 Gbps. The instance provides no integrated local storage and no GPU accelerators.",
-    "Benchmark results demonstrate strong single-thread performance, posting a Geekbench single-core score of 2245.0 and top-tier text processing results of 2977.0. Data processing routines perform capably, evidenced by single-threaded gzip compression at 34.41 GB/sec and bzip3 decompression at 14.62 GB/sec. Memory subsystem evaluation reveals a large-block read bandwidth of 122.6 GB/sec and write bandwidth of 67.68 GB/sec, while cached small-block reads achieve 1282.4 GB/sec. In synthetic machine learning workloads, small-model LLM generation (135M) reaches a top-tier 337.7 tokens/sec, aided by modern vector and matrix instructions, while multi-core metrics sit comfortably within median distributions.",
-    "Architecturally, r8in.4xlarge emphasizes memory capacity and high baseline network throughput over dense parallel core counts. Because it lacks onboard NVMe storage, workloads requiring low-latency disk operations depend entirely on network-attached EBS volumes. The configuration delivers balanced cost efficiency for RAM-heavy enterprise applications that demand substantial memory footprints without incurring the overhead of unused GPU silicon or excessive compute cores. It fits in-memory caching systems such as Redis, relational databases, data preprocessing pipelines, compression tasks, and lightweight CPU-driven inference."
+    "Amazon Web Services r8in.4xlarge is a memory-optimized instance built on the AWS Nitro hypervisor architecture. The instance is powered by an x86_64 Intel Xeon 6975P-C processor operating at 3.9 GHz, delivering 16 dedicated virtual CPUs across 8 physical cores with two threads per core. Hardware-level acceleration includes Intel Advanced Matrix Extensions (AMX tile and INT8) and AVX-512 instructions (including VNNI and BF16), supported by 480 MB of shared L3 cache.",
+    "System memory consists of 128.0 GB of DDR5 RAM rated at 7 GHz, maintaining an 8.0 GB per vCPU ratio suitable for memory-intensive enterprise tasks. The instance does not include bundled local storage, relying on external Amazon Elastic Block Store (EBS) volumes for persistent data. Network throughput features a baseline capacity of 25 Gbps, with zero complimentary public IPv4 addresses assigned by default and no discrete graphics accelerators.",
+    "Benchmark results demonstrate strong single-thread efficiency and targeted instruction execution. Single-core Geekbench reaches 2245.0 points, ranking in the top quartile, accompanied by top-decile text processing throughput at 2977.0 points. Single-threaded gzip compression at 34.41 GB/sec and bzip3 decompression at 14.62 GB/sec both test in the top 25 percent. Multi-core performance is balanced across tests, marked by a multi-core Geekbench score of 13837.0, PassMark CPU of 29285.61, and Redis throughput of 30.52 million SET operations per second.",
+    "Given its memory-to-core allocation and hardware acceleration features, the r8in.4xlarge fits in-memory caching layers, medium-scale relational and NoSQL databases, memory-bound data processing, and lightweight CPU-driven inference tasks."
   ],
-  "description": "Amazon Web Services r8in.4xlarge is a memory-optimized instance featuring 16 vCPUs across 8 physical Intel Xeon 6975P-C cores clocked at 3.9 GHz. Built on the Nitro hypervisor with the x86_64 architecture, it incorporates 128.0 GB of 7 GHz DDR5 RAM, a massive 480 MB L3 cache, and support for AMX and AVX-512 extensions. The server includes a baseline network speed of 25 Gbps, while omitting local storage and GPU hardware. Benchmarks highlight upper-tier single-core efficiency, strong data compression throughput, and competitive LLM text generation on lightweight models, balanced by median multi-threaded compute results. Lacking ephemeral disks, it relies on network storage solutions. This resource profile suits in-memory databases, memory-bound analytics, Redis caching clusters, and enterprise backend services.",
-  "og_description": "Amazon Web Services r8in.4xlarge is a memory-optimized Nitro instance offering 16 vCPUs on Intel Xeon 6975P-C processors, 128 GB DDR5 RAM, 25 Gbps networking, and no local disk storage.",
-  "meta_description": "Amazon Web Services r8in.4xlarge features 16 vCPUs, Intel Xeon 6975P-C hardware, 128 GB DDR5 RAM, and 25 Gbps networking for memory-bound workloads.",
-  "tagline": "Memory-optimized x86 virtual server featuring 128 GB DDR5, high-clock Intel Xeon silicon, 25 Gbps networking, and hardware-accelerated matrix extensions.",
+  "description": "Amazon Web Services r8in.4xlarge is a memory-optimized instance powered by the Nitro hypervisor and an Intel Xeon 6975P-C processor operating at 3.9 GHz. It features 16 dedicated vCPUs mapped to 8 physical cores, 480 MB of L3 cache, and 128.0 GB of 7 GHz DDR5 memory, providing 8.0 GB per core. Acceleration features include AMX and AVX-512 extensions. The instance has no local storage or GPUs, routing all disk I/O through networked block storage alongside a 25 Gbps baseline network interface. Benchmarks show upper-quartile results in single-core workloads, text processing, and compression, while multi-core metrics like PassMark and Redis operations maintain average density. The r8in.4xlarge fits in-memory databases, Redis deployments, caching tiers, and memory-constrained analytical workloads requiring strong per-core throughput.",
+  "og_description": "Amazon Web Services r8in.4xlarge features 16 vCPUs on an Intel Xeon 6975P-C processor, 128 GB of DDR5 memory, 25 Gbps baseline networking, and hardware acceleration for memory-intensive data tasks.",
+  "meta_description": "Amazon Web Services r8in.4xlarge delivers 16 vCPUs, 128 GB DDR5 RAM, and 25 Gbps networking for in-memory databases and memory-bound workloads.",
+  "tagline": "Memory-optimized compute platform featuring high-density DDR5 memory, modern matrix instruction sets, and consistent 25 Gbps network bandwidth.",
   "bullet_points": [
-    "16 vCPUs (8 physical cores) powered by 3.9 GHz Intel Xeon 6975P-C processors",
-    "128.0 GB high-speed DDR5 memory (8.0 GB per vCPU) with 480 MB L3 cache",
-    "25 Gbps baseline network bandwidth running on the AWS Nitro hypervisor",
-    "Supports Intel AMX and AVX-512 vector instruction sets",
-    "No local ephemeral storage bundled; requires external EBS volumes",
-    "Fits in-memory databases, Redis caches, compression tasks, and light CPU inference"
+    "16 dedicated vCPUs via 8-core Intel Xeon 6975P-C at 3.9 GHz with 480 MB L3 cache",
+    "128.0 GB DDR5 system memory operating at 7 GHz (8.0 GB per vCPU)",
+    "Hardware-level acceleration supporting Intel AMX and AVX-512 vector extensions",
+    "25 Gbps baseline network throughput on AWS Nitro hypervisor architecture",
+    "EBS-only storage configuration with no bundled local NVMe disks or discrete GPUs",
+    "Fits in-memory caching, relational databases, and single-thread intensive data transformation"
   ],
   "categories": [
-    "Memory Optimized",
-    "General Purpose"
+    "Memory Optimized"
   ]
 }

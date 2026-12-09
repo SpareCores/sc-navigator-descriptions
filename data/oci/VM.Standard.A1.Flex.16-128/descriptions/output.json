@@ -1,23 +1,24 @@
 {
   "page": [
-    "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 is an ARM-based compute instance built on the Ampere Altra processor family. Operating under KVM virtualization, it provides 16 dedicated physical cores running at a fixed 3.0 GHz clock speed with a single thread per core (16 vCPUs). The architecture utilizes 64-bit ARM (arm64) instructions, delivering predictable per-core execution without resource contention from simultaneous multithreading.",
-    "The instance is provisioned with 128.0 GB of system memory, establishing an 8:1 memory-to-core ratio with 8.0 GB of RAM allocated per core. It contains no bundled local storage devices, requiring attached network block volumes for persistent disk storage and operating system deployment. Hardware accelerators such as GPUs are not present. The configuration includes one complimentary public IPv4 address for networking.",
-    "Because of its dedicated single-thread core design and high memory density, the instance offers predictable compute throughput for memory-bound tasks. The qualitative cost efficiency is driven by the power efficiency and core density of Ampere Altra silicon. However, disk I/O remains dependent on network storage performance due to the lack of local NVMe drives. Best-fit workloads include in-memory databases, distributed caching layers, data processing pipelines, and containerized ARM-native development."
+    "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 is an Arm-based virtual machine powered by an Ampere Altra Neoverse-N1 processor operating at 3.0 GHz. The instance is configured with 16 physical cores mapped directly to 16 vCPUs without simultaneous multithreading, providing 1 dedicated thread per core. It is equipped with 128.0 GB of memory, resulting in an 8.0 GB per-core allocation ratio that places it firmly within memory-optimized sizing. The system runs on a KVM hypervisor and includes one complimentary public IPv4 address. It features no integrated local storage or dedicated graphics processing units, relying entirely on remote network storage for operational file systems.",
+    "Benchmark outcomes demonstrate solid parallel processing and memory throughput offset by moderate single-thread execution metrics. In multi-threaded evaluations, the 16 dedicated Arm cores achieved a Geekbench multi-core score of 9,967.0 and a stress-ng multi-core CPU result of 28,477.56. Compiling software with clang scored 16,962.0, while database operations scored 11,104.21. In contrast, single-threaded metrics reflect the architectural characteristics of the Neoverse-N1 core, showing a Geekbench single-core score of 1,127.0 and lower tier results for gzip compression and text processing.",
+    "Memory subsystem benchmarks illustrate steady throughput, measuring 126.65 GB/sec for large block uncached reads and 66.65 GB/sec for uncached writes, along with 22.68 million operations per second during Redis SET testing. Static web serving throughput reached 28.8 GB/sec. Small-model LLM inference operates competently with 564.76 prompt tokens per second on a 135M model, though larger models exhibit slower prompt processing due to the absence of specialized tensor hardware.",
+    "This hardware profile delivers high core counts and a large 128.0 GB memory footprint without the price premium typically associated with legacy x86 architecture. The VM.Standard.A1.Flex.16-128 is best suited for memory-intensive and concurrent scale-out workloads, including in-memory databases like Redis, containerized microservices, build and CI/CD pipelines, and web application backends that do not demand extreme single-threaded burst capability or local NVMe storage."
   ],
-  "description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 is an ARM-based compute instance powered by Ampere Altra processors running at a sustained 3.0 GHz. The configuration provides 16 dedicated physical cores and 16 vCPUs with a single-thread-per-core design, eliminating thread contention. It is provisioned with 128.0 GB of system memory, delivering a generous 8.0 GB of RAM per core, suitable for memory-heavy computing tasks. Local storage is not included, requiring external block storage for OS and application data, and no discrete GPUs are present. The instance includes a single complimentary public IPv4 address and runs on a KVM hypervisor. By pairing energy-efficient ARM64 architecture with a high memory ratio, it offers strong qualitative cost efficiency for memory-constrained workloads. It is appropriately matched for in-memory databases, caching systems, data analysis pipelines, and ARM application deployment.",
-  "og_description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 provides 16 dedicated Ampere Altra ARM64 cores at 3.0 GHz and 128 GB of RAM. Designed without local disks or GPUs, it suits memory-intensive enterprise workloads.",
-  "meta_description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 features 16 Ampere Altra ARM cores at 3.0 GHz, 128 GB RAM, and dedicated per-core compute for memory workloads.",
-  "tagline": "Dedicated ARM64 processing with 16 single-threaded Ampere Altra cores and an expansive 128 GB memory footprint for memory-demanding infrastructure.",
+  "description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 is an Arm-based instance powered by a 16-core Ampere Altra Neoverse-N1 processor clocked at 3.0 GHz with 128.0 GB of RAM. Operating on a KVM hypervisor with dedicated single-threaded physical cores, it features an 8:1 RAM-to-vCPU ratio. The configuration excludes local storage and hardware GPUs, utilizing network volumes and providing one complimentary public IPv4 address. Benchmarks highlight dependable multi-core throughput, including a Geekbench multi-core score of 9,967.0, PassMark database throughput of 11,104.21, and Redis performance of 22.68 million SET operations per second, counterbalanced by modest single-threaded processing speeds. This architecture delivers balanced memory density and compute efficiency, making it well suited for in-memory caching systems, CI/CD compilation, web serving, and containerized scale-out applications.",
+  "og_description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 provides 16 dedicated Ampere Altra Arm cores, 128 GB RAM, and KVM virtualization for memory-heavy and multi-threaded enterprise workloads.",
+  "meta_description": "Oracle Cloud Infrastructure VM.Standard.A1.Flex.16-128 features 16 Ampere Altra Arm vCPUs, 128 GB RAM, and high-concurrency scaling for memory workloads.",
+  "tagline": "Dedicated 16-core Arm architecture paired with 128 GB RAM for memory-intensive caching, software compilation, and parallel microservices.",
   "bullet_points": [
-    "16 dedicated Ampere Altra ARM64 cores operating at 3.0 GHz",
-    "128.0 GB total system memory with 8.0 GB allocated per core",
-    "Single thread per core execution model eliminating hyperthreading contention",
-    "No bundled local storage, relying on external network block storage",
-    "Includes one complimentary public IPv4 address",
-    "Suited for in-memory databases, caching, and ARM-native application stacks"
+    "16 dedicated Ampere Altra Neoverse-N1 cores at 3.0 GHz (1 thread per core)",
+    "128.0 GB system memory (8.0 GB per vCPU memory allocation)",
+    "No integrated local storage and no GPU accelerators",
+    "22.68 million operations/sec in Redis SET testing",
+    "Well suited for in-memory databases, CI/CD compilation, and container orchestration"
   ],
   "categories": [
     "Memory Optimized",
-    "General Purpose"
+    "General Purpose",
+    "Compute Optimized"
   ]
 }
