@@ -1,23 +1,23 @@
 {
   "page": [
-    "UpCloud PREMIUM-32xCPU-64GB is a compute-focused cloud server configured with 32 x86_64 virtual CPU cores based on the AMD EPYC 9575F processor running at a base clock of 2.0 GHz. Deployed on a KVM hypervisor with shared CPU scheduling, each assigned vCPU maps to a physical core running a single thread. The configuration includes 64.0 GB of memory, equating to 2.0 GB per core, alongside 400 GB of bundled local SSD storage and a complimentary public IPv4 address. Architectural support extends to vector acceleration via AVX-512 (including VNNI and BF16) and cryptographic acceleration through AES, VAES, and SHA-NI instruction sets.",
-    "Benchmark testing indicates exceptional raw processing capabilities, with stress-ng single-core throughput placing in the top 10 percent of evaluated instances. Multi-core execution via stress-ng, PassMark CPU benchmarks, and Geekbench multi-core workloads consistently rank in the top quartile. High single-threaded decompression and text processing metrics highlight solid computational efficiency across text and archive manipulations. However, synthetic memory metrics show variation: cached memory read bandwidth is robust, whereas unbuffered write speeds and PassMark memory benchmarks fall into lower distribution bands, indicating potential memory subsystem saturation under intense write cycles.",
-    "From a cost-efficiency perspective, the instance provides dense thread allocation and bundled fast storage without requiring external block-device attachments. The 1:2 core-to-memory ratio prioritizes compute throughput over memory footprint, making it suitable for multi-threaded compilation, backend processing, parallel batch computing, and high-throughput Redis caching layers."
+    "UpCloud PREMIUM-32xCPU-64GB is a compute-oriented cloud server provisioned on the KVM hypervisor. The instance is powered by an x86_64 AMD EPYC 9575F processor clocked at 2.0 GHz, configured with 32 physical cores and 32 vCPUs using a 1:1 thread-to-core topology under a shared CPU allocation model. The system provides 64.0 GB of RAM, offering 2.0 GB of memory per core. Storage is provided locally via a bundled 429 GB SSD, and network connectivity includes one complimentary public IPv4 address. The server does not contain a dedicated GPU accelerator.",
+    "Benchmark measurements indicate strong raw compute throughput across integer and vectorized execution workloads. In stress-ng single-core tests, the CPU achieves top-tier results in the top 10 percent, mirrored by top-tier single-threaded bzip3 decompression and Geekbench text processing scores. Multi-core performance remains in the top 25 percent across stress-ng, Geekbench, and PassMark CPU metrics. Cache-bound read throughput reaches 5608.39 GB/sec, while in-memory key-value benchmarks show strong performance with Redis reaching 67.63 million SET operations per second.",
+    "Hardware tradeoffs are defined by the compute-focused memory allocation. At 2.0 GB per vCPU, memory capacity is optimized for thread density rather than massive in-memory databases. While cached memory bandwidth is high, large-block write operations average 53.54 GB/sec and PassMark memory tests place in the bottom 25 percent. The balance of 32 physical cores against moderate memory allocation delivers resource density for parallel tasks without the cost overhead of over-provisioned RAM.",
+    "This configuration is well suited for compute-intensive multi-threaded tasks, distributed compilation pipelines, batch compression and decompression workflows, in-memory caching nodes, and high-concurrency API backends."
   ],
-  "description": "UpCloud PREMIUM-32xCPU-64GB is a compute-focused instance powered by an AMD EPYC 9575F processor delivering 32 vCPUs and 32 physical cores across an x86_64 architecture. The system is equipped with 64.0 GB of system memory, providing 2.0 GB per core, alongside 400 GB of integrated local SSD storage and one routed IPv4 address. The CPU incorporates modern vector and cryptographic instruction sets, including AVX-512 and VAES. In benchmark testing, the platform achieves top-tier results in single-threaded stress testing and ranks in the upper quartile for multi-core compute, Geekbench scores, and Redis operations. Although memory write bandwidth displays average throughput, the compute density and integrated local storage deliver substantial parallel processing capacity. UpCloud PREMIUM-32xCPU-64GB is well suited for CPU-intensive batch jobs, software compilation, database caching layers, and high-concurrency backend services.",
-  "og_description": "UpCloud PREMIUM-32xCPU-64GB is a compute-focused cloud instance featuring 32 AMD EPYC 9575F cores, 64 GB RAM, and 400 GB bundled local SSD storage, engineered for dense multithreaded processing.",
-  "meta_description": "UpCloud PREMIUM-32xCPU-64GB is a 32-vCPU compute instance featuring an AMD EPYC 9575F processor, 64 GB RAM, and 400 GB bundled SSD storage for parallel workloads.",
-  "tagline": "Compute-focused 32-core AMD EPYC architecture with fast bundled local SSD storage engineered for intensive multithreaded and parallel processing workloads.",
+  "description": "UpCloud PREMIUM-32xCPU-64GB is a compute-focused instance within the Premium family running on the KVM hypervisor. It is powered by an AMD EPYC 9575F processor built on the x86_64 architecture, providing 32 physical cores mapped to 32 vCPUs at a 2.0 GHz clock speed without simultaneous multithreading. Memory is provisioned at 64.0 GB, establishing a 2.0 GB per vCPU ratio, alongside a bundled 429 GB local SSD and one public IPv4 address. Dedicated GPU hardware is not included. Synthetic benchmarks show top-tier single-core instruction processing and strong multi-core execution across stress-ng, Geekbench, and PassMark suites. The server delivers 67.63 million Redis SET operations per second, though large-block write bandwidth remains moderate. This server fits multi-threaded CPU processing, software compilation, data compression pipelines, and scalable web serving workloads.",
+  "og_description": "UpCloud PREMIUM-32xCPU-64GB features 32 AMD EPYC 9575F vCPUs, 64 GB RAM, and a bundled 429 GB SSD, delivering top-tier single-core and strong multi-core compute throughput for parallel cloud workloads.",
+  "meta_description": "UpCloud PREMIUM-32xCPU-64GB features 32 AMD EPYC 9575F vCPUs, 64 GB RAM, and a 429 GB SSD, optimized for multi-threaded, compute-intensive workloads.",
+  "tagline": "A 32-core x86 cloud instance pairing high instruction throughput with local solid-state storage for scalable multi-threaded workloads.",
   "bullet_points": [
-    "32 AMD EPYC 9575F vCPUs with 1 thread per physical core",
-    "64 GB total RAM providing a 2.0 GB per core compute profile",
-    "400 GB integrated local SSD storage and complimentary IPv4",
-    "AVX-512, AVX-VNNI, and cryptographic hardware extensions",
-    "Top-tier single-core and upper-quartile multi-core benchmark performance",
-    "Suited for CPU-bound batch tasks, caching, and code compilation"
+    "32 physical AMD EPYC 9575F cores running at 2.0 GHz on x86_64 architecture",
+    "64 GB system memory providing a 1:2 vCPU-to-RAM ratio",
+    "429 GB of integrated local solid-state drive storage",
+    "Strong multi-core CPU and high-throughput Redis caching capabilities",
+    "Targeted at parallel builds, compression tasks, and high-concurrency backend services"
   ],
   "categories": [
     "Compute Optimized",
-    "Storage & Database"
+    "General Purpose"
   ]
 }
