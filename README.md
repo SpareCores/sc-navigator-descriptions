@@ -88,7 +88,7 @@ All data records and software in this repository are licensed under
 
 ## Further References
 
-- [`sparecores-crawler` documentation](https://sparecores.github.io/sc-crawler/)
+- [`sparecores-crawler` documentation](https://docs.sparecores.com/crawler)
 - [Database schemas](https://dbdocs.io/spare-cores/sc-crawler)
 - [sparecores-data Python package](https://pypi.org/project/sparecores-data/)
 - [sparecores.com](https://sparecores.com)
